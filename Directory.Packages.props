@@ -20,9 +20,9 @@
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" />
     <PackageVersion Include="Microsoft.Maui.Controls" Version="11.0.10" />
-    <PackageVersion Include="System.Collections.Immutable" Version="10.0.15" />
+    <PackageVersion Include="System.Collections.Immutable" Version="10.0.16" />
     <PackageVersion Include="System.Composition" Version="9.0.0" />
-    <PackageVersion Include="System.Reflection.Metadata" Version="10.0.15" />
+    <PackageVersion Include="System.Reflection.Metadata" Version="10.0.16" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Analyzer.Testing.MSTest" Version="1.1.2" />
     <PackageVersion Include="Microsoft.AspNetCore.TestHost" Version="10.0.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.CodeFix.Testing.MSTest" Version="1.1.2" />
