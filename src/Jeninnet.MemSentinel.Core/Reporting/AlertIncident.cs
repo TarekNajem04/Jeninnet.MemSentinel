@@ -17,35 +17,31 @@ namespace Jeninnet.MemSentinel.Core.Reporting;
 public sealed class AlertIncident {
     internal const double MinimumRateWindowMinutes = 1.0;
 
-    internal AlertIncident(
-        string identity,
-        DateTimeOffset firstSeen,
-        DateTimeOffset lastSeen,
-        int alertCount,
-        LeakSeverity severity,
-        LeakCategory category,
-        string latestDescription,
-        string? retentionPath) {
-        if(string.IsNullOrWhiteSpace(identity)) {
-            throw new ArgumentException("Incident identity is required.", nameof(identity));
+    internal AlertIncident(IncidentSnapshot snapshot) {
+        if(snapshot is null) {
+            throw new ArgumentNullException(nameof(snapshot));
         }
 
-        if(alertCount <= 0) {
-            throw new ArgumentOutOfRangeException(nameof(alertCount), alertCount, "Alert count must be greater than zero.");
+        if(string.IsNullOrWhiteSpace(snapshot.Identity)) {
+            throw new ArgumentException("Incident identity is required.", nameof(snapshot));
         }
 
-        if(lastSeen < firstSeen) {
-            throw new ArgumentOutOfRangeException(nameof(lastSeen), lastSeen, "Last seen must not precede first seen.");
+        if(snapshot.AlertCount <= 0) {
+            throw new ArgumentOutOfRangeException(nameof(snapshot), snapshot.AlertCount, "Alert count must be greater than zero.");
         }
 
-        Identity = identity;
-        FirstSeen = firstSeen;
-        LastSeen = lastSeen;
-        AlertCount = alertCount;
-        Severity = severity;
-        Category = category;
-        LatestDescription = latestDescription;
-        RetentionPath = retentionPath;
+        if(snapshot.LastSeen < snapshot.FirstSeen) {
+            throw new ArgumentOutOfRangeException(nameof(snapshot), snapshot.LastSeen, "Last seen must not precede first seen.");
+        }
+
+        Identity = snapshot.Identity;
+        FirstSeen = snapshot.FirstSeen;
+        LastSeen = snapshot.LastSeen;
+        AlertCount = snapshot.AlertCount;
+        Severity = snapshot.Severity;
+        Category = snapshot.Category;
+        LatestDescription = snapshot.LatestDescription;
+        RetentionPath = snapshot.RetentionPath;
     }
 
     /// <summary>
@@ -98,3 +94,28 @@ public sealed class AlertIncident {
     /// </summary>
     public double RatePerMinute => AlertCount / Math.Max(Duration.TotalMinutes, MinimumRateWindowMinutes);
 }
+
+/// <summary>
+/// Immutable incident data transferred from the correlator state to the snapshot.
+/// </summary>
+/// <remarks>
+/// A single parameter object keeps the <see cref="AlertIncident"/> constructor within the
+/// analyzer parameter budget as the incident schema grows.
+/// </remarks>
+/// <param name="Identity">The incident identity (the alert target name).</param>
+/// <param name="FirstSeen">The earliest alert timestamp in the incident.</param>
+/// <param name="LastSeen">The latest alert timestamp in the incident.</param>
+/// <param name="AlertCount">The number of correlated alerts.</param>
+/// <param name="Severity">The severity of the latest alert.</param>
+/// <param name="Category">The category of the latest alert.</param>
+/// <param name="LatestDescription">The description of the latest alert.</param>
+/// <param name="RetentionPath">The retention path of the latest alert that carried one.</param>
+internal sealed record IncidentSnapshot(
+    string Identity,
+    DateTimeOffset FirstSeen,
+    DateTimeOffset LastSeen,
+    int AlertCount,
+    LeakSeverity Severity,
+    LeakCategory Category,
+    string LatestDescription,
+    string? RetentionPath);

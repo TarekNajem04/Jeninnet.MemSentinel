@@ -89,25 +89,61 @@ public static class DumpHeapAnalyzer {
         DumpAnalysisOptions options,
         int maxTypes,
         CancellationToken cancellationToken) {
-        if(targetTypes is not null) {
-            var explicitNames = new List<string>();
-            foreach(var name in targetTypes) {
-                cancellationToken.ThrowIfCancellationRequested();
-                if(string.IsNullOrWhiteSpace(name)) {
-                    throw new ArgumentException("Target type names must not be null, empty, or whitespace.", nameof(targetTypes));
-                }
+        var explicitNames = CollectExplicitNames(targetTypes, cancellationToken);
 
-                if(!explicitNames.Contains(name, StringComparer.Ordinal)) {
-                    explicitNames.Add(name);
-                }
+        // The contract says null or empty inventories the top types.
+        if(explicitNames.Count > 0) {
+            return explicitNames;
+        }
+
+        return InventoryTopTypes(heap, options, maxTypes, cancellationToken);
+    }
+
+    private static List<string> CollectExplicitNames(
+        IEnumerable<string>? targetTypes,
+        CancellationToken cancellationToken) {
+        var explicitNames = new List<string>();
+        if(targetTypes is null) {
+            return explicitNames;
+        }
+
+        foreach(var name in targetTypes) {
+            cancellationToken.ThrowIfCancellationRequested();
+            if(string.IsNullOrWhiteSpace(name)) {
+                throw new ArgumentException("Target type names must not be null, empty, or whitespace.", nameof(targetTypes));
             }
 
-            // The contract says null or empty inventories the top types.
-            if(explicitNames.Count > 0) {
-                return explicitNames;
+            if(!explicitNames.Contains(name, StringComparer.Ordinal)) {
+                explicitNames.Add(name);
             }
         }
 
+        return explicitNames;
+    }
+
+    private static List<string> InventoryTopTypes(
+        ClrHeap heap,
+        DumpAnalysisOptions options,
+        int maxTypes,
+        CancellationToken cancellationToken) {
+        var totals = TallyHeapTypes(heap, options, cancellationToken);
+        var ordered = new List<string>(totals.Keys);
+        ordered.Sort((left, right) => {
+            var byBytes = totals[right].Bytes.CompareTo(totals[left].Bytes);
+            return byBytes != 0 ? byBytes : string.CompareOrdinal(left, right);
+        });
+
+        if(ordered.Count > maxTypes) {
+            ordered.RemoveRange(maxTypes, ordered.Count - maxTypes);
+        }
+
+        return ordered;
+    }
+
+    private static Dictionary<string, (int Count, ulong Bytes)> TallyHeapTypes(
+        ClrHeap heap,
+        DumpAnalysisOptions options,
+        CancellationToken cancellationToken) {
         var totals = new Dictionary<string, (int Count, ulong Bytes)>(StringComparer.Ordinal);
         var scanned = 0;
         foreach(var obj in heap.EnumerateObjects()) {
@@ -133,17 +169,7 @@ public static class DumpHeapAnalyzer {
             }
         }
 
-        var ordered = new List<string>(totals.Keys);
-        ordered.Sort((left, right) => {
-            var byBytes = totals[right].Bytes.CompareTo(totals[left].Bytes);
-            return byBytes != 0 ? byBytes : string.CompareOrdinal(left, right);
-        });
-
-        if(ordered.Count > maxTypes) {
-            ordered.RemoveRange(maxTypes, ordered.Count - maxTypes);
-        }
-
-        return ordered;
+        return totals;
     }
 
     private static DumpTypeSummary? AnalyzeType(

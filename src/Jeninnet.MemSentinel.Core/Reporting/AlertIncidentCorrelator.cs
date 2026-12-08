@@ -160,6 +160,7 @@ public sealed class AlertIncidentCorrelator {
         }
 
         internal AlertIncident ToIncident(string identity) =>
-            new(identity, FirstSeen, LastSeen, AlertCount, Severity, Category, LatestDescription, RetentionPath);
+            new(new IncidentSnapshot(
+                identity, FirstSeen, LastSeen, AlertCount, Severity, Category, LatestDescription, RetentionPath));
     }
 }

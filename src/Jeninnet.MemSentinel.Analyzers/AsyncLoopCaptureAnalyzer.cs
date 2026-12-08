@@ -27,45 +27,47 @@ public sealed class AsyncLoopCaptureAnalyzer : DiagnosticAnalyzer {
 
     private static void AnalyzeMethod(SyntaxNodeAnalysisContext context) {
         var body = GetBody(context.Node);
-        if(body is null) {
+        if(body is null || !IsAsync(context.Node)) {
             return;
         }
 
-        if(!IsAsync(context.Node)) {
-            return;
-        }
-
-        foreach(var loop in body.DescendantNodes().OfType<StatementSyntax>().Where(static node => node is WhileStatementSyntax or ForStatementSyntax or ForEachStatementSyntax or DoStatementSyntax)) {
-            if(!ContainsAwait(loop)) {
-                continue;
-            }
-
+        foreach(var loop in FindAwaitedLoops(body)) {
             if(HasProvableExitPath(loop)) {
                 continue;
             }
 
-            var declaredBeforeLoop = body.DescendantNodes()
-                .OfType<LocalDeclarationStatementSyntax>()
-                .Where(s => s.SpanStart < loop.SpanStart)
-                .SelectMany(static s => s.Declaration.Variables)
-                .ToList();
+            ReportCapturedLocals(context, body, loop);
+        }
+    }
 
-            foreach(var variable in declaredBeforeLoop) {
-                var symbol = context.SemanticModel.GetDeclaredSymbol(variable, context.CancellationToken);
-                if(symbol is not ILocalSymbol localSymbol) {
-                    continue;
-                }
+    private static IEnumerable<StatementSyntax> FindAwaitedLoops(SyntaxNode body) =>
+        body.DescendantNodes()
+            .OfType<StatementSyntax>()
+            .Where(static node => node is WhileStatementSyntax or ForStatementSyntax or ForEachStatementSyntax or DoStatementSyntax)
+            .Where(ContainsAwait);
 
-                if(!IsCapturedInLoop(context.SemanticModel, loop, localSymbol, context.CancellationToken)) {
-                    continue;
-                }
+    private static void ReportCapturedLocals(SyntaxNodeAnalysisContext context, SyntaxNode body, StatementSyntax loop) {
+        var declaredBeforeLoop = body.DescendantNodes()
+            .OfType<LocalDeclarationStatementSyntax>()
+            .Where(s => s.SpanStart < loop.SpanStart)
+            .SelectMany(static s => s.Declaration.Variables)
+            .ToList();
 
-                context.ReportDiagnostic(Diagnostic.Create(
-                    DiagnosticDescriptors.AsyncLoopCapture,
-                    variable.Identifier.GetLocation(),
-                    localSymbol.Name,
-                    GetMethodName(context.Node)));
+        foreach(var variable in declaredBeforeLoop) {
+            var symbol = context.SemanticModel.GetDeclaredSymbol(variable, context.CancellationToken);
+            if(symbol is not ILocalSymbol localSymbol) {
+                continue;
             }
+
+            if(!IsCapturedInLoop(context.SemanticModel, loop, localSymbol, context.CancellationToken)) {
+                continue;
+            }
+
+            context.ReportDiagnostic(Diagnostic.Create(
+                DiagnosticDescriptors.AsyncLoopCapture,
+                variable.Identifier.GetLocation(),
+                localSymbol.Name,
+                GetMethodName(context.Node)));
         }
     }
 

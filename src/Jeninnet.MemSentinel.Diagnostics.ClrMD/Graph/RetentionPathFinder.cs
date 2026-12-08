@@ -31,98 +31,144 @@ public static class RetentionPathFinder {
         options ??= new RetentionPathFinderOptions();
         options.Validate();
 
-        var results = new List<RetentionPath>(options.MaxPaths);
-        var parent = new Dictionary<ulong, ulong>();
-        var visited = new HashSet<ulong>();
-        var queue = new Queue<ulong>();
-        var sw = Stopwatch.StartNew();
+        return new PathSearch(graph, roots, options, targetAddress).Run(cancellationToken);
+    }
 
-        visited.Add(targetAddress);
-        queue.Enqueue(targetAddress);
+    /// <summary>
+    /// Breadth-first retention search state. A dedicated worker keeps the public entry point
+    /// readable while every expansion helper stays within analyzer budgets.
+    /// </summary>
+    private sealed class PathSearch {
+        private readonly ReverseReferenceGraph _graph;
+        private readonly IReadOnlyDictionary<ulong, RetentionRoot> _roots;
+        private readonly RetentionPathFinderOptions _options;
+        private readonly ulong _targetAddress;
+        private readonly Dictionary<ulong, ulong> _parent = [];
+        private readonly HashSet<ulong> _visited = [];
+        private readonly Queue<ulong> _queue = [];
+        private readonly List<RetentionPath> _results = [];
+        private readonly Stopwatch _sw = Stopwatch.StartNew();
 
-        if(roots.TryGetValue(targetAddress, out var selfRoot)) {
-            results.Add(BuildPath(targetAddress, targetAddress, parent, graph, roots, selfRoot));
-            return results;
+        internal PathSearch(
+            ReverseReferenceGraph graph,
+            IReadOnlyDictionary<ulong, RetentionRoot> roots,
+            RetentionPathFinderOptions options,
+            ulong targetAddress) {
+            _graph = graph;
+            _roots = roots;
+            _options = options;
+            _targetAddress = targetAddress;
         }
 
-        while(queue.Count > 0) {
-            cancellationToken.ThrowIfCancellationRequested();
-            if(sw.Elapsed > options.MaxDuration || visited.Count > options.MaxVisitedNodes) {
-                break;
+        internal List<RetentionPath> Run(CancellationToken cancellationToken) {
+            _visited.Add(_targetAddress);
+            _queue.Enqueue(_targetAddress);
+
+            if(_roots.TryGetValue(_targetAddress, out var selfRoot)) {
+                _results.Add(BuildPath(_targetAddress, _targetAddress, _parent, _graph, _roots, selfRoot));
+                return _results;
             }
 
-            var current = queue.Dequeue();
-            if(!graph.ReverseEdges.TryGetValue(current, out var referrers)) {
-                continue;
-            }
-
-            for(var i = 0; i < referrers.Count; i++) {
+            while(_queue.Count > 0) {
                 cancellationToken.ThrowIfCancellationRequested();
-                var referrer = referrers[i];
-                if(!visited.Add(referrer)) {
-                    continue;
+                if(_sw.Elapsed > _options.MaxDuration || _visited.Count > _options.MaxVisitedNodes) {
+                    break;
                 }
 
-                parent[referrer] = current;
+                if(ExpandNext(cancellationToken)) {
+                    break;
+                }
+            }
 
-                if(roots.TryGetValue(referrer, out var root)) {
-                    results.Add(BuildPath(referrer, targetAddress, parent, graph, roots, root));
-                    if(results.Count >= options.MaxPaths) {
-                        return results;
-                    }
+            return _results;
+        }
 
-                    continue;
+        /// <summary>
+        /// Expands one dequeued node.
+        /// </summary>
+        /// <param name="cancellationToken">Cancellation token.</param>
+        /// <returns>True when the result set is complete.</returns>
+        private bool ExpandNext(CancellationToken cancellationToken) {
+            var current = _queue.Dequeue();
+            if(!_graph.ReverseEdges.TryGetValue(current, out var referrers)) {
+                return false;
+            }
+
+            foreach(var referrer in referrers) {
+                cancellationToken.ThrowIfCancellationRequested();
+                if(ProcessReferrer(referrer, current)) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Records one referrer edge.
+        /// </summary>
+        /// <param name="referrer">The referring object address.</param>
+        /// <param name="current">The dequeued object the referrer points to.</param>
+        /// <returns>True when the result set is complete.</returns>
+        private bool ProcessReferrer(ulong referrer, ulong current) {
+            if(!_visited.Add(referrer)) {
+                return false;
+            }
+
+            _parent[referrer] = current;
+
+            if(_roots.TryGetValue(referrer, out var root)) {
+                _results.Add(BuildPath(referrer, _targetAddress, _parent, _graph, _roots, root));
+                return _results.Count >= _options.MaxPaths;
+            }
+
+            if(_visited.Count > _options.MaxVisitedNodes) {
+                return true;
+            }
+
+            _queue.Enqueue(referrer);
+            return false;
+        }
+
+        private static RetentionPath BuildPath(
+            ulong rootAddress,
+            ulong targetAddress,
+            Dictionary<ulong, ulong> parent,
+            ReverseReferenceGraph graph,
+            IReadOnlyDictionary<ulong, RetentionRoot> roots,
+            RetentionRoot root) {
+            var reversed = new List<RetentionPathSegment>();
+            var rootDescription = string.IsNullOrWhiteSpace(root.Name) ? root.Kind : root.Kind + ": " + root.Name;
+            reversed.Add(new RetentionPathSegment(rootAddress, rootDescription));
+
+            var current = rootAddress;
+            while(current != targetAddress) {
+                if(!parent.TryGetValue(current, out var next)) {
+                    break;
                 }
 
-                if(visited.Count > options.MaxVisitedNodes) {
-                    return results;
+                current = next;
+                reversed.Add(new RetentionPathSegment(current, DescribeNode(current, graph, roots)));
+            }
+
+            // The BFS walked referrers from the target outward, so parent[node] is the next node
+            // toward the target. Following it from the root yields the segments root-to-target.
+            return new RetentionPath(reversed);
+        }
+
+        private static string DescribeNode(ulong address, ReverseReferenceGraph graph, IReadOnlyDictionary<ulong, RetentionRoot> roots) {
+            if(roots.TryGetValue(address, out var root)) {
+                return string.IsNullOrWhiteSpace(root.Name) ? root.Kind : root.Kind + ": " + root.Name;
+            }
+
+            if(graph.Nodes.TryGetValue(address, out var node)) {
+                var typeName = node.TypeName;
+                if(typeName?.Length > 0) {
+                    return typeName;
                 }
-
-                queue.Enqueue(referrer);
-            }
-        }
-
-        return results;
-    }
-
-    private static RetentionPath BuildPath(
-        ulong rootAddress,
-        ulong targetAddress,
-        Dictionary<ulong, ulong> parent,
-        ReverseReferenceGraph graph,
-        IReadOnlyDictionary<ulong, RetentionRoot> roots,
-        RetentionRoot root) {
-        var reversed = new List<RetentionPathSegment>();
-        var rootDescription = string.IsNullOrWhiteSpace(root.Name) ? root.Kind : root.Kind + ": " + root.Name;
-        reversed.Add(new RetentionPathSegment(rootAddress, rootDescription));
-
-        var current = rootAddress;
-        while(current != targetAddress) {
-            if(!parent.TryGetValue(current, out var next)) {
-                break;
             }
 
-            current = next;
-            reversed.Add(new RetentionPathSegment(current, DescribeNode(current, graph, roots)));
+            return $"0x{address:x}";
         }
-
-        // The BFS walked referrers from the target outward, so parent[node] is the next node
-        // toward the target. Following it from the root yields the segments root-to-target.
-        return new RetentionPath(reversed);
-    }
-
-    private static string DescribeNode(ulong address, ReverseReferenceGraph graph, IReadOnlyDictionary<ulong, RetentionRoot> roots) {
-        if(roots.TryGetValue(address, out var root)) {
-            return string.IsNullOrWhiteSpace(root.Name) ? root.Kind : root.Kind + ": " + root.Name;
-        }
-
-        if(graph.Nodes.TryGetValue(address, out var node)) {
-            var typeName = node.TypeName;
-            if(typeName?.Length > 0) {
-                return typeName;
-            }
-        }
-
-        return $"0x{address:x}";
     }
 }
