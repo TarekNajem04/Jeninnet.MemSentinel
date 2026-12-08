@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup Label="Target frameworks">
+        <TargetFrameworks>$(RuntimeTargetFrameworks)</TargetFrameworks>
+        <TargetFramework Condition="'$(TargetFrameworks)' != ''"></TargetFramework>
+        <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <RootNamespace>Jeninnet.MemSentinel.Testing</RootNamespace>
+        <AssemblyName>Jeninnet.MemSentinel.Testing</AssemblyName>
+        <Description>Framework-agnostic memory-leak probe and snapshot diffing for tests of Jeninnet.MemSentinel consumers.</Description>
+        <PackageTags>memory;memory-leak;testing;assertions;weak-reference;dotnet</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Jeninnet.MemSentinel.Core\Jeninnet.MemSentinel.Core.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Jeninnet.MemSentinel.Testing.Tests" />
+    </ItemGroup>
+
+</Project>

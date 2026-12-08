@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<svg xmlns="http://w3.org" viewBox="0 0 256 256" width="256" height="256">
+  <!-- الخلفية الهندسية الداكنة -->
+  <rect width="256" height="256" rx="48" fill="#121417"/>
+  
+  <!-- أقواس النطاق البرمجي [ ] لترمز لـ C# و Memory Scope -->
+  <path d="M 68 48 L 44 48 L 44 208 L 68 208" fill="none" stroke="#4B5563" stroke-width="10" stroke-linecap="square"/>
+  <path d="M 188 48 L 212 48 L 212 208 L 188 208" fill="none" stroke="#4B5563" stroke-width="10" stroke-linecap="square"/>
+
+  <!-- شبكة كتل الذاكرة (Memory Heap Grid 3x3) -->
+  <!-- الصف الأول -->
+  <rect x="74" y="74" width="30" height="30" rx="6" fill="#2A2F37"/>
+  <rect x="113" y="74" width="30" height="30" rx="6" fill="#2A2F37"/>
+  <rect x="152" y="74" width="30" height="30" rx="6" fill="#2A2F37"/>
+
+  <!-- الصف الثاني -->
+  <rect x="74" y="113" width="30" height="30" rx="6" fill="#2A2F37"/>
+  <rect x="113" y="113" width="30" height="30" rx="6" fill="#374151"/>
+  <!-- الكتلة المتسربة (Leaked Memory Block) -->
+  <rect x="152" y="113" width="30" height="30" rx="6" fill="#F97316"/>
+
+  <!-- الصف الثالث -->
+  <rect x="74" y="152" width="30" height="30" rx="6" fill="#2A2F37"/>
+  <rect x="113" y="152" width="30" height="30" rx="6" fill="#2A2F37"/>
+  <rect x="152" y="152" width="30" height="30" rx="6" fill="#2A2F37"/>
+
+  <!-- حلقة الحارس / الرادار (Sentinel Target Ring) -->
+  <circle cx="167" cy="128" r="26" fill="none" stroke="#F97316" stroke-width="4" stroke-dasharray="10 6"/>
+  <circle cx="167" cy="128" r="34" fill="none" stroke="#F97316" stroke-width="1.5" opacity="0.4"/>
+</svg>

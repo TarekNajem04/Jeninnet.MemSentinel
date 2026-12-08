@@ -1,0 +1,36 @@
+﻿#nullable enable
+Jeninnet.MemSentinel.Testing.LeakedObject
+Jeninnet.MemSentinel.Testing.LeakedObject.SurvivedCollections.get -> int
+Jeninnet.MemSentinel.Testing.LeakedObject.Tag.get -> string?
+Jeninnet.MemSentinel.Testing.LeakedObject.TypeName.get -> string
+Jeninnet.MemSentinel.Testing.MemoryLeakProbe
+Jeninnet.MemSentinel.Testing.MemoryLeakProbe..ctor(Jeninnet.MemSentinel.Testing.MemoryProbeOptions? options = null)
+Jeninnet.MemSentinel.Testing.MemoryLeakProbe.Capture() -> Jeninnet.MemSentinel.Testing.MemorySnapshot
+Jeninnet.MemSentinel.Testing.MemoryLeakProbe.LastSnapshot.get -> Jeninnet.MemSentinel.Testing.MemorySnapshot?
+Jeninnet.MemSentinel.Testing.MemoryLeakProbe.Track(object target, string? tag = null) -> void
+Jeninnet.MemSentinel.Testing.MemoryLeakProbe.TrackedCount.get -> int
+Jeninnet.MemSentinel.Testing.MemoryProbeOptions
+Jeninnet.MemSentinel.Testing.MemoryProbeOptions.Capacity.get -> int
+Jeninnet.MemSentinel.Testing.MemoryProbeOptions.Capacity.set -> void
+Jeninnet.MemSentinel.Testing.MemoryProbeOptions.Clone() -> Jeninnet.MemSentinel.Testing.MemoryProbeOptions
+Jeninnet.MemSentinel.Testing.MemoryProbeOptions.CollectionRounds.get -> int
+Jeninnet.MemSentinel.Testing.MemoryProbeOptions.CollectionRounds.set -> void
+Jeninnet.MemSentinel.Testing.MemoryProbeOptions.Validate() -> void
+Jeninnet.MemSentinel.Testing.MemorySnapshot
+Jeninnet.MemSentinel.Testing.MemorySnapshot.CapturedAt.get -> System.DateTimeOffset
+Jeninnet.MemSentinel.Testing.MemorySnapshot.Describe() -> string
+Jeninnet.MemSentinel.Testing.MemorySnapshot.Diff(Jeninnet.MemSentinel.Testing.MemorySnapshot baseline) -> Jeninnet.MemSentinel.Testing.MemorySnapshotDiff
+Jeninnet.MemSentinel.Testing.MemorySnapshot.HasLeaks.get -> bool
+Jeninnet.MemSentinel.Testing.MemorySnapshot.LeakedObjects.get -> System.Collections.Generic.IReadOnlyList<Jeninnet.MemSentinel.Testing.LeakedObject>
+Jeninnet.MemSentinel.Testing.MemorySnapshot.TrackedCount.get -> int
+Jeninnet.MemSentinel.Testing.MemorySnapshot.Traffic.get -> Jeninnet.MemSentinel.Testing.MemoryTraffic
+Jeninnet.MemSentinel.Testing.MemorySnapshotDiff
+Jeninnet.MemSentinel.Testing.MemorySnapshotDiff.HasNewLeaks.get -> bool
+Jeninnet.MemSentinel.Testing.MemorySnapshotDiff.NewAllocatedBytes.get -> long
+Jeninnet.MemSentinel.Testing.MemorySnapshotDiff.NewLeaks.get -> System.Collections.Generic.IReadOnlyList<Jeninnet.MemSentinel.Testing.LeakedObject>
+Jeninnet.MemSentinel.Testing.MemorySnapshotDiff.ResolvedLeaks.get -> System.Collections.Generic.IReadOnlyList<Jeninnet.MemSentinel.Testing.LeakedObject>
+Jeninnet.MemSentinel.Testing.MemoryTraffic
+Jeninnet.MemSentinel.Testing.MemoryTraffic.AllocatedBytes.get -> long
+Jeninnet.MemSentinel.Testing.MemoryTraffic.Capture() -> Jeninnet.MemSentinel.Testing.MemoryTraffic
+Jeninnet.MemSentinel.Testing.MemoryTraffic.Delta(Jeninnet.MemSentinel.Testing.MemoryTraffic earlier) -> Jeninnet.MemSentinel.Testing.MemoryTraffic
+Jeninnet.MemSentinel.Testing.MemoryTraffic.ManagedHeapBytes.get -> long

@@ -1,0 +1,66 @@
+﻿{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": "../src",
+          "files": [
+            "Jeninnet.MemSentinel.Core/Jeninnet.MemSentinel.Core.csproj",
+            "Jeninnet.MemSentinel.Diagnostics.ClrMD/Jeninnet.MemSentinel.Diagnostics.ClrMD.csproj",
+            "Jeninnet.MemSentinel.AspNetCore/Jeninnet.MemSentinel.AspNetCore.csproj",
+            "Jeninnet.MemSentinel.Blazor/Jeninnet.MemSentinel.Blazor.csproj",
+            "Jeninnet.MemSentinel.Hosting/Jeninnet.MemSentinel.Hosting.csproj",
+            "Jeninnet.MemSentinel.Desktop/Jeninnet.MemSentinel.Desktop.csproj",
+            "Jeninnet.MemSentinel.Testing/Jeninnet.MemSentinel.Testing.csproj",
+            "Jeninnet.MemSentinel.Testing.MSTest/Jeninnet.MemSentinel.Testing.MSTest.csproj",
+            "Jeninnet.MemSentinel.Maui/Jeninnet.MemSentinel.Maui.csproj"
+          ]
+        }
+      ],
+      "dest": "api",
+      "includePrivateMembers": false,
+      "disableGitFeatures": true,
+      "noRestore": false,
+      "namespaceLayout": "nested",
+      "memberLayout": "separatePages",
+      "allowCompilationErrors": false
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "api/**.yml",
+          "api/index.md"
+        ]
+      },
+      {
+        "files": [
+          "*.md",
+          "adr/*.md",
+          "rules/*.md",
+          "toc.yml"
+        ],
+        "exclude": [
+          "_site/**",
+          "api/**"
+        ]
+      }
+    ],
+    "dest": "_site",
+    "template": [
+      "default",
+      "modern"
+    ],
+    "globalMetadata": {
+      "_appName": "Jeninnet.MemSentinel",
+      "_appTitle": "Jeninnet.MemSentinel Documentation",
+      "_enableSearch": true,
+      "_disableContribution": true
+    },
+    "xref": [
+      "https://learn.microsoft.com/en-us/dotnet/.xrefmap.json"
+    ]
+  }
+}

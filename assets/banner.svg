@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<svg xmlns="http://w3.org" viewBox="0 0 800 220" width="800" height="220">
+  <!-- خلفية عريضة داكنة -->
+  <rect width="800" height="220" rx="16" fill="#121417"/>
+  
+  <!-- خطوط شبكة هندسية خفيفة في الخلفية ترمز لـ Memory Layout -->
+  <g stroke="#1E2229" stroke-width="1">
+    <line x1="0" y1="55" x2="800" y2="55"/>
+    <line x1="0" y1="110" x2="800" y2="110"/>
+    <line x1="0" y1="165" x2="800" y2="165"/>
+    <line x1="260" y1="0" x2="260" y2="220"/>
+    <line x1="530" y1="0" x2="530" y2="220"/>
+  </g>
+
+  <!-- الأيقونة على اليسار -->
+  <g transform="translate(45, 30) scale(0.62)">
+    <path d="M 68 48 L 44 48 L 44 208 L 68 208" fill="none" stroke="#4B5563" stroke-width="10" stroke-linecap="square"/>
+    <path d="M 188 48 L 212 48 L 212 208 L 188 208" fill="none" stroke="#4B5563" stroke-width="10" stroke-linecap="square"/>
+    <rect x="74" y="74" width="30" height="30" rx="6" fill="#2A2F37"/>
+    <rect x="113" y="74" width="30" height="30" rx="6" fill="#2A2F37"/>
+    <rect x="152" y="74" width="30" height="30" rx="6" fill="#2A2F37"/>
+    <rect x="74" y="113" width="30" height="30" rx="6" fill="#2A2F37"/>
+    <rect x="113" y="113" width="30" height="30" rx="6" fill="#374151"/>
+    <rect x="152" y="113" width="30" height="30" rx="6" fill="#F97316"/>
+    <rect x="74" y="152" width="30" height="30" rx="6" fill="#2A2F37"/>
+    <rect x="113" y="152" width="30" height="30" rx="6" fill="#2A2F37"/>
+    <rect x="152" y="152" width="30" height="30" rx="6" fill="#2A2F37"/>
+    <circle cx="167" cy="128" r="26" fill="none" stroke="#F97316" stroke-width="4" stroke-dasharray="10 6"/>
+  </g>
+
+  <!-- اسم المشروع -->
+  <text x="235" y="108" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" fill="#F9FAFB" letter-spacing="-0.5">
+    Mem<tspan fill="#F97316">Sentinel</tspan>
+  </text>
+
+  <!-- الوصف المختصر -->
+  <text x="237" y="145" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9CA3AF">
+    Zero-Overhead In-Process Memory Leak &amp; GC Watchdog for .NET
+  </text>
+
+  <!-- شارات تقنية صغيرة في الأسفل -->
+  <rect x="237" y="165" width="95" height="24" rx="4" fill="#1F2937"/>
+  <text x="284" y="181" font-family="monospace" font-size="12" fill="#D1D5DB" text-anchor="middle">.NET 8 / 11</text>
+
+  <rect x="342" y="165" width="125" height="24" rx="4" fill="#1F2937"/>
+  <text x="404" y="181" font-family="monospace" font-size="12" fill="#D1D5DB" text-anchor="middle">Zero-Allocation</text>
+
+  <rect x="477" y="165" width="110" height="24" rx="4" fill="#1F2937"/>
+  <text x="532" y="181" font-family="monospace" font-size="12" fill="#F97316" text-anchor="middle">CLR Diagnostics</text>
+</svg>

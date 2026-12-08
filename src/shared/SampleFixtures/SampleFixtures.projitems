@@ -1,0 +1,13 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <!--
+        CLI sample fixtures shared by the Tool tests (snapshot budget) and the CLI documentation.
+        These are None items: data for tests and docs, never compiled into an assembly.
+        Consumers import this file; see README.md in this folder.
+    -->
+    <ItemGroup>
+        <None Include="$(MSBuildThisFileDirectory)CheckTarget\FixedFetcher.cs" Link="SampleFixtures\CheckTarget\FixedFetcher.cs" />
+        <None Include="$(MSBuildThisFileDirectory)CheckTarget\LeakyFetcher.cs" Link="SampleFixtures\CheckTarget\LeakyFetcher.cs" />
+        <None Include="$(MSBuildThisFileDirectory)Snapshots\baseline.json" Link="SampleFixtures\Snapshots\baseline.json" />
+        <None Include="$(MSBuildThisFileDirectory)Snapshots\current.json" Link="SampleFixtures\Snapshots\current.json" />
+    </ItemGroup>
+</Project>

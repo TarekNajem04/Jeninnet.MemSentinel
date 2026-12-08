@@ -1,0 +1,51 @@
+﻿name: Bug report
+description: Report a defect or an unexpected behavior.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please do not include secrets, personal data, or heap dumps that
+        contain customer information.
+  - type: input
+    id: package
+    attributes:
+      label: Package and version
+      description: Which package and version are affected?
+      placeholder: "Jeninnet.MemSentinel.Core 1.0.0-preview.1"
+    validations:
+      required: true
+  - type: input
+    id: framework
+    attributes:
+      label: Target framework and OS
+      placeholder: "net10.0 on Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The smallest sequence that reproduces the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the observed output and any redacted logs.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+    validations:
+      required: false

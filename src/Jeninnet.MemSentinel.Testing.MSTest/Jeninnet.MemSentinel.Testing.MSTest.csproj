@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup Label="Target frameworks">
+        <TargetFrameworks>$(RuntimeTargetFrameworks)</TargetFrameworks>
+        <TargetFramework Condition="'$(TargetFrameworks)' != ''"></TargetFramework>
+        <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <RootNamespace>Jeninnet.MemSentinel.Testing.MSTest</RootNamespace>
+        <AssemblyName>Jeninnet.MemSentinel.Testing.MSTest</AssemblyName>
+        <Description>MSTest assertion entry points for the Jeninnet.MemSentinel.Testing memory-leak probe.</Description>
+        <PackageTags>memory;memory-leak;testing;assertions;mstest;dotnet</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Jeninnet.MemSentinel.Testing\Jeninnet.MemSentinel.Testing.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MSTest.TestFramework" />
+    </ItemGroup>
+
+</Project>

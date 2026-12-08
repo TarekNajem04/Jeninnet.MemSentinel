@@ -1,0 +1,13 @@
+﻿#nullable enable
+Jeninnet.MemSentinel.Blazor.BlazorServiceCollectionExtensions
+Jeninnet.MemSentinel.Blazor.BlazorServiceCollectionExtensions.AddMemSentinelBlazor: Microsoft.Extensions.DependencyInjection.IServiceCollection AddMemSentinelBlazor(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+Jeninnet.MemSentinel.Blazor.CircuitMemoryTracker
+Jeninnet.MemSentinel.Blazor.CircuitMemoryTracker..ctor: Void .ctor(Jeninnet.MemSentinel.Blazor.ComponentLifecycleWatcher, Jeninnet.MemSentinel.Core.Abstractions.IAlertSink)
+Jeninnet.MemSentinel.Blazor.CircuitMemoryTracker.OnCircuitClosedAsync: System.Threading.Tasks.Task OnCircuitClosedAsync(Microsoft.AspNetCore.Components.Server.Circuits.Circuit, System.Threading.CancellationToken)
+Jeninnet.MemSentinel.Blazor.CircuitMemoryTracker.OnCircuitOpenedAsync: System.Threading.Tasks.Task OnCircuitOpenedAsync(Microsoft.AspNetCore.Components.Server.Circuits.Circuit, System.Threading.CancellationToken)
+Jeninnet.MemSentinel.Blazor.CircuitMemoryTracker.TrackCircuitClosed: Void TrackCircuitClosed(System.String)
+Jeninnet.MemSentinel.Blazor.CircuitMemoryTracker.TrackCircuitOpened: Void TrackCircuitOpened(System.String)
+Jeninnet.MemSentinel.Blazor.ComponentLifecycleWatcher
+Jeninnet.MemSentinel.Blazor.ComponentLifecycleWatcher..ctor: Void .ctor()
+Jeninnet.MemSentinel.Blazor.ComponentLifecycleWatcher.DrainUndisposed: System.Collections.Generic.IReadOnlyList`1[System.String] DrainUndisposed(System.String)
+Jeninnet.MemSentinel.Blazor.ComponentLifecycleWatcher.Track: Void Track(System.String, System.String, System.String, System.Func`1[System.Boolean])

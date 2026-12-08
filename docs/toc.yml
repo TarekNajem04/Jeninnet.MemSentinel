@@ -1,0 +1,22 @@
+﻿- name: Home
+  href: index.md
+- name: Architecture
+  href: architecture.md
+- name: API
+  href: api.md
+- name: CLI
+  href: cli.md
+- name: Scenarios
+  href: scenarios.md
+- name: Troubleshooting
+  href: troubleshooting.md
+- name: Samples
+  href: samples.md
+- name: Requirements
+  href: requirements.md
+- name: Publishing
+  href: publishing.md
+- name: GA readiness
+  href: ga-readiness.md
+- name: API Reference
+  href: api/index.md

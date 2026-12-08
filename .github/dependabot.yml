@@ -1,0 +1,56 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    groups:
+      test-and-analyzer-packages:
+        patterns:
+          - "Microsoft.NET.Test.Sdk"
+          - "MSTest*"
+          - "coverlet*"
+          - "Microsoft.CodeAnalysis*"
+          - "SonarAnalyzer*"
+    # Block updates to versions this repository demonstrably cannot take.
+    # Every entry below was proven with a failing restore (NU1102) or an
+    # incompatible nuspec target-framework group; re-evaluate manually if the
+    # upstream feed changes. Patch/minor automation keeps flowing.
+    ignore:
+      # 11.0.20+ requires Microsoft.Extensions.* 11.0.1, unpublished on
+      # nuget.org (NU1102, nearest 11.0.0). 11.0.10 restores and is pinned.
+      - dependency-name: "Microsoft.Maui.Controls"
+        versions: [">= 11.0.20"]
+      # 11.x ships net10.0/net11.0 groups only (no net8.0), breaking the
+      # net8.0 legs this solution still targets. The net8 floor keeps 8.x;
+      # the net10 lane keeps Hosting 10.0.6.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      # 11.0.0 ships a net11.0 group only; the net10.0 test lane stays on 10.x.
+      - dependency-name: "Microsoft.AspNetCore.TestHost"
+        update-types: ["version-update:semver-major"]
+      # 11.x ships net10.0/net11.0 groups only (no net8.0), breaking the
+      # net8.0 legs (ADR-004 net8 constraint keeps 10.0.15).
+      - dependency-name: "System.Collections.Immutable"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "System.Reflection.Metadata"
+        update-types: ["version-update:semver-major"]
+      # 18.12.1 is uninstallable: its Microsoft.CodeCoverage >= 18.12.1
+      # dependency does not exist on nuget.org (NU1102, nearest 18.12.0).
+      - dependency-name: "Microsoft.NET.Test.Sdk"
+        versions: ["18.12.1"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+
+  - package-ecosystem: dotnet-sdk
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3

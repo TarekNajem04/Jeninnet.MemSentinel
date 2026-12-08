@@ -1,0 +1,8 @@
+﻿#nullable enable
+Jeninnet.MemSentinel.Testing.MSTest.MemoryAssertions
+Jeninnet.MemSentinel.Testing.MSTest.MemoryAssertions.ShouldHaveLeaked(Jeninnet.MemSentinel.Testing.MemoryLeakProbe probe) -> Jeninnet.MemSentinel.Testing.MemorySnapshot
+Jeninnet.MemSentinel.Testing.MSTest.MemoryAssertions.ShouldHaveLeaked(Jeninnet.MemSentinel.Testing.MemorySnapshot snapshot) -> void
+Jeninnet.MemSentinel.Testing.MSTest.MemoryAssertions.ShouldNotExceedTraffic(Jeninnet.MemSentinel.Testing.MemorySnapshot snapshot, long maxAllocatedBytes) -> void
+Jeninnet.MemSentinel.Testing.MSTest.MemoryAssertions.ShouldNotHaveGrownSince(Jeninnet.MemSentinel.Testing.MemorySnapshot current, Jeninnet.MemSentinel.Testing.MemorySnapshot baseline) -> void
+Jeninnet.MemSentinel.Testing.MSTest.MemoryAssertions.ShouldNotHaveLeaked(Jeninnet.MemSentinel.Testing.MemoryLeakProbe probe) -> Jeninnet.MemSentinel.Testing.MemorySnapshot
+Jeninnet.MemSentinel.Testing.MSTest.MemoryAssertions.ShouldNotHaveLeaked(Jeninnet.MemSentinel.Testing.MemorySnapshot snapshot) -> void

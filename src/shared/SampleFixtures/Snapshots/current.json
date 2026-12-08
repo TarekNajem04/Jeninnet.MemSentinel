@@ -1,0 +1,28 @@
+{
+    "formatVersion": 1,
+    "optionsHash": "d06747c019ecd41979f820437d09699f57db25ab6e8254fae7feabef1fac7833",
+    "capturedAt": "2026-12-07T12:05:00+00:00",
+    "types": [
+        {
+            "type": "SampleApp.FixedBuffer",
+            "instanceCount": 4,
+            "shallowBytes": 262144,
+            "retainedBytes": 262144,
+            "isApproximate": false
+        },
+        {
+            "type": "SampleApp.LeakyCache",
+            "instanceCount": 200,
+            "shallowBytes": 13109248,
+            "retainedBytes": 13109248,
+            "isApproximate": false
+        },
+        {
+            "type": "SampleApp.NewCache",
+            "instanceCount": 1,
+            "shallowBytes": 512,
+            "retainedBytes": 512,
+            "isApproximate": false
+        }
+    ]
+}

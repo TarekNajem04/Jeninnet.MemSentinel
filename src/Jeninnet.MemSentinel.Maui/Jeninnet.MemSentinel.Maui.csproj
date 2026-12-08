@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup Label="Target frameworks">
+        <!--
+            MAUI 11 publishes its platform-neutral controls asset for net11.0 only;
+            older TFMs have no reference assembly to compile against. The Windows,
+            Android, and iOS platform heads are documented as out of scope.
+        -->
+        <TargetFramework>net11.0</TargetFramework>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <RootNamespace>Jeninnet.MemSentinel.Maui</RootNamespace>
+        <AssemblyName>Jeninnet.MemSentinel.Maui</AssemblyName>
+        <Description>MAUI page and BindingContext lifecycle tracking for Jeninnet.MemSentinel.</Description>
+        <PackageTags>memory;memory-leak;gc;diagnostics;maui;dotnet;watchdog</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Jeninnet.MemSentinel.Core\Jeninnet.MemSentinel.Core.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Maui.Controls" />
+    </ItemGroup>
+
+</Project>

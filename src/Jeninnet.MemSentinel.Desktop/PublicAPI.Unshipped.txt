@@ -1,0 +1,19 @@
+﻿#nullable enable
+Jeninnet.MemSentinel.Desktop.GdiUserHandleMonitor
+Jeninnet.MemSentinel.Desktop.GdiUserHandleMonitor..ctor: Void .ctor(Jeninnet.MemSentinel.Core.Abstractions.IAlertSink)
+Jeninnet.MemSentinel.Desktop.GdiUserHandleMonitor.CheckGrowth: Void CheckGrowth(Int32, Int32, Int32)
+Jeninnet.MemSentinel.Desktop.GdiUserHandleMonitor.GetGdiHandleCount: Int32 GetGdiHandleCount()
+Jeninnet.MemSentinel.Desktop.GdiUserHandleMonitor.GetUserHandleCount: Int32 GetUserHandleCount()
+Jeninnet.MemSentinel.Desktop.LifecycleRegistration
+Jeninnet.MemSentinel.Desktop.LifecycleRegistration.HasLeaked: Boolean HasLeaked
+Jeninnet.MemSentinel.Desktop.LifecycleRegistration.IsClosed: Boolean IsClosed
+Jeninnet.MemSentinel.Desktop.LifecycleRegistration.MarkClosed: Void MarkClosed()
+Jeninnet.MemSentinel.Desktop.LifecycleRegistration.OwnerName: System.String OwnerName
+Jeninnet.MemSentinel.Desktop.LifecycleRegistration.Verify: Boolean Verify()
+Jeninnet.MemSentinel.Desktop.LifecycleRegistration.ViewModelTypeName: System.String ViewModelTypeName
+Jeninnet.MemSentinel.Desktop.WinFormsLifecycleTracker
+Jeninnet.MemSentinel.Desktop.WinFormsLifecycleTracker..ctor: Void .ctor(Jeninnet.MemSentinel.Core.Abstractions.IMemSentinel, Jeninnet.MemSentinel.Core.Abstractions.IAlertSink)
+Jeninnet.MemSentinel.Desktop.WinFormsLifecycleTracker.Track: Jeninnet.MemSentinel.Desktop.LifecycleRegistration Track(System.Windows.Forms.Form, System.Object)
+Jeninnet.MemSentinel.Desktop.WpfWindowLifecycleTracker
+Jeninnet.MemSentinel.Desktop.WpfWindowLifecycleTracker..ctor: Void .ctor(Jeninnet.MemSentinel.Core.Abstractions.IMemSentinel, Jeninnet.MemSentinel.Core.Abstractions.IAlertSink)
+Jeninnet.MemSentinel.Desktop.WpfWindowLifecycleTracker.Track: Jeninnet.MemSentinel.Desktop.LifecycleRegistration Track(System.Windows.Window)

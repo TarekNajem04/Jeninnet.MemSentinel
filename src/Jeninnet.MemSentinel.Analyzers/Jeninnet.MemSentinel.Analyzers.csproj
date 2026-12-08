@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <!-- Analyzers are netstandard2.0-only by design; this is not the standard runtime set. -->
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <RootNamespace>Jeninnet.MemSentinel.Analyzers</RootNamespace>
+        <AssemblyName>Jeninnet.MemSentinel.Analyzers</AssemblyName>
+        <Description>Roslyn analyzers and code fixes for Jeninnet.MemSentinel.</Description>
+        <PackageTags>memory;memory-leak;gc;diagnostics;roslyn;analyzer</PackageTags>
+        <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+        <IsRoslynComponent>true</IsRoslynComponent>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <DevelopmentDependency>true</DevelopmentDependency>
+        <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+        <IncludeSymbols>false</IncludeSymbols>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
+        <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="$(OutputPath)\$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="..\\Jeninnet.MemSentinel.Analyzers.CodeFixes\\bin\\$(Configuration)\\Jeninnet.MemSentinel.Analyzers.CodeFixes.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    </ItemGroup>
+
+</Project>

@@ -1,0 +1,14 @@
+﻿#nullable enable
+Jeninnet.MemSentinel.Hosting.HostBuilderExtensions
+Jeninnet.MemSentinel.Hosting.HostBuilderExtensions.AddMemSentinelHosting: Microsoft.Extensions.DependencyInjection.IServiceCollection AddMemSentinelHosting(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+Jeninnet.MemSentinel.Hosting.MessageMemoryScope
+Jeninnet.MemSentinel.Hosting.MessageMemoryScope..ctor: Void .ctor(Jeninnet.MemSentinel.Core.Abstractions.IAlertSink, System.String, Int64)
+Jeninnet.MemSentinel.Hosting.MessageMemoryScope.DeltaBytes: Int64 DeltaBytes
+Jeninnet.MemSentinel.Hosting.MessageMemoryScope.Dispose: Void Dispose()
+Jeninnet.MemSentinel.Hosting.MessageScopeTracker
+Jeninnet.MemSentinel.Hosting.MessageScopeTracker..ctor: Void .ctor(Jeninnet.MemSentinel.Core.Abstractions.IAlertSink)
+Jeninnet.MemSentinel.Hosting.MessageScopeTracker.BeginScope: Jeninnet.MemSentinel.Hosting.MessageMemoryScope BeginScope(System.String, Int64)
+Jeninnet.MemSentinel.Hosting.WorkerLoopWatchdog
+Jeninnet.MemSentinel.Hosting.WorkerLoopWatchdog..ctor: Void .ctor(Jeninnet.MemSentinel.Core.Abstractions.IAlertSink)
+Jeninnet.MemSentinel.Hosting.WorkerLoopWatchdog.GetIterationCount: Int32 GetIterationCount(System.String)
+Jeninnet.MemSentinel.Hosting.WorkerLoopWatchdog.ObserveIteration: Void ObserveIteration(System.String, System.Object, Int32)

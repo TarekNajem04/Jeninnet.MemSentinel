@@ -1,0 +1,35 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@inject NotificationHub Hub
+@implements IDisposable
+
+<h2>Home</h2>
+<p>Open this page repeatedly and navigate away. Compare <strong>Leaky</strong> vs <strong>Fixed</strong> behavior.</p>
+
+<p>
+    <label><input type="checkbox" @bind="_fixedMode" /> Fixed mode (unsubscribe on Dispose)</label>
+</p>
+
+<p>Last notification: @_lastMessage</p>
+<p>Mode: @(_fixedMode ? "Fixed (unsubscribes)" : "Leaky (missing unsubscribe)")</p>
+
+@code {
+    private bool _fixedMode;
+    private string _lastMessage = "(none)";
+
+    protected override void OnInitialized() {
+        Hub.Changed += OnChanged;
+    }
+
+    private void OnChanged(object? sender, string message) {
+        _lastMessage = message;
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose() {
+        if(_fixedMode) {
+            Hub.Changed -= OnChanged; // fixed pattern
+        }
+        // leaking pattern: handler remains attached to singleton hub
+    }
+}

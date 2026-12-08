@@ -1,0 +1,199 @@
+<Solution>
+    <Folder Name="/.config/">
+        <File Path=".config/dotnet-tools.json" />
+    </Folder>
+
+    <Folder Name="/.github/">
+        <File Path=".github/BRANCH_PROTECTION.md" />
+        <File Path=".github/CODEOWNERS" />
+        <File Path=".github/COMMUNITY_GUIDELINES.md" />
+        <File Path=".github/FUNDING.yml" />
+        <File Path=".github/SECURITY.md" />
+        <File Path=".github/SUPPORT.md" />
+        <File Path=".github/dependabot.yml" />
+        <File Path=".github/pull_request_template.md" />
+    </Folder>
+    <Folder Name="/.github/ISSUE_TEMPLATE/">
+        <File Path=".github/ISSUE_TEMPLATE/bug_report.yml" />
+        <File Path=".github/ISSUE_TEMPLATE/config.yml" />
+        <File Path=".github/ISSUE_TEMPLATE/feature_request.yml" />
+    </Folder>
+    <Folder Name="/.github/workflows/">
+        <File Path=".github/workflows/auto-approve-dependabot.yml" />
+        <File Path=".github/workflows/benchmarks.yml" />
+        <File Path=".github/workflows/ci.yml" />
+        <File Path=".github/workflows/codeql.yml" />
+        <File Path=".github/workflows/docs-build.yml" />
+        <File Path=".github/workflows/nuget-publish.yml" />
+        <File Path=".github/workflows/nuget-validate.yml" />
+        <File Path=".github/workflows/snapshot-budget.yml" />
+        <File Path=".github/workflows/sonarcloud.yml" />
+    </Folder>
+    <Folder Name="/.github/release-notes/">
+        <File Path=".github/release-notes/v1.0.0-preview.1.md" />
+    </Folder>
+
+    <Folder Name="/scripts/">
+        <File Path="scripts/README.md" />
+    </Folder>
+    <Folder Name="/scripts/badges/">
+        <File Path="scripts/badges/generate.ps1" />
+        <File Path="scripts/badges/README.md" />
+    </Folder>
+    <Folder Name="/scripts/clean/">
+        <File Path="scripts/clean/clean.config.json" />
+        <File Path="scripts/clean/clean.ps1" />
+        <File Path="scripts/clean/clean.schema.json" />
+        <File Path="scripts/clean/README.md" />
+    </Folder>
+    <Folder Name="/scripts/common/">
+        <File Path="scripts/common/Common.psd1" />
+        <File Path="scripts/common/Common.psm1" />
+        <File Path="scripts/common/README.md" />
+    </Folder>
+    <Folder Name="/scripts/coverage/">
+        <File Path="scripts/coverage/coverage.config.json" />
+        <File Path="scripts/coverage/coverage.ps1" />
+        <File Path="scripts/coverage/coverage.schema.json" />
+        <File Path="scripts/coverage/README.md" />
+    </Folder>
+    <Folder Name="/scripts/docs/">
+        <File Path="scripts/docs/check-api-reference.ps1" />
+        <File Path="scripts/docs/check-doc-links.ps1" />
+        <File Path="scripts/docs/check-readme-claims.ps1" />
+    </Folder>
+    <Folder Name="/scripts/format/">
+        <File Path="scripts/format/format.config.json" />
+        <File Path="scripts/format/format.ps1" />
+        <File Path="scripts/format/format.schema.json" />
+        <File Path="scripts/format/README.md" />
+    </Folder>
+    <Folder Name="/scripts/release/">
+        <File Path="scripts/release/verify-package.ps1" />
+    </Folder>
+    <Folder Name="/scripts/sonar/">
+        <File Path="scripts/sonar/preview.ps1" />
+        <File Path="scripts/sonar/README.md" />
+    </Folder>
+    <Folder Name="/scripts/test/">
+        <File Path="scripts/test/check-assert-usage.ps1" />
+        <File Path="scripts/test/README.md" />
+    </Folder>
+
+    <Folder Name="/Solution Items/">
+        <File Path=".editorconfig" />
+        <File Path=".gitattributes" />
+        <File Path=".gitignore" />
+        <File Path="CHANGELOG.md" />
+        <File Path="CODE_OF_CONDUCT.md" />
+        <File Path="CONTRIBUTING.md" />
+        <File Path="Directory.Build.props" />
+        <File Path="Directory.Build.targets" />
+        <File Path="Directory.Packages.props" />
+        <File Path="global.json" />
+        <File Path="LICENSE" />
+        <File Path="README.md" />
+        <File Path="ROADMAP.md" />
+        <File Path="SECURITY.md" />
+        <File Path="SUPPORT.md" />
+    </Folder>
+
+    <Folder Name="/assets/">
+        <File Path="assets/banner.png" />
+        <File Path="assets/banner.svg" />
+        <File Path="assets/gen.cs" />
+        <File Path="assets/icon.png" />
+        <File Path="assets/icon.svg" />
+        <File Path="assets/original/README.md" />
+        <File Path="assets/original/banner.png" />
+        <File Path="assets/original/banner.svg" />
+        <File Path="assets/original/icon.png" />
+        <File Path="assets/original/icon.svg" />
+    </Folder>
+
+    <Folder Name="/doc/">
+        <File Path="docs/api.md" />
+        <File Path="docs/architecture.md" />
+        <File Path="docs/cli.md" />
+        <File Path="docs/docfx.json" />
+        <File Path="docs/ga-readiness.md" />
+        <File Path="docs/index.md" />
+        <File Path="docs/publishing.md" />
+        <File Path="docs/requirements.md" />
+        <File Path="docs/samples.md" />
+        <File Path="docs/scenarios.md" />
+        <File Path="docs/toc.yml" />
+        <File Path="docs/troubleshooting.md" />
+    </Folder>
+    <Folder Name="/doc/adr/">
+        <File Path="docs/adr/001-lock-free-channel-architecture.md" />
+        <File Path="docs/adr/002-zero-allocation-event-listener.md" />
+        <File Path="docs/adr/003-on-demand-clrmd-snapshotting.md" />
+        <File Path="docs/adr/006-memsentin-cli-packaging.md" />
+        <File Path="docs/adr/007-testing-assertions-packages.md" />
+        <File Path="docs/adr/008-maui-package-identity.md" />
+        <File Path="docs/adr/009-unity-out-of-scope.md" />
+    </Folder>
+    <Folder Name="/doc/api/">
+        <File Path="docs/api/index.md" />
+    </Folder>
+    <Folder Name="/doc/releases/">
+        <File Path="docs/releases/v1.0.0-preview.1.md" />
+    </Folder>
+    <Folder Name="/doc/rules/">
+        <File Path="docs/rules/MEM001.md" />
+        <File Path="docs/rules/MEM002.md" />
+        <File Path="docs/rules/MEM003.md" />
+    </Folder>
+
+    <Folder Name="/src/">
+        <Project Path="src/Jeninnet.MemSentinel.Core/Jeninnet.MemSentinel.Core.csproj" />
+        <Project Path="src/Jeninnet.MemSentinel.Diagnostics.ClrMD/Jeninnet.MemSentinel.Diagnostics.ClrMD.csproj" />
+        <Project Path="src/Jeninnet.MemSentinel.AspNetCore/Jeninnet.MemSentinel.AspNetCore.csproj" />
+        <Project Path="src/Jeninnet.MemSentinel.Blazor/Jeninnet.MemSentinel.Blazor.csproj" />
+        <Project Path="src/Jeninnet.MemSentinel.Hosting/Jeninnet.MemSentinel.Hosting.csproj" />
+        <Project Path="src/Jeninnet.MemSentinel.Desktop/Jeninnet.MemSentinel.Desktop.csproj" />
+        <Project Path="src/Jeninnet.MemSentinel.Analyzers/Jeninnet.MemSentinel.Analyzers.csproj" />
+        <Project Path="src/Jeninnet.MemSentinel.Analyzers.CodeFixes/Jeninnet.MemSentinel.Analyzers.CodeFixes.csproj" />
+        <Project Path="src/Jeninnet.MemSentinel.Tool/Jeninnet.MemSentinel.Tool.csproj" />
+        <Project Path="src/Jeninnet.MemSentinel.Benchmarks/Jeninnet.MemSentinel.Benchmarks.csproj" />
+        <Project Path="src/Jeninnet.MemSentinel.Testing/Jeninnet.MemSentinel.Testing.csproj" />
+        <Project Path="src/Jeninnet.MemSentinel.Testing.MSTest/Jeninnet.MemSentinel.Testing.MSTest.csproj" />
+        <Project Path="src/Jeninnet.MemSentinel.Maui/Jeninnet.MemSentinel.Maui.csproj" />
+    </Folder>
+
+    <Folder Name="/tests/">
+        <Project Path="tests/Jeninnet.MemSentinel.Core.Tests/Jeninnet.MemSentinel.Core.Tests.csproj" />
+        <Project Path="tests/Jeninnet.MemSentinel.Diagnostics.ClrMD.Tests/Jeninnet.MemSentinel.Diagnostics.ClrMD.Tests.csproj" />
+        <Project Path="tests/Jeninnet.MemSentinel.Integration.Tests/Jeninnet.MemSentinel.Integration.Tests.csproj" />
+        <Project Path="tests/Jeninnet.MemSentinel.Architecture.Tests/Jeninnet.MemSentinel.Architecture.Tests.csproj" />
+        <Project Path="tests/Jeninnet.MemSentinel.AspNetCore.Tests/Jeninnet.MemSentinel.AspNetCore.Tests.csproj" />
+        <Project Path="tests/Jeninnet.MemSentinel.Blazor.Tests/Jeninnet.MemSentinel.Blazor.Tests.csproj" />
+        <Project Path="tests/Jeninnet.MemSentinel.Hosting.Tests/Jeninnet.MemSentinel.Hosting.Tests.csproj" />
+        <Project Path="tests/Jeninnet.MemSentinel.Desktop.Tests/Jeninnet.MemSentinel.Desktop.Tests.csproj" />
+        <Project Path="tests/Jeninnet.MemSentinel.Analyzers.Tests/Jeninnet.MemSentinel.Analyzers.Tests.csproj" />
+        <Project Path="tests/Jeninnet.MemSentinel.Tool.Tests/Jeninnet.MemSentinel.Tool.Tests.csproj" />
+        <Project Path="tests/Jeninnet.MemSentinel.Testing.Tests/Jeninnet.MemSentinel.Testing.Tests.csproj" />
+        <Project Path="tests/Jeninnet.MemSentinel.Maui.Tests/Jeninnet.MemSentinel.Maui.Tests.csproj" />
+    </Folder>
+
+    <Folder Name="/samples/">
+        <Project Path="samples/Jeninnet.MemSentinel.Sample.Console/Jeninnet.MemSentinel.Sample.Console.csproj" />
+        <Project Path="samples/Jeninnet.MemSentinel.Sample.WebApi/Jeninnet.MemSentinel.Sample.WebApi.csproj" />
+        <Project Path="samples/Jeninnet.MemSentinel.Sample.BlazorServer/Jeninnet.MemSentinel.Sample.BlazorServer.csproj" />
+        <Project Path="samples/Jeninnet.MemSentinel.Sample.WorkerService/Jeninnet.MemSentinel.Sample.WorkerService.csproj" />
+        <Project Path="samples/Jeninnet.MemSentinel.Sample.Wpf/Jeninnet.MemSentinel.Sample.Wpf.csproj" />
+        <Project Path="samples/Jeninnet.MemSentinel.Sample.AotSmoke/Jeninnet.MemSentinel.Sample.AotSmoke.csproj" />
+        <Project Path="samples/Jeninnet.MemSentinel.Sample.Testing/Jeninnet.MemSentinel.Sample.Testing.csproj" />
+    </Folder>
+    <Folder Name="/src/shared/">
+        <Folder Name="SampleFixtures">
+            <File Path="src/shared/SampleFixtures/SampleFixtures.projitems" />
+            <File Path="src/shared/SampleFixtures/README.md" />
+            <File Path="src/shared/SampleFixtures/CheckTarget/FixedFetcher.cs" />
+            <File Path="src/shared/SampleFixtures/CheckTarget/LeakyFetcher.cs" />
+            <File Path="src/shared/SampleFixtures/Snapshots/baseline.json" />
+            <File Path="src/shared/SampleFixtures/Snapshots/current.json" />
+        </Folder>
+    </Folder>
+</Solution>
