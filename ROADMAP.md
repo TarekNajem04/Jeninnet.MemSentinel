@@ -45,7 +45,7 @@ and `Not planned`.
 - [x] **Samples** — Console, Web API, Blazor Server, Worker Service, WPF, AOT smoke (leak + fixed patterns).
 - [x] **Benchmarks** — suite + committed baseline + CI; middleware gate met (55.0 ns / 0 B).
 - [x] **Docs & site** — README, package READMEs, guides, DocFX with zero warnings.
-- [x] **CI/Release** — multi-OS CI, CodeQL, Sonar, benchmark/publish/validate workflows, assertion-policy gate.
+- [x] **CI/Release** — multi-OS CI, CodeQL (Default Setup), Sonar, benchmark/publish/validate workflows, assertion-policy gate.
 - [x] **Governance** — PublicAPI baselines + architecture tests, release notes, SECURITY/SUPPORT/CODEOWNERS.
 - [ ] **Growth (same preview)** — WebhookAlertSink (FR-06); allocation sampling with call stacks; PDB source-line attribution; `.dmp` import (+`.gcdump` ADR); retained size + dominators; MEM004–MEM009 (IDisposable, async void, timer, static, HttpClient, DbContext); `memsentinel` CLI (`check`/`budget`/`analyze`); `Jeninnet.MemSentinel.Testing` package; MAUI tracking (+ Unity ADR-BOUNDARY); pluggable `ILeakHeuristic` execution point; alert incident correlation. Publication is the last step of the preview.
 

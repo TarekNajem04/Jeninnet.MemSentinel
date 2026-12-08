@@ -31,7 +31,7 @@ First preview: the full in-process memory-leak and GC watchdog across ten packag
 - **Samples**: Console, Web API, Blazor Server, Worker Service, WPF (leak + fixed patterns), CLI fixtures, Testing probe demo, and a trim-safe AOT smoke sample (`dotnet publish -r win-x64` clean; ClrMD documented as non-trim-safe).
 - **Benchmarks**: BenchmarkDotNet suite (Watch, middleware, listener, retention analysis) with committed baseline and scheduled CI benchmarks; middleware gate met (55.0 ns / 0 B vs <=500 ns / <=64 B).
 - **Docs**: root README, nine package READMEs, API/CLI/scenarios/troubleshooting/requirements/publishing/GA-readiness docs, DocFX site (build `--warningsAsErrors`, GitHub Pages on release).
-- **CI/Release**: CI (Windows/Ubuntu/macOS), CodeQL, SonarCloud, benchmark workflow, tag-driven NuGet publish workflow (Trusted Publishing/OIDC) with all-packages verification, PR dry-run package validation, assertion-policy gate (`Jeninnet.Assertions` only).
+- **CI/Release**: CI (Windows/Ubuntu/macOS), CodeQL (Default Setup), SonarCloud, benchmark workflow, tag-driven NuGet publish workflow (Trusted Publishing/OIDC) with all-packages verification, PR dry-run package validation, assertion-policy gate (`Jeninnet.Assertions` only).
 - **Governance**: `PublicAPI.Shipped/Unshipped` baselines for all packages (reflection-generated, architecture-test enforced), dependency/layer architecture tests, release notes, SECURITY.md, SUPPORT.md, CODEOWNERS.
 
 ### Planned (same `1.0.0-preview.1` scope)

@@ -39,7 +39,7 @@
 - [x] CHANGELOG.md updated.
 - [x] Release notes draft: `docs/releases/v1.0.0-preview.1.md` and `.github/release-notes/v1.0.0-preview.1.md`.
 - [x] SECURITY.md, SUPPORT.md, CODEOWNERS present.
-- [x] CodeQL and SonarCloud workflows present.
+- [x] CodeQL (Default Setup) and SonarCloud workflows present.
 - [x] README + package READMEs + docs site/API/scenarios/troubleshooting/publishing.
 - [x] Trim smoke sample: `samples/Jeninnet.MemSentinel.Sample.AotSmoke` (trimmed publish clean; ClrMD documented as non-trim-safe).
 
