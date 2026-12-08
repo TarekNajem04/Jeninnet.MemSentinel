@@ -9,7 +9,12 @@ namespace Jeninnet.MemSentinel.Diagnostics.ClrMD.Tests;
 /// <summary>
 /// Tests for ClrMD retention resolver.
 /// </summary>
+/// <remarks>
+/// Serialized like <see cref="DumpHeapAnalyzerTests"/>: resolving attaches to the live process,
+/// and a concurrent attach corrupts the snapshot on loaded runners.
+/// </remarks>
 [TestClass]
+[DoNotParallelize]
 public sealed class ClrMdRetentionResolverTests {
     /// <summary>
     /// Repeated analyses are rate-limited before snapshot work.

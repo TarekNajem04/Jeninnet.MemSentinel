@@ -9,7 +9,12 @@ namespace Jeninnet.MemSentinel.Diagnostics.ClrMD.Tests;
 /// <summary>
 /// Tests for portable-PDB source-line attribution of retention paths.
 /// </summary>
+/// <remarks>
+/// Serialized like <see cref="DumpHeapAnalyzerTests"/>: the end-to-end test attaches to the live
+/// process, and a concurrent attach corrupts the snapshot on loaded runners.
+/// </remarks>
 [TestClass]
+[DoNotParallelize]
 public sealed class PdbSourceAttributionTests {
     private static SourceProbe? _retained;
 
@@ -136,6 +141,12 @@ public sealed class PdbSourceAttributionTests {
         var probe = new SourceProbe();
         _retained = probe;
         try {
+#pragma warning disable S1215 // Compact the ambient heap so the bounded scan reaches the rooted probe deterministically.
+            GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
+            GC.WaitForPendingFinalizers();
+            GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
+#pragma warning restore S1215
+
             // The coverage-instrumented test host heap is large; the default scan budget can be
             // exhausted before the probe is reached. Raise it so the test proves attribution,
             // not heap size luck.
