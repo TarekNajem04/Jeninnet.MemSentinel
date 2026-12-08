@@ -23,14 +23,14 @@ public sealed class AnalyzeCommandTests {
     public async Task MissingDumpIsUsageError() {
         var output = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
         var error = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
-        var code = await AnalyzeCommand.RunAsync(
+        var code = await AnalyzeCommand.RunAsync(new AnalyzeRequest(
             Path.Combine(Path.GetTempPath(), "MemSentinel.NoDump." + Guid.NewGuid().ToString("N") + ".dmp"),
             null,
             10,
             null,
             "text",
             output,
-            error).ConfigureAwait(false);
+            error)).ConfigureAwait(false);
         code.Should().Be(ExitCodes.UsageError);
     }
 
@@ -44,7 +44,7 @@ public sealed class AnalyzeCommandTests {
             await File.WriteAllBytesAsync(path, [0x4D, 0x44, 0x4D, 0x50, 0x00, 0x01]).ConfigureAwait(false);
             var output = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
             var error = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
-            var code = await AnalyzeCommand.RunAsync(path, null, 10, null, "text", output, error).ConfigureAwait(false);
+            var code = await AnalyzeCommand.RunAsync(new AnalyzeRequest(path, null, 10, null, "text", output, error)).ConfigureAwait(false);
             code.Should().Be(ExitCodes.UsageError);
         }
         finally {
@@ -62,7 +62,7 @@ public sealed class AnalyzeCommandTests {
             await File.WriteAllBytesAsync(path, [0x4D, 0x44, 0x4D, 0x50]).ConfigureAwait(false);
             var output = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
             var error = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
-            var code = await AnalyzeCommand.RunAsync(path, null, 0, null, "text", output, error).ConfigureAwait(false);
+            var code = await AnalyzeCommand.RunAsync(new AnalyzeRequest(path, null, 0, null, "text", output, error)).ConfigureAwait(false);
             code.Should().Be(ExitCodes.UsageError);
         }
         finally {
@@ -80,7 +80,7 @@ public sealed class AnalyzeCommandTests {
             await File.WriteAllBytesAsync(path, [0x4D, 0x44, 0x4D, 0x50]).ConfigureAwait(false);
             var output = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
             var error = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
-            var code = await AnalyzeCommand.RunAsync(path, null, 10, null, "yaml", output, error).ConfigureAwait(false);
+            var code = await AnalyzeCommand.RunAsync(new AnalyzeRequest(path, null, 10, null, "yaml", output, error)).ConfigureAwait(false);
             code.Should().Be(ExitCodes.UsageError);
         }
         finally {

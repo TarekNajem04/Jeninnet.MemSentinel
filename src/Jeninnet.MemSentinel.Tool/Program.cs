@@ -146,7 +146,7 @@ public static class Program {
             return ExitCodes.UsageError;
         }
 
-        return await AnalyzeCommand.RunAsync(dump, types, maxTypes, snapshotOut, format, Console.Out, Console.Error).ConfigureAwait(false);
+        return await AnalyzeCommand.RunAsync(new AnalyzeRequest(dump, types, maxTypes, snapshotOut, format, Console.Out, Console.Error)).ConfigureAwait(false);
     }
 
     private static bool IsHelp(string arg) =>

@@ -47,6 +47,27 @@ public sealed class AnalyzeFinding {
 }
 
 /// <summary>
+/// Options for a single <c>analyze</c> invocation.
+/// </summary>
+/// <param name="DumpPath">The full path of the <c>.dmp</c> file.</param>
+/// <param name="TargetTypes">Type names to analyze; <see langword="null"/> or empty inventories the top types.</param>
+/// <param name="MaxTypes">Maximum types for automatic inventory.</param>
+/// <param name="SnapshotOut">Optional snapshot file path recording this analysis for <c>budget</c>.</param>
+/// <param name="Format">Output format: <c>text</c> or <c>json</c>.</param>
+/// <param name="Output">The writer for findings.</param>
+/// <param name="Error">The writer for usage errors.</param>
+/// <param name="CancellationToken">Cancellation token.</param>
+public sealed record AnalyzeRequest(
+    string DumpPath,
+    IReadOnlyList<string>? TargetTypes,
+    int MaxTypes,
+    string? SnapshotOut,
+    string Format,
+    TextWriter Output,
+    TextWriter Error,
+    CancellationToken CancellationToken = default);
+
+/// <summary>
 /// Thin CLI adapter over <see cref="DumpHeapAnalyzer"/> for offline <c>.dmp</c> analysis.
 /// </summary>
 /// <remarks>
@@ -58,101 +79,123 @@ public static class AnalyzeCommand {
     /// <summary>
     /// Analyzes a dump file and writes the per-type retention summaries.
     /// </summary>
-    /// <param name="dumpPath">The full path of the <c>.dmp</c> file.</param>
-    /// <param name="targetTypes">Type names to analyze; <see langword="null"/> or empty inventories the top types.</param>
-    /// <param name="maxTypes">Maximum types for automatic inventory.</param>
-    /// <param name="snapshotOut">Optional snapshot file path recording this analysis for <c>budget</c>.</param>
-    /// <param name="format">Output format: <c>text</c> or <c>json</c>.</param>
-    /// <param name="output">The writer for findings.</param>
-    /// <param name="error">The writer for usage errors.</param>
-    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <param name="request">The analysis request.</param>
     /// <returns>
     /// <see cref="ExitCodes.Success"/> when the analysis completes,
     /// <see cref="ExitCodes.UsageError"/> for bad arguments, missing files, or unreadable dumps.
     /// </returns>
-    public static async Task<int> RunAsync(
-        string dumpPath,
-        IReadOnlyList<string>? targetTypes,
-        int maxTypes,
-        string? snapshotOut,
-        string format,
-        TextWriter output,
-        TextWriter error,
-        CancellationToken cancellationToken = default) {
-        ArgumentNullException.ThrowIfNull(output);
-        ArgumentNullException.ThrowIfNull(error);
+    public static async Task<int> RunAsync(AnalyzeRequest request) {
+        ArgumentNullException.ThrowIfNull(request);
 
-        if(string.IsNullOrWhiteSpace(dumpPath) || !File.Exists(dumpPath)) {
-            await error.WriteLineAsync("Dump file '" + dumpPath + "' does not exist.").ConfigureAwait(false);
-            return ExitCodes.UsageError;
-        }
-
-        if(maxTypes < 1) {
-            await error.WriteLineAsync("--max-types must be greater than zero.").ConfigureAwait(false);
-            return ExitCodes.UsageError;
-        }
-
-        if(!IsFormatSupported(format)) {
-            await error.WriteLineAsync("Unsupported format '" + format + "'. Use --format text|json.").ConfigureAwait(false);
-            return ExitCodes.UsageError;
+        var validation = await ValidateInputsAsync(request).ConfigureAwait(false);
+        if(validation is not null) {
+            return validation.Value;
         }
 
         var options = new DumpAnalysisOptions();
-        IReadOnlyList<DumpTypeSummary>? summaries;
-        try {
-            summaries = DumpHeapAnalyzer.AnalyzeTypes(
-                dumpPath,
-                targetTypes is null || targetTypes.Count == 0 ? null : targetTypes,
-                options,
-                maxTypes,
-                null,
-                cancellationToken);
-        }
-#pragma warning disable CA1031 // Offline dump analysis must degrade to a CLI error, never throw.
-        catch(Exception ex) when(ex is not OperationCanceledException) {
-            await error.WriteLineAsync("Unable to analyze dump '" + dumpPath + "': " + ex.Message).ConfigureAwait(false);
-            return ExitCodes.UsageError;
-        }
-#pragma warning restore CA1031
-
+        var summaries = await AnalyzeDumpAsync(request, options).ConfigureAwait(false);
         if(summaries is null) {
-            await error.WriteLineAsync("Unable to open dump '" + dumpPath + "'.").ConfigureAwait(false);
             return ExitCodes.UsageError;
         }
 
-        if(!string.IsNullOrWhiteSpace(snapshotOut)) {
+        if(!string.IsNullOrWhiteSpace(request.SnapshotOut)) {
             var snapshot = ToSnapshot(summaries, options);
-            if(!SnapshotStore.TrySave(snapshotOut, snapshot, out var saveError)) {
-                await error.WriteLineAsync(saveError).ConfigureAwait(false);
+            if(!SnapshotStore.TrySave(request.SnapshotOut, snapshot, out var saveError)) {
+                await request.Error.WriteLineAsync(saveError).ConfigureAwait(false);
                 return ExitCodes.UsageError;
             }
         }
 
-        var findings = ToFindings(summaries);
-        if(IsJson(format)) {
-            await output.WriteLineAsync(ToolJson.Serialize(findings)).ConfigureAwait(false);
-        } else {
-            foreach(var finding in findings) {
-                cancellationToken.ThrowIfCancellationRequested();
-                await output.WriteLineAsync(
-                    finding.Type + ": instances " + finding.InstanceCount.ToString(System.Globalization.CultureInfo.InvariantCulture)
-                    + ", shallow " + finding.ShallowBytes.ToString(System.Globalization.CultureInfo.InvariantCulture)
-                    + " bytes, retained " + finding.RetainedBytes.ToString(System.Globalization.CultureInfo.InvariantCulture)
-                    + " bytes" + (finding.IsApproximate ? " (approximate)" : string.Empty)).ConfigureAwait(false);
-                if(!string.IsNullOrEmpty(finding.SamplePath)) {
-                    await output.WriteLineAsync("  path: " + finding.SamplePath).ConfigureAwait(false);
-                }
+        await RenderAsync(ToFindings(summaries), request).ConfigureAwait(false);
+        return ExitCodes.Success;
+    }
 
-                if(!string.IsNullOrEmpty(finding.Diagnosis)) {
-                    await output.WriteLineAsync("  diagnosis: " + finding.Diagnosis).ConfigureAwait(false);
-                }
-            }
-
-            await output.WriteLineAsync(
-                findings.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) + " type(s) analyzed.").ConfigureAwait(false);
+    /// <summary>
+    /// Validates the request inputs, reporting the first problem.
+    /// </summary>
+    /// <param name="request">The analysis request.</param>
+    /// <returns>UsageError after reporting, or null when the inputs are valid.</returns>
+    private static async Task<int?> ValidateInputsAsync(AnalyzeRequest request) {
+        if(string.IsNullOrWhiteSpace(request.DumpPath) || !File.Exists(request.DumpPath)) {
+            await request.Error.WriteLineAsync("Dump file '" + request.DumpPath + "' does not exist.").ConfigureAwait(false);
+            return ExitCodes.UsageError;
         }
 
-        return ExitCodes.Success;
+        if(request.MaxTypes < 1) {
+            await request.Error.WriteLineAsync("--max-types must be greater than zero.").ConfigureAwait(false);
+            return ExitCodes.UsageError;
+        }
+
+        if(!IsFormatSupported(request.Format)) {
+            await request.Error.WriteLineAsync("Unsupported format '" + request.Format + "'. Use --format text|json.").ConfigureAwait(false);
+            return ExitCodes.UsageError;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Analyzes the dump, reporting failures as CLI errors.
+    /// </summary>
+    /// <param name="request">The analysis request.</param>
+    /// <param name="options">The dump analysis budgets.</param>
+    /// <returns>The summaries, or null after reporting when the dump cannot be analyzed.</returns>
+    private static async Task<IReadOnlyList<DumpTypeSummary>?> AnalyzeDumpAsync(
+        AnalyzeRequest request,
+        DumpAnalysisOptions options) {
+        IReadOnlyList<DumpTypeSummary>? summaries;
+        try {
+            summaries = DumpHeapAnalyzer.AnalyzeTypes(
+                request.DumpPath,
+                request.TargetTypes is null || request.TargetTypes.Count == 0 ? null : request.TargetTypes,
+                options,
+                request.MaxTypes,
+                null,
+                request.CancellationToken);
+        }
+#pragma warning disable CA1031 // Offline dump analysis must degrade to a CLI error, never throw.
+        catch(Exception ex) when(ex is not OperationCanceledException) {
+            await request.Error.WriteLineAsync("Unable to analyze dump '" + request.DumpPath + "': " + ex.Message).ConfigureAwait(false);
+            return null;
+        }
+#pragma warning restore CA1031
+
+        if(summaries is null) {
+            await request.Error.WriteLineAsync("Unable to open dump '" + request.DumpPath + "'.").ConfigureAwait(false);
+        }
+
+        return summaries;
+    }
+
+    /// <summary>
+    /// Renders findings in the requested format.
+    /// </summary>
+    /// <param name="findings">The findings to render.</param>
+    /// <param name="request">The analysis request.</param>
+    private static async Task RenderAsync(List<AnalyzeFinding> findings, AnalyzeRequest request) {
+        if(IsJson(request.Format)) {
+            await request.Output.WriteLineAsync(ToolJson.Serialize(findings)).ConfigureAwait(false);
+            return;
+        }
+
+        foreach(var finding in findings) {
+            request.CancellationToken.ThrowIfCancellationRequested();
+            await request.Output.WriteLineAsync(
+                finding.Type + ": instances " + finding.InstanceCount.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                + ", shallow " + finding.ShallowBytes.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                + " bytes, retained " + finding.RetainedBytes.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                + " bytes" + (finding.IsApproximate ? " (approximate)" : string.Empty)).ConfigureAwait(false);
+            if(!string.IsNullOrEmpty(finding.SamplePath)) {
+                await request.Output.WriteLineAsync("  path: " + finding.SamplePath).ConfigureAwait(false);
+            }
+
+            if(!string.IsNullOrEmpty(finding.Diagnosis)) {
+                await request.Output.WriteLineAsync("  diagnosis: " + finding.Diagnosis).ConfigureAwait(false);
+            }
+        }
+
+        await request.Output.WriteLineAsync(
+            findings.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) + " type(s) analyzed.").ConfigureAwait(false);
     }
 
     private static List<AnalyzeFinding> ToFindings(IReadOnlyList<DumpTypeSummary> summaries) {

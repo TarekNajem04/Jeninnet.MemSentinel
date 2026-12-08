@@ -298,19 +298,7 @@ public static class DominatorAnalysis {
             List<ulong> order,
             Dictionary<ulong, ulong> idom,
             CancellationToken cancellationToken) {
-            var childrenOf = new Dictionary<ulong, List<ulong>>();
-            foreach(var pair in idom) {
-                if(pair.Key == SUPER_ROOT) {
-                    continue;
-                }
-
-                if(!childrenOf.TryGetValue(pair.Value, out var siblings)) {
-                    siblings = [];
-                    childrenOf[pair.Value] = siblings;
-                }
-
-                siblings.Add(pair.Key);
-            }
+            var childrenOf = BuildChildrenMap(idom);
 
             var retained = new Dictionary<ulong, ulong>(_reachable.Count + 1);
             for(var i = order.Count - 1; i >= 0; i--) {
@@ -335,6 +323,24 @@ public static class DominatorAnalysis {
             }
 
             return new DominatorResult(retainedOut, idomOut, false);
+        }
+
+        private static Dictionary<ulong, List<ulong>> BuildChildrenMap(Dictionary<ulong, ulong> idom) {
+            var childrenOf = new Dictionary<ulong, List<ulong>>();
+            foreach(var pair in idom) {
+                if(pair.Key == SUPER_ROOT) {
+                    continue;
+                }
+
+                if(!childrenOf.TryGetValue(pair.Value, out var siblings)) {
+                    siblings = [];
+                    childrenOf[pair.Value] = siblings;
+                }
+
+                siblings.Add(pair.Key);
+            }
+
+            return childrenOf;
         }
 
         private static ulong Intersect(

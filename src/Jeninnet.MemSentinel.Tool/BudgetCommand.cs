@@ -100,55 +100,76 @@ public static class BudgetCommand {
         ArgumentNullException.ThrowIfNull(output);
         ArgumentNullException.ThrowIfNull(error);
 
+        var inputs = await LoadInputsAsync(baselinePath, currentPath, maxNewBytes, format, error).ConfigureAwait(false);
+        if(inputs is null) {
+            return ExitCodes.UsageError;
+        }
+
+        var result = Compare(inputs.Baseline, inputs.Current, maxNewBytes);
+        await RenderReportAsync(result, format, output).ConfigureAwait(false);
+
+        return result.Exceeded ? ExitCodes.ViolationsFound : ExitCodes.Success;
+    }
+
+    private sealed record BudgetInputs(HeapSnapshot Baseline, HeapSnapshot Current);
+
+    private static async Task<BudgetInputs?> LoadInputsAsync(
+        string baselinePath,
+        string currentPath,
+        long maxNewBytes,
+        string format,
+        TextWriter error) {
         if(maxNewBytes < 0) {
             await error.WriteLineAsync("--max-new-bytes must be zero or greater.").ConfigureAwait(false);
-            return ExitCodes.UsageError;
+            return null;
         }
 
         if(!IsFormatSupported(format)) {
             await error.WriteLineAsync("Unsupported format '" + format + "'. Use --format text|json.").ConfigureAwait(false);
-            return ExitCodes.UsageError;
+            return null;
         }
 
         if(!SnapshotStore.TryLoad(baselinePath, out var baseline, out var baselineError) || baseline is null) {
             await error.WriteLineAsync(baselineError).ConfigureAwait(false);
-            return ExitCodes.UsageError;
+            return null;
         }
 
         if(!SnapshotStore.TryLoad(currentPath, out var current, out var currentError) || current is null) {
             await error.WriteLineAsync(currentError).ConfigureAwait(false);
-            return ExitCodes.UsageError;
+            return null;
         }
 
         if(!string.Equals(baseline.OptionsHash, current.OptionsHash, StringComparison.Ordinal)) {
             await error.WriteLineAsync(
                 "Snapshots are not comparable: options hashes differ ('" + baseline.OptionsHash + "' vs '" + current.OptionsHash + "').").ConfigureAwait(false);
-            return ExitCodes.UsageError;
+            return null;
         }
 
-        var result = Compare(baseline, current, maxNewBytes);
+        return new BudgetInputs(baseline, current);
+    }
+
+    private static async Task RenderReportAsync(BudgetResult result, string format, TextWriter output) {
         if(IsJson(format)) {
             await output.WriteLineAsync(ToolJson.Serialize(result)).ConfigureAwait(false);
-        } else {
-            await output.WriteLineAsync(
-                "Budget: new bytes " + result.NewBytes.ToString(System.Globalization.CultureInfo.InvariantCulture)
-                + " / max " + result.MaxNewBytes.ToString(System.Globalization.CultureInfo.InvariantCulture)
-                + ", new types " + result.NewTypes.ToString(System.Globalization.CultureInfo.InvariantCulture)
-                + ", removed types " + result.RemovedTypes.ToString(System.Globalization.CultureInfo.InvariantCulture)
-                + ": " + (result.Exceeded ? "EXCEEDED" : "OK")).ConfigureAwait(false);
-            foreach(var delta in result.Deltas) {
-                if(delta.NewBytes == 0) {
-                    continue;
-                }
-
-                await output.WriteLineAsync(
-                    "  " + delta.Type + ": +" + delta.NewBytes.ToString(System.Globalization.CultureInfo.InvariantCulture)
-                    + " bytes (" + delta.BaselineBytes.ToString(System.Globalization.CultureInfo.InvariantCulture)
-                    + " -> " + delta.CurrentBytes.ToString(System.Globalization.CultureInfo.InvariantCulture) + ")").ConfigureAwait(false);
-            }
+            return;
         }
 
-        return result.Exceeded ? ExitCodes.ViolationsFound : ExitCodes.Success;
+        await output.WriteLineAsync(
+            "Budget: new bytes " + result.NewBytes.ToString(System.Globalization.CultureInfo.InvariantCulture)
+            + " / max " + result.MaxNewBytes.ToString(System.Globalization.CultureInfo.InvariantCulture)
+            + ", new types " + result.NewTypes.ToString(System.Globalization.CultureInfo.InvariantCulture)
+            + ", removed types " + result.RemovedTypes.ToString(System.Globalization.CultureInfo.InvariantCulture)
+            + ": " + (result.Exceeded ? "EXCEEDED" : "OK")).ConfigureAwait(false);
+        foreach(var delta in result.Deltas) {
+            if(delta.NewBytes == 0) {
+                continue;
+            }
+
+            await output.WriteLineAsync(
+                "  " + delta.Type + ": +" + delta.NewBytes.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                + " bytes (" + delta.BaselineBytes.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                + " -> " + delta.CurrentBytes.ToString(System.Globalization.CultureInfo.InvariantCulture) + ")").ConfigureAwait(false);
+        }
     }
 
     /// <summary>

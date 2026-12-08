@@ -175,53 +175,14 @@ public static class CheckCommand {
 
     private static async Task<CheckAnalysis> AnalyzeAsync(List<string> files, CancellationToken cancellationToken) {
         var result = new CheckAnalysis();
-        var trees = new List<SyntaxTree>(files.Count);
-        foreach(var file in files) {
-            cancellationToken.ThrowIfCancellationRequested();
-            string text;
-            try {
-                text = await File.ReadAllTextAsync(file, cancellationToken).ConfigureAwait(false);
-            }
-            catch(IOException ex) {
-                result.Failures.Add("Unable to read '" + file + "': " + ex.Message);
-                continue;
-            }
-            catch(UnauthorizedAccessException ex) {
-                result.Failures.Add("Unable to read '" + file + "': " + ex.Message);
-                continue;
-            }
-
-            trees.Add(CSharpSyntaxTree.ParseText(text, path: file, cancellationToken: cancellationToken));
-        }
+        var trees = await ReadTreesAsync(files, result, cancellationToken).ConfigureAwait(false);
 
         if(result.Failures.Count > 0) {
             return result;
         }
 
-        var compilation = CSharpCompilation.Create(
-            "MemSentinelCheck",
-            trees,
-            FrameworkReferences(),
-            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
-        var analyzerOptions = new CompilationWithAnalyzersOptions(
-            new AnalyzerOptions([]),
-            onAnalyzerException: null,
-            concurrentAnalysis: true,
-            logAnalyzerExecutionTime: false);
-        var withAnalyzers = compilation.WithAnalyzers([.. _analyzers], analyzerOptions);
-        var diagnostics = await withAnalyzers.GetAnalyzerDiagnosticsAsync(cancellationToken).ConfigureAwait(false);
-
-        foreach(var diagnostic in diagnostics) {
-            if(string.Equals(diagnostic.Id, "AD0001", StringComparison.Ordinal)) {
-                // Roslyn turns an analyzer exception into AD0001; dropping it would report success.
-                result.Failures.Add("Analyzer failure: " + diagnostic.GetMessage(System.Globalization.CultureInfo.InvariantCulture));
-                continue;
-            }
-
-            if(IsMemFinding(diagnostic)) {
-                result.Findings.Add(ToFinding(diagnostic));
-            }
-        }
+        var diagnostics = await RunAnalyzersAsync(trees, cancellationToken).ConfigureAwait(false);
+        CollectDiagnostics(diagnostics, result);
 
         result.Findings.Sort(static (left, right) => {
             var byPath = string.CompareOrdinal(left.Path, right.Path);
@@ -238,6 +199,77 @@ public static class CheckCommand {
             return byColumn != 0 ? byColumn : string.CompareOrdinal(left.Id, right.Id);
         });
         return result;
+    }
+
+    private static async Task<List<SyntaxTree>> ReadTreesAsync(
+        List<string> files,
+        CheckAnalysis result,
+        CancellationToken cancellationToken) {
+        var trees = new List<SyntaxTree>(files.Count);
+        foreach(var file in files) {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            var text = await TryReadSourceAsync(file, result, cancellationToken).ConfigureAwait(false);
+            if(text is null) {
+                continue;
+            }
+
+            trees.Add(CSharpSyntaxTree.ParseText(text, path: file, cancellationToken: cancellationToken));
+        }
+
+        return trees;
+    }
+
+    /// <summary>
+    /// Reads one source file, recording a failure instead of throwing.
+    /// </summary>
+    /// <param name="file">The source file path.</param>
+    /// <param name="result">The analysis collecting failures.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>The source text, or null when the file cannot be read.</returns>
+    private static async Task<string?> TryReadSourceAsync(string file, CheckAnalysis result, CancellationToken cancellationToken) {
+        try {
+            return await File.ReadAllTextAsync(file, cancellationToken).ConfigureAwait(false);
+        }
+        catch(IOException ex) {
+            result.Failures.Add("Unable to read '" + file + "': " + ex.Message);
+            return null;
+        }
+        catch(UnauthorizedAccessException ex) {
+            result.Failures.Add("Unable to read '" + file + "': " + ex.Message);
+            return null;
+        }
+    }
+
+    private static async Task<ImmutableArray<Diagnostic>> RunAnalyzersAsync(
+        List<SyntaxTree> trees,
+        CancellationToken cancellationToken) {
+        var compilation = CSharpCompilation.Create(
+            "MemSentinelCheck",
+            trees,
+            FrameworkReferences(),
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+        var analyzerOptions = new CompilationWithAnalyzersOptions(
+            new AnalyzerOptions([]),
+            onAnalyzerException: null,
+            concurrentAnalysis: true,
+            logAnalyzerExecutionTime: false);
+        var withAnalyzers = compilation.WithAnalyzers([.. _analyzers], analyzerOptions);
+        return await withAnalyzers.GetAnalyzerDiagnosticsAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    private static void CollectDiagnostics(ImmutableArray<Diagnostic> diagnostics, CheckAnalysis result) {
+        foreach(var diagnostic in diagnostics) {
+            if(string.Equals(diagnostic.Id, "AD0001", StringComparison.Ordinal)) {
+                // Roslyn turns an analyzer exception into AD0001; dropping it would report success.
+                result.Failures.Add("Analyzer failure: " + diagnostic.GetMessage(System.Globalization.CultureInfo.InvariantCulture));
+                continue;
+            }
+
+            if(IsMemFinding(diagnostic)) {
+                result.Findings.Add(ToFinding(diagnostic));
+            }
+        }
     }
 
     /// <summary>
