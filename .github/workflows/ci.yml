@@ -1,0 +1,173 @@
+name: CI
+
+on:
+  workflow_dispatch:
+
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'samples/**'
+      - 'docs/**'
+      - 'scripts/**'
+      - '**.csproj'
+      - '**.slnx'
+      - 'Directory.Packages.props'
+      - 'Directory.Build.props'
+      - 'Directory.Build.targets'
+      - 'global.json'
+      - 'README.md'
+      - '.editorconfig'
+      - '.gitattributes'
+      - '.github/workflows/ci.yml'
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'samples/**'
+      - 'docs/**'
+      - 'scripts/**'
+      - '**.csproj'
+      - '**.slnx'
+      - 'Directory.Packages.props'
+      - 'Directory.Build.props'
+      - 'Directory.Build.targets'
+      - 'global.json'
+      - 'README.md'
+      - '.editorconfig'
+      - '.gitattributes'
+      - '.github/workflows/ci.yml'
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  format:
+
+    name: Format
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore Jeninnet.MemSentinel.slnx
+
+      - name: Check assertion policy (Jeninnet.Assertions only)
+        shell: pwsh
+        run: pwsh scripts/test/check-assert-usage.ps1
+
+      - name: Verify formatting
+        run: dotnet format Jeninnet.MemSentinel.slnx --verify-no-changes --no-restore
+
+  build-and-test:
+
+    name: Build, Test & Pack (${{ matrix.os }})
+
+    runs-on: ${{ matrix.os }}
+
+    timeout-minutes: 60
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        os:
+          - windows-latest
+          - ubuntu-latest
+          - macos-latest
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET SDK (global.json)
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Install .NET 10 SDK/runtime for the test projects
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          # The test projects target net10.0; their test host needs the .NET 10 runtime.
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore Jeninnet.MemSentinel.slnx
+
+      - name: Build (all target frameworks)
+        run: dotnet build Jeninnet.MemSentinel.slnx --configuration Release --no-restore -warnaserror
+
+      - name: Test with coverage
+        # run-tests skips netX-windows test projects (Desktop/WPF) off Windows:
+        # their testhost cannot execute on Linux/macOS runners.
+        shell: pwsh
+        run: >
+          pwsh scripts/test/run-tests.ps1
+          -Configuration Release
+          -NoBuild
+          -Settings tests/coverage.runsettings
+          -Collect 'XPlat Code Coverage'
+          -Trx
+          -ResultsDirectory TestResults/${{ matrix.os }}
+
+      - name: Pack packages
+        run: >
+          dotnet pack Jeninnet.MemSentinel.slnx
+          --configuration Release
+          --no-build
+          --output artifacts/packages
+
+      - name: Upload coverage report
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: coverage-report
+          path: TestResults/${{ matrix.os }}/**/coverage.cobertura.xml
+          if-no-files-found: error
+
+      - name: Upload packages
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: nuget-packages
+          path: artifacts/packages/*.nupkg
+          if-no-files-found: error
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: test-results-${{ matrix.os }}
+          path: TestResults/${{ matrix.os }}
+          if-no-files-found: ignore

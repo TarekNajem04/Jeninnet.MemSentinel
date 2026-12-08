@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup Label="Target frameworks">
+        <TargetFrameworks>$(RuntimeTargetFrameworks)</TargetFrameworks>
+        <TargetFramework Condition="'$(TargetFrameworks)' != ''"></TargetFramework>
+        <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <RootNamespace>Jeninnet.MemSentinel.Diagnostics.ClrMD</RootNamespace>
+        <AssemblyName>Jeninnet.MemSentinel.Diagnostics.ClrMD</AssemblyName>
+        <Description>Optional ClrMD-powered retention-path and reference-graph analysis for Jeninnet.MemSentinel.</Description>
+        <PackageTags>memory;memory-leak;gc;diagnostics;clrmd;retention-path</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Jeninnet.MemSentinel.Core\Jeninnet.MemSentinel.Core.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Diagnostics.Runtime" />
+        <PackageReference Include="System.Collections.Immutable" />
+        <PackageReference Include="System.Reflection.Metadata" />
+    </ItemGroup>
+
+</Project>

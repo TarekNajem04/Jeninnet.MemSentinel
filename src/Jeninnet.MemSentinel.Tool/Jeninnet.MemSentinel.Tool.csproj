@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Jeninnet.MemSentinel.Tool</RootNamespace>
+    <AssemblyName>Jeninnet.MemSentinel.Tool</AssemblyName>
+    <Description>memsentinel command-line interface: static-analysis check, snapshot budget, and offline dump analysis.</Description>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Jeninnet.MemSentinel.Analyzers\Jeninnet.MemSentinel.Analyzers.csproj" />
+    <ProjectReference Include="..\Jeninnet.MemSentinel.Diagnostics.ClrMD\Jeninnet.MemSentinel.Diagnostics.ClrMD.csproj" />
+  </ItemGroup>
+
+</Project>

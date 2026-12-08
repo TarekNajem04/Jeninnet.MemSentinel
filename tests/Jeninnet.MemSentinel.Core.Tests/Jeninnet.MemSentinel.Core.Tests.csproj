@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFrameworks>$(RuntimeTargetFrameworks)</TargetFrameworks>
+        <!--
+            Per-framework output is mandatory for multi-targeted test projects: with one shared
+            folder the last built TFM overwrites the others' runtimeconfig/deps.json, and VS test
+            discovery then loads a net11 dependency graph under the net8 test host (the
+            System.Collections.Immutable 10.0.0.0 load failure). The global default stays false
+            for single-target package output.
+        -->
+        <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+        <IsPackable>false</IsPackable>
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+        <IsTestProject>true</IsTestProject>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" />
+        <PackageReference Include="Jeninnet.Assertions.MSTest" />
+        <PackageReference Include="MSTest" />
+        <PackageReference Include="MSTest.TestAdapter" />
+        <PackageReference Include="coverlet.collector" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\Jeninnet.MemSentinel.Core\Jeninnet.MemSentinel.Core.csproj" />
+    </ItemGroup>
+
+</Project>

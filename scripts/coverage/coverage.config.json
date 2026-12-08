@@ -1,0 +1,39 @@
+{
+    "$schema": "./coverage.schema.json",
+
+    "coverage": {
+        "resultsDirectory": "TestResults",
+        "reportDirectory": "artifacts/coverage",
+
+        "reportTypes": [
+            "Html",
+            "HtmlSummary",
+            "TextSummary"
+        ]
+    },
+
+    "test": {
+        "command": "dotnet test",
+        "arguments": [
+            "--collect:XPlat Code Coverage"
+        ]
+    },
+
+    "reportGenerator": {
+        "toolCommand": "reportgenerator",
+
+        "assemblyFilters": [
+            "+Jeninnet.MemSentinel.Core",
+            "+Jeninnet.MemSentinel.Diagnostics.ClrMD",
+            "+Jeninnet.MemSentinel.AspNetCore",
+            "+Jeninnet.MemSentinel.Blazor",
+            "+Jeninnet.MemSentinel.Hosting",
+            "+Jeninnet.MemSentinel.Desktop",
+            "+Jeninnet.MemSentinel.Analyzers"
+        ]
+    },
+
+    "behavior": {
+        "openReport": true
+    }
+}

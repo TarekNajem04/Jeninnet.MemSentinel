@@ -1,0 +1,217 @@
+﻿#nullable enable
+Jeninnet.MemSentinel.Core.Abstractions.IAlertSink
+Jeninnet.MemSentinel.Core.Abstractions.IAlertSink.Publish: Void Publish(Jeninnet.MemSentinel.Core.Models.MemoryAlert)
+Jeninnet.MemSentinel.Core.Abstractions.ILeakHeuristic
+Jeninnet.MemSentinel.Core.Abstractions.ILeakHeuristic.Category: Jeninnet.MemSentinel.Core.Models.LeakCategory Category
+Jeninnet.MemSentinel.Core.Abstractions.ILeakHeuristic.Name: System.String Name
+Jeninnet.MemSentinel.Core.Abstractions.ILeakHeuristicEvaluator
+Jeninnet.MemSentinel.Core.Abstractions.ILeakHeuristicEvaluator.Evaluate: Jeninnet.MemSentinel.Core.Models.MemoryAlert? Evaluate(Jeninnet.MemSentinel.Core.Abstractions.LeakEvaluationContext)
+Jeninnet.MemSentinel.Core.Abstractions.IMemSentinel
+Jeninnet.MemSentinel.Core.Abstractions.IMemSentinel.Watch: Void Watch(System.Object, System.String, System.Nullable<Int32>)
+Jeninnet.MemSentinel.Core.Abstractions.IRetentionPathResolver
+Jeninnet.MemSentinel.Core.Abstractions.IRetentionPathResolver.ResolveRetainingPath: System.String ResolveRetainingPath(System.Object)
+Jeninnet.MemSentinel.Core.Abstractions.LeakEvaluationContext
+Jeninnet.MemSentinel.Core.Abstractions.LeakEvaluationContext.CurrentGen2Count: Int32 CurrentGen2Count
+Jeninnet.MemSentinel.Core.Abstractions.LeakEvaluationContext.MaxSurvivedGen2Collections: Int32 MaxSurvivedGen2Collections
+Jeninnet.MemSentinel.Core.Abstractions.LeakEvaluationContext.SurvivedGen2Collections: Int32 SurvivedGen2Collections
+Jeninnet.MemSentinel.Core.Abstractions.LeakEvaluationContext.Tag: System.String? Tag
+Jeninnet.MemSentinel.Core.Abstractions.LeakEvaluationContext.Target: System.Object Target
+Jeninnet.MemSentinel.Core.Abstractions.LeakEvaluationContext.TypeName: System.String TypeName
+Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent
+Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent..ctor: Void .ctor(Int32)
+Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent.Deconstruct: Void Deconstruct(Int32 ByRef)
+Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent.Equals: Boolean Equals(Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent)
+Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent.Equals: Boolean Equals(System.Object)
+Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent.Generation: Int32 Generation
+Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent.GetHashCode: Int32 GetHashCode()
+Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent.ToString: System.String ToString()
+Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent.op_Equality: Boolean op_Equality(Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent, Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent)
+Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent.op_Inequality: Boolean op_Inequality(Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent, Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent)
+Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent
+Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent..ctor: Void .ctor(UInt64, UInt64, UInt64, UInt64, UInt32)
+Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent.Deconstruct: Void Deconstruct(UInt64 ByRef, UInt64 ByRef, UInt64 ByRef, UInt64 ByRef, UInt32 ByRef)
+Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent.Equals: Boolean Equals(Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent)
+Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent.Equals: Boolean Equals(System.Object)
+Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent.GenerationSize0: UInt64 GenerationSize0
+Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent.GenerationSize1: UInt64 GenerationSize1
+Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent.GenerationSize2: UInt64 GenerationSize2
+Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent.GetHashCode: Int32 GetHashCode()
+Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent.LohSize: UInt64 LohSize
+Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent.PinnedObjectCount: UInt32 PinnedObjectCount
+Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent.ToString: System.String ToString()
+Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent.op_Equality: Boolean op_Equality(Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent, Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent)
+Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent.op_Inequality: Boolean op_Inequality(Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent, Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent)
+Jeninnet.MemSentinel.Core.Diagnostics.RuntimeDiagnosticsListener
+Jeninnet.MemSentinel.Core.Diagnostics.RuntimeDiagnosticsListener..ctor: Void .ctor(System.Action`1[Jeninnet.MemSentinel.Core.Diagnostics.GcEndEvent], System.Action`1[Jeninnet.MemSentinel.Core.Diagnostics.GcHeapStatsEvent], System.String, System.Action`1[Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent], System.Boolean)
+Jeninnet.MemSentinel.Core.Diagnostics.RuntimeDiagnosticsListener.Disable: Void Disable()
+Jeninnet.MemSentinel.Core.Diagnostics.RuntimeDiagnosticsListener.Dispose: Void Dispose()
+Jeninnet.MemSentinel.Core.Diagnostics.RuntimeDiagnosticsListener.Enable: Void Enable()
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent..ctor: Void .ctor(System.String, Int64, System.String)
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent.CallStack: System.String CallStack
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent.Deconstruct: Void Deconstruct(System.String ByRef, Int64 ByRef, System.String ByRef)
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent.Equals: Boolean Equals(Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent)
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent.Equals: Boolean Equals(System.Object)
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent.GetHashCode: Int32 GetHashCode()
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent.ObjectSizeBytes: Int64 ObjectSizeBytes
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent.ToString: System.String ToString()
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent.TypeName: System.String TypeName
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent.op_Equality: Boolean op_Equality(Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent, Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent)
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent.op_Inequality: Boolean op_Inequality(Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent, Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent)
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationTracker
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationTracker..ctor: Void .ctor(Int32)
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationTracker.DroppedTypeCount: Int32 DroppedTypeCount
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationTracker.GetTopTypes: System.Collections.Generic.IReadOnlyList`1[System.String] GetTopTypes(Int32)
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationTracker.Track: Void Track(Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationEvent)
+Jeninnet.MemSentinel.Core.Diagnostics.SampledAllocationTracker.TrackedTypeCount: Int32 TrackedTypeCount
+Jeninnet.MemSentinel.Core.Engine.CoreSentinelEngine
+Jeninnet.MemSentinel.Core.Engine.CoreSentinelEngine..ctor: Void .ctor(Jeninnet.MemSentinel.Core.Abstractions.IAlertSink, Jeninnet.MemSentinel.Core.Options.MemSentinelOptions, Jeninnet.MemSentinel.Core.Abstractions.IRetentionPathResolver, Func<Boolean>)
+Jeninnet.MemSentinel.Core.Engine.CoreSentinelEngine.DisposeAsync: System.Threading.Tasks.ValueTask DisposeAsync()
+Jeninnet.MemSentinel.Core.Engine.CoreSentinelEngine.DroppedEntries: Int32 DroppedEntries
+Jeninnet.MemSentinel.Core.Engine.CoreSentinelEngine.ResolveRetentionPath: System.String ResolveRetentionPath(System.Object)
+Jeninnet.MemSentinel.Core.Engine.CoreSentinelEngine.Watch: Void Watch(System.Object, System.String, System.Nullable<Int32>)
+Jeninnet.MemSentinel.Core.Heuristics.Gen2GrowthSlopeHeuristic
+Jeninnet.MemSentinel.Core.Heuristics.Gen2GrowthSlopeHeuristic..ctor: Void .ctor()
+Jeninnet.MemSentinel.Core.Heuristics.Gen2GrowthSlopeHeuristic.Category: Jeninnet.MemSentinel.Core.Models.LeakCategory Category
+Jeninnet.MemSentinel.Core.Heuristics.Gen2GrowthSlopeHeuristic.Evaluate: Jeninnet.MemSentinel.Core.Models.MemoryAlert Evaluate(System.Collections.Generic.IReadOnlyList`1[System.Int64], Int32, Int32, Int64)
+Jeninnet.MemSentinel.Core.Heuristics.Gen2GrowthSlopeHeuristic.Name: System.String Name
+Jeninnet.MemSentinel.Core.Heuristics.LohFragmentationHeuristic
+Jeninnet.MemSentinel.Core.Heuristics.LohFragmentationHeuristic..ctor: Void .ctor()
+Jeninnet.MemSentinel.Core.Heuristics.LohFragmentationHeuristic.Category: Jeninnet.MemSentinel.Core.Models.LeakCategory Category
+Jeninnet.MemSentinel.Core.Heuristics.LohFragmentationHeuristic.Evaluate: Jeninnet.MemSentinel.Core.Models.MemoryAlert Evaluate(Int64, Int64, Int32, System.Collections.Generic.IReadOnlyList`1[System.String])
+Jeninnet.MemSentinel.Core.Heuristics.LohFragmentationHeuristic.EvaluateFromRuntime: Jeninnet.MemSentinel.Core.Models.MemoryAlert EvaluateFromRuntime(Int32, System.Collections.Generic.IReadOnlyList`1[System.String])
+Jeninnet.MemSentinel.Core.Heuristics.LohFragmentationHeuristic.Name: System.String Name
+Jeninnet.MemSentinel.Core.Heuristics.ObjectSurvivalHeuristic
+Jeninnet.MemSentinel.Core.Heuristics.ObjectSurvivalHeuristic..ctor: Void .ctor()
+Jeninnet.MemSentinel.Core.Heuristics.ObjectSurvivalHeuristic.Category: Jeninnet.MemSentinel.Core.Models.LeakCategory Category
+Jeninnet.MemSentinel.Core.Heuristics.ObjectSurvivalHeuristic.Evaluate: Jeninnet.MemSentinel.Core.Models.MemoryAlert Evaluate(Jeninnet.MemSentinel.Core.Tracking.TrackedObjectEntry, Int32)
+Jeninnet.MemSentinel.Core.Heuristics.ObjectSurvivalHeuristic.Name: System.String Name
+Jeninnet.MemSentinel.Core.Heuristics.PinnedObjectHeuristic
+Jeninnet.MemSentinel.Core.Heuristics.PinnedObjectHeuristic..ctor: Void .ctor()
+Jeninnet.MemSentinel.Core.Heuristics.PinnedObjectHeuristic.Category: Jeninnet.MemSentinel.Core.Models.LeakCategory Category
+Jeninnet.MemSentinel.Core.Heuristics.PinnedObjectHeuristic.Evaluate: Jeninnet.MemSentinel.Core.Models.MemoryAlert Evaluate(Int64, Int64, System.String)
+Jeninnet.MemSentinel.Core.Heuristics.PinnedObjectHeuristic.Name: System.String Name
+Jeninnet.MemSentinel.Core.Heuristics.StaticCollectionMonitor
+Jeninnet.MemSentinel.Core.Heuristics.StaticCollectionMonitor..ctor: Void .ctor()
+Jeninnet.MemSentinel.Core.Heuristics.StaticCollectionMonitor.EvaluateAll: System.Collections.Generic.IReadOnlyList`1[Jeninnet.MemSentinel.Core.Models.MemoryAlert] EvaluateAll()
+Jeninnet.MemSentinel.Core.Heuristics.StaticCollectionMonitor.Register: Jeninnet.MemSentinel.Core.Heuristics.StaticCollectionTracker Register(System.String, System.String, Int32)
+Jeninnet.MemSentinel.Core.Heuristics.StaticCollectionMonitor.Trackers: System.Collections.Generic.IReadOnlyList`1[Jeninnet.MemSentinel.Core.Heuristics.StaticCollectionTracker] Trackers
+Jeninnet.MemSentinel.Core.Heuristics.StaticCollectionTracker
+Jeninnet.MemSentinel.Core.Heuristics.StaticCollectionTracker..ctor: Void .ctor(System.String, System.String, Int32)
+Jeninnet.MemSentinel.Core.Heuristics.StaticCollectionTracker.Category: Jeninnet.MemSentinel.Core.Models.LeakCategory Category
+Jeninnet.MemSentinel.Core.Heuristics.StaticCollectionTracker.Evaluate: Jeninnet.MemSentinel.Core.Models.MemoryAlert Evaluate()
+Jeninnet.MemSentinel.Core.Heuristics.StaticCollectionTracker.Name: System.String Name
+Jeninnet.MemSentinel.Core.Heuristics.StaticCollectionTracker.Observe: Void Observe(Int32, Int32)
+Jeninnet.MemSentinel.Core.Heuristics.StaticCollectionTracker.TargetName: System.String TargetName
+Jeninnet.MemSentinel.Core.Heuristics.UnmanagedMemoryGrowthHeuristic
+Jeninnet.MemSentinel.Core.Heuristics.UnmanagedMemoryGrowthHeuristic..ctor: Void .ctor()
+Jeninnet.MemSentinel.Core.Heuristics.UnmanagedMemoryGrowthHeuristic.Category: Jeninnet.MemSentinel.Core.Models.LeakCategory Category
+Jeninnet.MemSentinel.Core.Heuristics.UnmanagedMemoryGrowthHeuristic.Evaluate: Jeninnet.MemSentinel.Core.Models.MemoryAlert Evaluate(Int64, Int64, Int64)
+Jeninnet.MemSentinel.Core.Heuristics.UnmanagedMemoryGrowthHeuristic.LastAlertedDeltaBytes: Int64 LastAlertedDeltaBytes
+Jeninnet.MemSentinel.Core.Heuristics.UnmanagedMemoryGrowthHeuristic.Name: System.String Name
+Jeninnet.MemSentinel.Core.Models.LeakCategory
+Jeninnet.MemSentinel.Core.Models.LeakCategory.ClosureCapture: Jeninnet.MemSentinel.Core.Models.LeakCategory ClosureCapture
+Jeninnet.MemSentinel.Core.Models.LeakCategory.EventSubscription: Jeninnet.MemSentinel.Core.Models.LeakCategory EventSubscription
+Jeninnet.MemSentinel.Core.Models.LeakCategory.LohFragmentation: Jeninnet.MemSentinel.Core.Models.LeakCategory LohFragmentation
+Jeninnet.MemSentinel.Core.Models.LeakCategory.ManagedHeapGrowth: Jeninnet.MemSentinel.Core.Models.LeakCategory ManagedHeapGrowth
+Jeninnet.MemSentinel.Core.Models.LeakCategory.ObjectSurvival: Jeninnet.MemSentinel.Core.Models.LeakCategory ObjectSurvival
+Jeninnet.MemSentinel.Core.Models.LeakCategory.PinnedObjects: Jeninnet.MemSentinel.Core.Models.LeakCategory PinnedObjects
+Jeninnet.MemSentinel.Core.Models.LeakCategory.StaticCollectionGrowth: Jeninnet.MemSentinel.Core.Models.LeakCategory StaticCollectionGrowth
+Jeninnet.MemSentinel.Core.Models.LeakCategory.UnmanagedMemoryGrowth: Jeninnet.MemSentinel.Core.Models.LeakCategory UnmanagedMemoryGrowth
+Jeninnet.MemSentinel.Core.Models.LeakCategory.value__: Int32 value__
+Jeninnet.MemSentinel.Core.Models.LeakSeverity
+Jeninnet.MemSentinel.Core.Models.LeakSeverity.Critical: Jeninnet.MemSentinel.Core.Models.LeakSeverity Critical
+Jeninnet.MemSentinel.Core.Models.LeakSeverity.Info: Jeninnet.MemSentinel.Core.Models.LeakSeverity Info
+Jeninnet.MemSentinel.Core.Models.LeakSeverity.Warning: Jeninnet.MemSentinel.Core.Models.LeakSeverity Warning
+Jeninnet.MemSentinel.Core.Models.LeakSeverity.value__: Int32 value__
+Jeninnet.MemSentinel.Core.Models.MemoryAlert
+Jeninnet.MemSentinel.Core.Models.MemoryAlert..ctor: Void .ctor(System.DateTimeOffset, Jeninnet.MemSentinel.Core.Models.LeakSeverity, Jeninnet.MemSentinel.Core.Models.LeakCategory, System.String, System.String, System.String)
+Jeninnet.MemSentinel.Core.Models.MemoryAlert.Category: Jeninnet.MemSentinel.Core.Models.LeakCategory Category
+Jeninnet.MemSentinel.Core.Models.MemoryAlert.Description: System.String Description
+Jeninnet.MemSentinel.Core.Models.MemoryAlert.RetentionPath: System.String RetentionPath
+Jeninnet.MemSentinel.Core.Models.MemoryAlert.Severity: Jeninnet.MemSentinel.Core.Models.LeakSeverity Severity
+Jeninnet.MemSentinel.Core.Models.MemoryAlert.TargetName: System.String TargetName
+Jeninnet.MemSentinel.Core.Models.MemoryAlert.Timestamp: System.DateTimeOffset Timestamp
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions..ctor: Void .ctor()
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.AddHeuristic: Void AddHeuristic(Jeninnet.MemSentinel.Core.Abstractions.ILeakHeuristicEvaluator)
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.ChannelCapacity: Int32 ChannelCapacity
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.Clone: Jeninnet.MemSentinel.Core.Options.MemSentinelOptions Clone()
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.DashboardPath: System.String DashboardPath
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.EnableDashboard: Boolean EnableDashboard
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.EnableReportEndpoint: Boolean EnableReportEndpoint
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.EnableTelemetry: Boolean EnableTelemetry
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.Enabled: Boolean Enabled
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.Gen2GrowthSampleWindow: Int32 Gen2GrowthSampleWindow
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.Gen2GrowthSlopeThresholdBytesPerSample: Int64 Gen2GrowthSlopeThresholdBytesPerSample
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.Gen2GrowthWarmupSamples: Int32 Gen2GrowthWarmupSamples
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.Heuristics: System.Collections.Generic.IReadOnlyList<Jeninnet.MemSentinel.Core.Abstractions.ILeakHeuristicEvaluator> Heuristics
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.LohFragmentationThresholdPercent: Int32 LohFragmentationThresholdPercent
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.LohGrowthThresholdBytes: Int64 LohGrowthThresholdBytes
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.MaxActiveEntries: Int32 MaxActiveEntries
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.MaxCustomHeuristics: Int32 MaxCustomHeuristics
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.MaxSurvivedGen2Collections: Int32 MaxSurvivedGen2Collections
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.PinnedObjectCountThreshold: Int64 PinnedObjectCountThreshold
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.ReportMaxIncidents: Int32 ReportMaxIncidents
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.ReportMaxRecentAlerts: Int32 ReportMaxRecentAlerts
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.ReportPath: System.String ReportPath
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.StaticCollectionGrowthWindow: System.TimeSpan StaticCollectionGrowthWindow
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.StaticCollectionSampleWindow: Int32 StaticCollectionSampleWindow
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.UnmanagedMemoryGrowthThresholdBytes: Int64 UnmanagedMemoryGrowthThresholdBytes
+Jeninnet.MemSentinel.Core.Options.MemSentinelOptions.Validate: Void Validate()
+Jeninnet.MemSentinel.Core.Reporting.AlertIncident
+Jeninnet.MemSentinel.Core.Reporting.AlertIncident.AlertCount: Int32 AlertCount
+Jeninnet.MemSentinel.Core.Reporting.AlertIncident.Category: Jeninnet.MemSentinel.Core.Models.LeakCategory Category
+Jeninnet.MemSentinel.Core.Reporting.AlertIncident.Duration: System.TimeSpan Duration
+Jeninnet.MemSentinel.Core.Reporting.AlertIncident.FirstSeen: System.DateTimeOffset FirstSeen
+Jeninnet.MemSentinel.Core.Reporting.AlertIncident.Identity: System.String Identity
+Jeninnet.MemSentinel.Core.Reporting.AlertIncident.LastSeen: System.DateTimeOffset LastSeen
+Jeninnet.MemSentinel.Core.Reporting.AlertIncident.LatestDescription: System.String LatestDescription
+Jeninnet.MemSentinel.Core.Reporting.AlertIncident.RatePerMinute: Double RatePerMinute
+Jeninnet.MemSentinel.Core.Reporting.AlertIncident.RetentionPath: System.String RetentionPath
+Jeninnet.MemSentinel.Core.Reporting.AlertIncident.Severity: Jeninnet.MemSentinel.Core.Models.LeakSeverity Severity
+Jeninnet.MemSentinel.Core.Reporting.AlertIncidentCorrelator
+Jeninnet.MemSentinel.Core.Reporting.AlertIncidentCorrelator..ctor: Void .ctor(Int32)
+Jeninnet.MemSentinel.Core.Reporting.AlertIncidentCorrelator.Count: Int32 Count
+Jeninnet.MemSentinel.Core.Reporting.AlertIncidentCorrelator.MaxIncidents: Int32 MaxIncidents
+Jeninnet.MemSentinel.Core.Reporting.AlertIncidentCorrelator.Observe: Void Observe(Jeninnet.MemSentinel.Core.Models.MemoryAlert)
+Jeninnet.MemSentinel.Core.Reporting.AlertIncidentCorrelator.Snapshot: System.Collections.Generic.IReadOnlyList`1[Jeninnet.MemSentinel.Core.Reporting.AlertIncident] Snapshot()
+Jeninnet.MemSentinel.Core.Sinks.ConsoleAlertSink
+Jeninnet.MemSentinel.Core.Sinks.ConsoleAlertSink..ctor: Void .ctor(System.IO.TextWriter)
+Jeninnet.MemSentinel.Core.Sinks.ConsoleAlertSink.Publish: Void Publish(Jeninnet.MemSentinel.Core.Models.MemoryAlert)
+Jeninnet.MemSentinel.Core.Sinks.JsonAlertSink
+Jeninnet.MemSentinel.Core.Sinks.JsonAlertSink..ctor: Void .ctor(System.IO.TextWriter)
+Jeninnet.MemSentinel.Core.Sinks.JsonAlertSink.Publish: Void Publish(Jeninnet.MemSentinel.Core.Models.MemoryAlert)
+Jeninnet.MemSentinel.Core.Sinks.LoggerAlertSink
+Jeninnet.MemSentinel.Core.Sinks.LoggerAlertSink..ctor: Void .ctor(Microsoft.Extensions.Logging.ILogger)
+Jeninnet.MemSentinel.Core.Sinks.LoggerAlertSink.Publish: Void Publish(Jeninnet.MemSentinel.Core.Models.MemoryAlert)
+Jeninnet.MemSentinel.Core.Sinks.WebhookAlertSink
+Jeninnet.MemSentinel.Core.Sinks.WebhookAlertSink..ctor: Void .ctor(System.Uri)
+Jeninnet.MemSentinel.Core.Sinks.WebhookAlertSink..ctor: Void .ctor(System.Uri, Jeninnet.MemSentinel.Core.Sinks.WebhookSinkOptions)
+Jeninnet.MemSentinel.Core.Sinks.WebhookAlertSink.DisposeAsync: System.Threading.Tasks.ValueTask DisposeAsync()
+Jeninnet.MemSentinel.Core.Sinks.WebhookAlertSink.DroppedAlerts: Int32 DroppedAlerts
+Jeninnet.MemSentinel.Core.Sinks.WebhookAlertSink.Publish: Void Publish(Jeninnet.MemSentinel.Core.Models.MemoryAlert)
+Jeninnet.MemSentinel.Core.Sinks.WebhookSinkOptions
+Jeninnet.MemSentinel.Core.Sinks.WebhookSinkOptions..ctor: Void .ctor()
+Jeninnet.MemSentinel.Core.Sinks.WebhookSinkOptions.Clone: Jeninnet.MemSentinel.Core.Sinks.WebhookSinkOptions Clone()
+Jeninnet.MemSentinel.Core.Sinks.WebhookSinkOptions.MaxDeliveryAttempts: Int32 MaxDeliveryAttempts
+Jeninnet.MemSentinel.Core.Sinks.WebhookSinkOptions.MaxQueueLength: Int32 MaxQueueLength
+Jeninnet.MemSentinel.Core.Sinks.WebhookSinkOptions.RetryDelay: System.TimeSpan RetryDelay
+Jeninnet.MemSentinel.Core.Sinks.WebhookSinkOptions.Timeout: System.TimeSpan Timeout
+Jeninnet.MemSentinel.Core.Sinks.WebhookSinkOptions.Validate: Void Validate()
+Jeninnet.MemSentinel.Core.Tracking.TrackedObjectEntry
+Jeninnet.MemSentinel.Core.Tracking.TrackedObjectEntry..ctor: Void .ctor(System.WeakReference`1[System.Object], System.String, System.String, System.DateTimeOffset, Int32, Int32)
+Jeninnet.MemSentinel.Core.Tracking.TrackedObjectEntry.InitialGen2Count: Int32 InitialGen2Count
+Jeninnet.MemSentinel.Core.Tracking.TrackedObjectEntry.MaxSurvivedGen2Collections: Int32 MaxSurvivedGen2Collections
+Jeninnet.MemSentinel.Core.Tracking.TrackedObjectEntry.Reference: System.WeakReference`1[System.Object] Reference
+Jeninnet.MemSentinel.Core.Tracking.TrackedObjectEntry.RegisteredAt: System.DateTimeOffset RegisteredAt
+Jeninnet.MemSentinel.Core.Tracking.TrackedObjectEntry.Tag: System.String Tag
+Jeninnet.MemSentinel.Core.Tracking.TrackedObjectEntry.TypeName: System.String TypeName
+Jeninnet.MemSentinel.Core.Tracking.WeakReferenceTracker
+Jeninnet.MemSentinel.Core.Tracking.WeakReferenceTracker..ctor: Void .ctor(Int32)
+Jeninnet.MemSentinel.Core.Tracking.WeakReferenceTracker.ActiveCount: Int32 ActiveCount
+Jeninnet.MemSentinel.Core.Tracking.WeakReferenceTracker.DrainPending: Int32 DrainPending()
+Jeninnet.MemSentinel.Core.Tracking.WeakReferenceTracker.PendingCount: Int32 PendingCount
+Jeninnet.MemSentinel.Core.Tracking.WeakReferenceTracker.PruneDead: Int32 PruneDead()
+Jeninnet.MemSentinel.Core.Tracking.WeakReferenceTracker.Register: Boolean Register(System.Object, System.String, Int32)
+Jeninnet.MemSentinel.Core.Tracking.WeakReferenceTracker.Snapshot: Jeninnet.MemSentinel.Core.Tracking.TrackedObjectEntry[] Snapshot()

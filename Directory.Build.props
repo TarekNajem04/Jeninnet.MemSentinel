@@ -1,0 +1,131 @@
+<Project>
+
+    <!--
+        Jeninnet.MemSentinel — shared build policy.
+        The product is a multi-package solution; multi-target projects override TargetFrameworks
+        and clear the default TargetFramework below.
+        Versions belong in Directory.Packages.props (Central Package Management).
+    -->
+
+    <PropertyGroup>
+        <!--
+            There is deliberately NO global <TargetFramework> default here. The SDK
+            starts multi-targeted (outer) builds only when TargetFramework is empty;
+            an unconditional default silently collapses every <TargetFrameworks>
+            project to that single TFM (this regressed all multi-targeted packages
+            and test legs to net11.0-only with zero warnings). Every project
+            declares its own single TFM (the net10.0 test/tool/sample lane,
+            netstandard2.0 analyzers, net10.0-windows desktop tests, net11.0 MAUI)
+            or its own <TargetFrameworks> list; nothing relies on a default.
+        -->
+        <LangVersion>15.0</LangVersion>
+
+        <!--
+            Single source of truth for the standard supported runtime set.
+            Projects that support exactly this set use <TargetFrameworks>$(RuntimeTargetFrameworks)</TargetFrameworks>;
+            projects that need fewer or extra target frameworks keep an explicit list with a short comment.
+            tests/Jeninnet.MemSentinel.Architecture.Tests rejects a project that hardcodes this set.
+        -->
+        <RuntimeTargetFrameworks>net8.0;net10.0;net11.0</RuntimeTargetFrameworks>
+
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+
+        <!--
+            CS1701/CS1702: assembly binding assumptions for older targets.
+            CA1016: AssemblyVersion is set centrally below.
+            CA2012: ValueTask is used deliberately in the engine hot path.
+        -->
+        <NoWarn>$(NoWarn);1701;1702;1016;2012</NoWarn>
+
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+        <!--
+            The SDK disables reference assemblies for netstandard2.0 targets. Tooling that resolves
+            project references through their ref outputs then warns "Found project reference without a
+            matching metadata reference", and that warning is fatal in this repository. Produce them for
+            every target framework.
+        -->
+        <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+
+        <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+        <Deterministic>true</Deterministic>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <DocumentationFile>$(MSBuildProjectName).xml</DocumentationFile>
+
+        <EnableNETAnalyzers>true</EnableNETAnalyzers>
+        <AnalysisLevel>latest</AnalysisLevel>
+        <AnalysisMode>recommended</AnalysisMode>
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Roslynator.Analyzers">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Roslynator.CodeAnalysis.Analyzers">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Roslynator.Formatting.Analyzers">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="SonarAnalyzer.CSharp">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>analyzers</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <!--
+        One product version for the whole solution. Bump it and tag the repository with the matching
+        release; CI verifies package/tag parity. Projects must not declare their own <Version>.
+    -->
+    <PropertyGroup>
+        <Version>1.0.0-preview.1</Version>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+        <FileVersion>1.0.0.0</FileVersion>
+        <PackageVersion>$(Version)</PackageVersion>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <PackageId>$(MSBuildProjectName)</PackageId>
+        <Authors>Tarek Najem</Authors>
+        <Company>Jeninnet</Company>
+        <Copyright>Copyright (c) 2026 Jeninnet</Copyright>
+        <RepositoryType>git</RepositoryType>
+        <RepositoryUrl>https://github.com/TarekNajem04/Jeninnet.MemSentinel.git</RepositoryUrl>
+        <PackageProjectUrl>https://github.com/TarekNajem04/Jeninnet.MemSentinel</PackageProjectUrl>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <EmbedUntrackedSources>true</EmbedUntrackedSources>
+        <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+        <MinClientVersion>7.3.0</MinClientVersion>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageReleaseNotes>See CHANGELOG.md at https://github.com/TarekNajem04/Jeninnet.MemSentinel</PackageReleaseNotes>
+        <EnablePackageValidation>true</EnablePackageValidation>
+        <Description>In-process memory-leak and GC watchdog for .NET.</Description>
+        <PackageTags>memory;memory-leak;gc;garbage-collection;diagnostics;clr;clrmd;watchdog;dotnet;aspnetcore;blazor</PackageTags>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(IsUnitTestProject)' == ''">
+        <IsUnitTestProject>false</IsUnitTestProject>
+        <IsUnitTestProject Condition="$(MSBuildProjectName.EndsWith('.Tests'))">true</IsUnitTestProject>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <NoWarn Condition="'$(IsUnitTestProject)' == 'true'">$(NoWarn);1591</NoWarn>
+    </PropertyGroup>
+
+    <!-- Local package output used by pack verification and restore-source tests. -->
+    <PropertyGroup>
+        <LocalArtifacts>$(MSBuildThisFileDirectory)artifacts\</LocalArtifacts>
+        <PackageOutputPath>$(LocalArtifacts)packages\</PackageOutputPath>
+    </PropertyGroup>
+
+</Project>

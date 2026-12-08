@@ -1,0 +1,278 @@
+name: Publish NuGet Packages
+
+# Publishes the package set with NuGet.org trusted publishing (OIDC).
+#
+# One-time setup (owner):
+#   1. nuget.org -> account -> Trusted Publishing: add a policy for
+#      repository `TarekNajem04/Jeninnet.MemSentinel`, workflow `nuget-publish.yml`
+#      and environment `production`.
+#   2. GitHub repository variables: `NUGET_USER` = the nuget.org profile name.
+#   3. GitHub environments: create `production` with required owner reviewers,
+#      prevent self-review, and restrict deployment to `main` / `v*` tags.
+#
+# No static `NUGET_API_KEY` secret is used: `NuGet/login` exchanges the workflow's
+# GitHub OIDC token for a short-lived API key tied to the trusted-publishing policy.
+# Signing is not part of this pipeline; that remains a separate decision.
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+      - 'v*.*.*.*'
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PACKAGES_DIR: artifacts/packages
+  PROJECTS: >-
+    src/Jeninnet.MemSentinel.Core/Jeninnet.MemSentinel.Core.csproj
+    src/Jeninnet.MemSentinel.Diagnostics.ClrMD/Jeninnet.MemSentinel.Diagnostics.ClrMD.csproj
+    src/Jeninnet.MemSentinel.AspNetCore/Jeninnet.MemSentinel.AspNetCore.csproj
+    src/Jeninnet.MemSentinel.Blazor/Jeninnet.MemSentinel.Blazor.csproj
+    src/Jeninnet.MemSentinel.Hosting/Jeninnet.MemSentinel.Hosting.csproj
+    src/Jeninnet.MemSentinel.Desktop/Jeninnet.MemSentinel.Desktop.csproj
+    src/Jeninnet.MemSentinel.Analyzers/Jeninnet.MemSentinel.Analyzers.csproj
+    src/Jeninnet.MemSentinel.Testing/Jeninnet.MemSentinel.Testing.csproj
+    src/Jeninnet.MemSentinel.Testing.MSTest/Jeninnet.MemSentinel.Testing.MSTest.csproj
+    src/Jeninnet.MemSentinel.Maui/Jeninnet.MemSentinel.Maui.csproj
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to NuGet
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: production
+
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+
+    steps:
+      # ---------------------------------------------------------
+      # 1) Checkout repository
+      # ---------------------------------------------------------
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Verify release commit is on main
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      - name: Verify CI passed for this commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          conclusion=$(gh run list --commit "$GITHUB_SHA" --workflow ci.yml --limit 1 --json conclusion --jq '.[0].conclusion')
+          echo "CI conclusion for $GITHUB_SHA: $conclusion"
+          test "$conclusion" = "success"
+
+      # ---------------------------------------------------------
+      # 2) Setup .NET
+      # ---------------------------------------------------------
+      - name: Setup .NET SDK (global.json)
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Install .NET 10 runtime for the test projects
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          # 10.0.x: the test projects target net10.0 and their test host needs the .NET 10 runtime.
+          dotnet-version: 10.0.x
+
+      # ---------------------------------------------------------
+      # 3) Resolve Version from Tag
+      # ---------------------------------------------------------
+      - name: Resolve version
+        id: version
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Publishing version: $VERSION"
+
+      # ---------------------------------------------------------
+      # 4) Verify Package Versions match Tag
+      # ---------------------------------------------------------
+      - name: Verify project versions
+        shell: pwsh
+        run: |
+          $expected = "${{ steps.version.outputs.version }}"
+          $projectList = "${{ env.PROJECTS }}".Split(' ', [System.StringSplitOptions]::RemoveEmptyEntries)
+
+          # NuGet treats 1.0.0 and 1.0.0.0 as the same version, so compare four-part numeric forms.
+          function Get-FourPartVersion([string]$version) {
+            $parts = @($version.Split('.'))
+            while ($parts.Count -lt 4) { $parts += '0' }
+            if ($parts.Count -ne 4 -or @($parts | Where-Object { $_ -notmatch '^\d+$' }).Count -ne 0) {
+              return $null
+            }
+            return ($parts -join '.')
+          }
+
+          foreach ($project in $projectList) {
+            # Resolve the effective Version property (projects may inherit it from Directory.Build.props).
+            $actual = (dotnet msbuild $project -getProperty:Version -nologo -verbosity:quiet).Trim()
+            if ($actual -eq $expected) {
+              continue
+            }
+
+            $expectedNormalized = Get-FourPartVersion $expected
+            $actualNormalized = Get-FourPartVersion $actual
+            if ($null -ne $expectedNormalized -and $null -ne $actualNormalized -and $actualNormalized -eq $expectedNormalized) {
+              continue
+            }
+
+            throw "Validation failed: $project version '$actual' does not match tag version '$expected'."
+          }
+
+      - name: Verify release notes
+        shell: bash
+        run: |
+          NOTES="docs/releases/v${{ steps.version.outputs.version }}.md"
+          if [ ! -f "$NOTES" ]; then
+            echo "::error::Missing release notes: $NOTES. Write the release introduction before publishing."
+            exit 1
+          fi
+
+          echo "Release notes found: $NOTES"
+
+      # ---------------------------------------------------------
+      # 5) Build and Test
+      # ---------------------------------------------------------
+      - name: Restore dependencies
+        run: dotnet restore Jeninnet.MemSentinel.slnx
+
+      - name: Build solution
+        run: dotnet build Jeninnet.MemSentinel.slnx --configuration Release --no-restore
+
+      - name: Verify formatting
+        run: dotnet format Jeninnet.MemSentinel.slnx --verify-no-changes --no-restore
+
+      - name: Run tests
+        run: dotnet test Jeninnet.MemSentinel.slnx --configuration Release --no-build --no-restore --blame-hang-timeout 5m --logger "trx" --results-directory TestResults
+
+      # ---------------------------------------------------------
+      # 6) Pack Projects
+      # ---------------------------------------------------------
+      - name: Create output directory
+        run: mkdir -p ${{ env.PACKAGES_DIR }}
+
+      - name: Pack projects
+        run: |
+          for project in ${{ env.PROJECTS }}; do
+            dotnet pack "$project" \
+              --configuration Release \
+              --no-build \
+              --no-restore \
+              /p:EnablePackageValidation=true \
+              --output ${{ env.PACKAGES_DIR }}
+          done
+
+      - name: Verify package contents and symbols (all packages)
+        shell: pwsh
+        run: |
+          $ids = @(
+            'Jeninnet.MemSentinel.Core',
+            'Jeninnet.MemSentinel.Diagnostics.ClrMD',
+            'Jeninnet.MemSentinel.AspNetCore',
+            'Jeninnet.MemSentinel.Blazor',
+            'Jeninnet.MemSentinel.Hosting',
+            'Jeninnet.MemSentinel.Desktop',
+            'Jeninnet.MemSentinel.Analyzers',
+            'Jeninnet.MemSentinel.Testing',
+            'Jeninnet.MemSentinel.Testing.MSTest',
+            'Jeninnet.MemSentinel.Maui'
+          )
+          foreach($id in $ids) {
+            pwsh scripts/release/verify-package.ps1 -PackageDirectory "${{ env.PACKAGES_DIR }}" -PackageId $id
+          }
+
+      # ---------------------------------------------------------
+      # 7) Upload and Publish
+      # ---------------------------------------------------------
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: nuget-packages-${{ steps.version.outputs.version }}
+          path: ${{ env.PACKAGES_DIR }}
+          retention-days: 30
+
+      - name: NuGet login (OIDC)
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841
+        id: login
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      # Symbols ride along with this push: NuGet pairs each sibling .snupkg and only
+      # uploads it when the package upload itself succeeds. A separate
+      # `dotnet nuget push *.snupkg` step must NOT exist: on a re-run for an
+      # already-published version it would overwrite the published symbols with PDBs
+      # from a different build (different commit), and nuget.org rejects that with
+      # "The uploaded symbols package contains pdb(s) for a corresponding dll(s)
+      # not found in the nuget package." (NuGet/Home#10475).
+      - name: Push packages to NuGet
+        run: |
+          dotnet nuget push "${{ env.PACKAGES_DIR }}/*.nupkg" \
+            --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate
+
+      - name: Verify packages are available on nuget.org
+        run: |
+          set -euo pipefail
+          version="${{ steps.version.outputs.version }}"
+          for package in "${{ env.PACKAGES_DIR }}"/*.nupkg; do
+            name=$(basename "$package" .nupkg)
+            id="${name%.$version}"
+            id="${id,,}"
+            url="https://api.nuget.org/v3-flatcontainer/$id/$version/$id.$version.nupkg"
+            code=""
+            for attempt in $(seq 1 18); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
+              if [ "$code" = "200" ]; then
+                break
+              fi
+              sleep 10
+            done
+            echo "$id $version -> $code"
+            test "$code" = "200"
+          done
+
+      # ---------------------------------------------------------
+      # 8) Create GitHub Release
+      # ---------------------------------------------------------
+      - name: Create or refresh GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="v${{ steps.version.outputs.version }}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" \
+              ${{ env.PACKAGES_DIR }}/*.nupkg \
+              ${{ env.PACKAGES_DIR }}/*.snupkg \
+              --clobber
+          else
+            gh release create "$tag" \
+              ${{ env.PACKAGES_DIR }}/*.nupkg \
+              ${{ env.PACKAGES_DIR }}/*.snupkg \
+              --title "Release $tag" \
+              --generate-notes \
+              --verify-tag
+          fi

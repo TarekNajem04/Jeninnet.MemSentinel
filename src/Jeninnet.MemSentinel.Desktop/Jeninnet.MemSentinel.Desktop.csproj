@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup Label="Target frameworks">
+        <!-- Windows-specific host frameworks; this is not the standard runtime set. -->
+        <TargetFrameworks>net8.0-windows;net10.0-windows;net11.0-windows</TargetFrameworks>
+        <TargetFramework Condition="'$(TargetFrameworks)' != ''"></TargetFramework>
+        <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+        <EnableWindowsTargeting>true</EnableWindowsTargeting>
+        <UseWPF>true</UseWPF>
+        <UseWindowsForms>true</UseWindowsForms>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <RootNamespace>Jeninnet.MemSentinel.Desktop</RootNamespace>
+        <AssemblyName>Jeninnet.MemSentinel.Desktop</AssemblyName>
+        <Description>WPF, WinForms, and desktop handle tracking for Jeninnet.MemSentinel.</Description>
+        <PackageTags>memory;memory-leak;gc;diagnostics;wpf;winforms;desktop;watchdog</PackageTags>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Jeninnet.MemSentinel.Core\Jeninnet.MemSentinel.Core.csproj" />
+    </ItemGroup>
+
+</Project>

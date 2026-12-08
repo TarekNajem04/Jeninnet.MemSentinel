@@ -1,0 +1,66 @@
+name: Snapshot Budget
+
+# Leak-budget gate for the memsentinel CLI.
+# Diffs the committed sample snapshots and runs the static-analysis check over the
+# clean fixture. Any step failure blocks the pipeline.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/Jeninnet.MemSentinel.Tool/**'
+      - 'tests/Jeninnet.MemSentinel.Tool.Tests/**'
+      - 'src/shared/SampleFixtures/**'
+      - 'docs/cli.md'
+      - '.github/workflows/snapshot-budget.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'src/Jeninnet.MemSentinel.Tool/**'
+      - 'tests/Jeninnet.MemSentinel.Tool.Tests/**'
+      - 'src/shared/SampleFixtures/**'
+      - 'docs/cli.md'
+      - '.github/workflows/snapshot-budget.yml'
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  budget:
+    name: Leak budget and CLI check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup .NET SDK (global.json)
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Install .NET 10 SDK/runtime for the CLI
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Leak budget (blocks on growth beyond 4096 bytes)
+        run: >
+          dotnet run --project src/Jeninnet.MemSentinel.Tool --configuration Release --
+          budget src/shared/SampleFixtures/Snapshots/baseline.json
+          src/shared/SampleFixtures/Snapshots/current.json
+          --max-new-bytes 4096
+
+      - name: Static-analysis gate over the clean fixture (blocks on new MEM findings)
+        run: >
+          dotnet run --project src/Jeninnet.MemSentinel.Tool --configuration Release --
+          check src/shared/SampleFixtures/CheckTarget/FixedFetcher.cs

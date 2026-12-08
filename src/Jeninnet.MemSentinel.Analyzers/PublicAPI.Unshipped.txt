@@ -1,0 +1,47 @@
+﻿#nullable enable
+Jeninnet.MemSentinel.Analyzers.AsyncLoopCaptureAnalyzer
+Jeninnet.MemSentinel.Analyzers.AsyncLoopCaptureAnalyzer..ctor: Void .ctor()
+Jeninnet.MemSentinel.Analyzers.AsyncLoopCaptureAnalyzer.Initialize: Void Initialize(Microsoft.CodeAnalysis.Diagnostics.AnalysisContext)
+Jeninnet.MemSentinel.Analyzers.AsyncLoopCaptureAnalyzer.SupportedDiagnostics: System.Collections.Immutable.ImmutableArray`1[Microsoft.CodeAnalysis.DiagnosticDescriptor] SupportedDiagnostics
+Jeninnet.MemSentinel.Analyzers.AsyncVoidAnalyzer
+Jeninnet.MemSentinel.Analyzers.AsyncVoidAnalyzer..ctor: Void .ctor()
+Jeninnet.MemSentinel.Analyzers.AsyncVoidAnalyzer.Initialize: Void Initialize(Microsoft.CodeAnalysis.Diagnostics.AnalysisContext)
+Jeninnet.MemSentinel.Analyzers.AsyncVoidAnalyzer.SupportedDiagnostics: System.Collections.Immutable.ImmutableArray`1[Microsoft.CodeAnalysis.DiagnosticDescriptor] SupportedDiagnostics
+Jeninnet.MemSentinel.Analyzers.CaptiveDependencyAnalyzer
+Jeninnet.MemSentinel.Analyzers.CaptiveDependencyAnalyzer..ctor: Void .ctor()
+Jeninnet.MemSentinel.Analyzers.CaptiveDependencyAnalyzer.Initialize: Void Initialize(Microsoft.CodeAnalysis.Diagnostics.AnalysisContext)
+Jeninnet.MemSentinel.Analyzers.CaptiveDependencyAnalyzer.SupportedDiagnostics: System.Collections.Immutable.ImmutableArray`1[Microsoft.CodeAnalysis.DiagnosticDescriptor] SupportedDiagnostics
+Jeninnet.MemSentinel.Analyzers.DiagnosticDescriptors
+Jeninnet.MemSentinel.Analyzers.DiagnosticDescriptors.AsyncLoopCapture: Microsoft.CodeAnalysis.DiagnosticDescriptor AsyncLoopCapture
+Jeninnet.MemSentinel.Analyzers.DiagnosticDescriptors.AsyncVoid: Microsoft.CodeAnalysis.DiagnosticDescriptor AsyncVoid
+Jeninnet.MemSentinel.Analyzers.DiagnosticDescriptors.CaptiveDependency: Microsoft.CodeAnalysis.DiagnosticDescriptor CaptiveDependency
+Jeninnet.MemSentinel.Analyzers.DiagnosticDescriptors.DbContextCapture: Microsoft.CodeAnalysis.DiagnosticDescriptor DbContextCapture
+Jeninnet.MemSentinel.Analyzers.DiagnosticDescriptors.EventSubscriptionMayLeak: Microsoft.CodeAnalysis.DiagnosticDescriptor EventSubscriptionMayLeak
+Jeninnet.MemSentinel.Analyzers.DiagnosticDescriptors.PerRequestHttpClient: Microsoft.CodeAnalysis.DiagnosticDescriptor PerRequestHttpClient
+Jeninnet.MemSentinel.Analyzers.DiagnosticDescriptors.StaticCollectionGrowth: Microsoft.CodeAnalysis.DiagnosticDescriptor StaticCollectionGrowth
+Jeninnet.MemSentinel.Analyzers.DiagnosticDescriptors.TimerCapture: Microsoft.CodeAnalysis.DiagnosticDescriptor TimerCapture
+Jeninnet.MemSentinel.Analyzers.DiagnosticDescriptors.UndisposedLocal: Microsoft.CodeAnalysis.DiagnosticDescriptor UndisposedLocal
+Jeninnet.MemSentinel.Analyzers.DbContextCaptureAnalyzer
+Jeninnet.MemSentinel.Analyzers.DbContextCaptureAnalyzer..ctor: Void .ctor()
+Jeninnet.MemSentinel.Analyzers.DbContextCaptureAnalyzer.Initialize: Void Initialize(Microsoft.CodeAnalysis.Diagnostics.AnalysisContext)
+Jeninnet.MemSentinel.Analyzers.DbContextCaptureAnalyzer.SupportedDiagnostics: System.Collections.Immutable.ImmutableArray`1[Microsoft.CodeAnalysis.DiagnosticDescriptor] SupportedDiagnostics
+Jeninnet.MemSentinel.Analyzers.EventSubscriptionAnalyzer
+Jeninnet.MemSentinel.Analyzers.EventSubscriptionAnalyzer..ctor: Void .ctor()
+Jeninnet.MemSentinel.Analyzers.EventSubscriptionAnalyzer.Initialize: Void Initialize(Microsoft.CodeAnalysis.Diagnostics.AnalysisContext)
+Jeninnet.MemSentinel.Analyzers.EventSubscriptionAnalyzer.SupportedDiagnostics: System.Collections.Immutable.ImmutableArray`1[Microsoft.CodeAnalysis.DiagnosticDescriptor] SupportedDiagnostics
+Jeninnet.MemSentinel.Analyzers.HttpClientAnalyzer
+Jeninnet.MemSentinel.Analyzers.HttpClientAnalyzer..ctor: Void .ctor()
+Jeninnet.MemSentinel.Analyzers.HttpClientAnalyzer.Initialize: Void Initialize(Microsoft.CodeAnalysis.Diagnostics.AnalysisContext)
+Jeninnet.MemSentinel.Analyzers.HttpClientAnalyzer.SupportedDiagnostics: System.Collections.Immutable.ImmutableArray`1[Microsoft.CodeAnalysis.DiagnosticDescriptor] SupportedDiagnostics
+Jeninnet.MemSentinel.Analyzers.StaticCollectionGrowthAnalyzer
+Jeninnet.MemSentinel.Analyzers.StaticCollectionGrowthAnalyzer..ctor: Void .ctor()
+Jeninnet.MemSentinel.Analyzers.StaticCollectionGrowthAnalyzer.Initialize: Void Initialize(Microsoft.CodeAnalysis.Diagnostics.AnalysisContext)
+Jeninnet.MemSentinel.Analyzers.StaticCollectionGrowthAnalyzer.SupportedDiagnostics: System.Collections.Immutable.ImmutableArray`1[Microsoft.CodeAnalysis.DiagnosticDescriptor] SupportedDiagnostics
+Jeninnet.MemSentinel.Analyzers.TimerCaptureAnalyzer
+Jeninnet.MemSentinel.Analyzers.TimerCaptureAnalyzer..ctor: Void .ctor()
+Jeninnet.MemSentinel.Analyzers.TimerCaptureAnalyzer.Initialize: Void Initialize(Microsoft.CodeAnalysis.Diagnostics.AnalysisContext)
+Jeninnet.MemSentinel.Analyzers.TimerCaptureAnalyzer.SupportedDiagnostics: System.Collections.Immutable.ImmutableArray`1[Microsoft.CodeAnalysis.DiagnosticDescriptor] SupportedDiagnostics
+Jeninnet.MemSentinel.Analyzers.UndisposedLocalAnalyzer
+Jeninnet.MemSentinel.Analyzers.UndisposedLocalAnalyzer..ctor: Void .ctor()
+Jeninnet.MemSentinel.Analyzers.UndisposedLocalAnalyzer.Initialize: Void Initialize(Microsoft.CodeAnalysis.Diagnostics.AnalysisContext)
+Jeninnet.MemSentinel.Analyzers.UndisposedLocalAnalyzer.SupportedDiagnostics: System.Collections.Immutable.ImmutableArray`1[Microsoft.CodeAnalysis.DiagnosticDescriptor] SupportedDiagnostics

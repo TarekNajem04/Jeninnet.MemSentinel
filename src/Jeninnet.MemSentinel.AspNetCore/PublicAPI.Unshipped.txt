@@ -1,0 +1,70 @@
+﻿#nullable enable
+Jeninnet.MemSentinel.AspNetCore.IScopedLeakWatchTarget
+Jeninnet.MemSentinel.AspNetCore.IScopedLeakWatchTarget.CapturingSingletonName: System.String CapturingSingletonName
+Jeninnet.MemSentinel.AspNetCore.MemSentinelAlertReport
+Jeninnet.MemSentinel.AspNetCore.MemSentinelAlertReport..ctor: Void .ctor()
+Jeninnet.MemSentinel.AspNetCore.MemSentinelAlertReport.Category: System.String Category
+Jeninnet.MemSentinel.AspNetCore.MemSentinelAlertReport.Description: System.String Description
+Jeninnet.MemSentinel.AspNetCore.MemSentinelAlertReport.RetentionPath: System.String RetentionPath
+Jeninnet.MemSentinel.AspNetCore.MemSentinelAlertReport.Severity: System.String Severity
+Jeninnet.MemSentinel.AspNetCore.MemSentinelAlertReport.TargetName: System.String TargetName
+Jeninnet.MemSentinel.AspNetCore.MemSentinelAlertReport.Timestamp: System.DateTimeOffset Timestamp
+Jeninnet.MemSentinel.AspNetCore.MemSentinelAlertStore
+Jeninnet.MemSentinel.AspNetCore.MemSentinelAlertStore..ctor: Void .ctor(Int32, Int32)
+Jeninnet.MemSentinel.AspNetCore.MemSentinelAlertStore.CreateReport: Jeninnet.MemSentinel.AspNetCore.MemSentinelReportDocument CreateReport()
+Jeninnet.MemSentinel.AspNetCore.MemSentinelAlertStore.Publish: Void Publish(Jeninnet.MemSentinel.Core.Models.MemoryAlert)
+Jeninnet.MemSentinel.AspNetCore.MemSentinelAlertStore.Snapshot: System.Collections.Generic.IReadOnlyList`1[Jeninnet.MemSentinel.Core.Models.MemoryAlert] Snapshot()
+Jeninnet.MemSentinel.AspNetCore.MemSentinelApplicationBuilderExtensions
+Jeninnet.MemSentinel.AspNetCore.MemSentinelApplicationBuilderExtensions.UseMemSentinel: Microsoft.AspNetCore.Builder.IApplicationBuilder UseMemSentinel(Microsoft.AspNetCore.Builder.IApplicationBuilder)
+Jeninnet.MemSentinel.AspNetCore.MemSentinelDashboardEndpointRouteBuilderExtensions
+Jeninnet.MemSentinel.AspNetCore.MemSentinelDashboardEndpointRouteBuilderExtensions.MapMemSentinelDashboard: Microsoft.AspNetCore.Routing.RouteGroupBuilder MapMemSentinelDashboard(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder)
+Jeninnet.MemSentinel.AspNetCore.MemSentinelEndpointRouteBuilderExtensions
+Jeninnet.MemSentinel.AspNetCore.MemSentinelEndpointRouteBuilderExtensions.MapMemSentinelReport: Microsoft.AspNetCore.Routing.IEndpointRouteBuilder MapMemSentinelReport(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder)
+Jeninnet.MemSentinel.AspNetCore.MemSentinelIncidentReport
+Jeninnet.MemSentinel.AspNetCore.MemSentinelIncidentReport..ctor: Void .ctor()
+Jeninnet.MemSentinel.AspNetCore.MemSentinelIncidentReport.AlertCount: Int32 AlertCount
+Jeninnet.MemSentinel.AspNetCore.MemSentinelIncidentReport.Category: System.String Category
+Jeninnet.MemSentinel.AspNetCore.MemSentinelIncidentReport.FirstSeen: System.DateTimeOffset FirstSeen
+Jeninnet.MemSentinel.AspNetCore.MemSentinelIncidentReport.Identity: System.String Identity
+Jeninnet.MemSentinel.AspNetCore.MemSentinelIncidentReport.LastSeen: System.DateTimeOffset LastSeen
+Jeninnet.MemSentinel.AspNetCore.MemSentinelIncidentReport.LatestDescription: System.String LatestDescription
+Jeninnet.MemSentinel.AspNetCore.MemSentinelIncidentReport.RatePerMinute: Double RatePerMinute
+Jeninnet.MemSentinel.AspNetCore.MemSentinelIncidentReport.RetentionPath: System.String RetentionPath
+Jeninnet.MemSentinel.AspNetCore.MemSentinelIncidentReport.Severity: System.String Severity
+Jeninnet.MemSentinel.AspNetCore.MemSentinelMemoryMetrics
+Jeninnet.MemSentinel.AspNetCore.MemSentinelMemoryMetrics..ctor: Void .ctor()
+Jeninnet.MemSentinel.AspNetCore.MemSentinelMemoryMetrics.GcTotalMemoryBytes: Int64 GcTotalMemoryBytes
+Jeninnet.MemSentinel.AspNetCore.MemSentinelMemoryMetrics.Gen0Collections: Int32 Gen0Collections
+Jeninnet.MemSentinel.AspNetCore.MemSentinelMemoryMetrics.Gen1Collections: Int32 Gen1Collections
+Jeninnet.MemSentinel.AspNetCore.MemSentinelMemoryMetrics.Gen2Collections: Int32 Gen2Collections
+Jeninnet.MemSentinel.AspNetCore.MemSentinelMiddleware
+Jeninnet.MemSentinel.AspNetCore.MemSentinelMiddleware..ctor: Void .ctor(Microsoft.AspNetCore.Http.RequestDelegate)
+Jeninnet.MemSentinel.AspNetCore.MemSentinelMiddleware.InvokeAsync: System.Threading.Tasks.Task InvokeAsync(Microsoft.AspNetCore.Http.HttpContext, Jeninnet.MemSentinel.Core.Abstractions.IMemSentinel, Microsoft.Extensions.Options.IOptionsMonitor`1[Jeninnet.MemSentinel.Core.Options.MemSentinelOptions], Jeninnet.MemSentinel.AspNetCore.RequestBoundaryLeakTracker, Jeninnet.MemSentinel.Core.Abstractions.IAlertSink)
+Jeninnet.MemSentinel.AspNetCore.MemSentinelReportDocument
+Jeninnet.MemSentinel.AspNetCore.MemSentinelReportDocument..ctor: Void .ctor()
+Jeninnet.MemSentinel.AspNetCore.MemSentinelReportDocument.ActiveSuspects: System.Collections.Generic.IReadOnlyList`1[Jeninnet.MemSentinel.AspNetCore.MemSentinelSuspectReport] ActiveSuspects
+Jeninnet.MemSentinel.AspNetCore.MemSentinelReportDocument.Incidents: System.Collections.Generic.IReadOnlyList`1[Jeninnet.MemSentinel.AspNetCore.MemSentinelIncidentReport] Incidents
+Jeninnet.MemSentinel.AspNetCore.MemSentinelReportDocument.Memory: Jeninnet.MemSentinel.AspNetCore.MemSentinelMemoryMetrics Memory
+Jeninnet.MemSentinel.AspNetCore.MemSentinelReportDocument.RecentAlerts: System.Collections.Generic.IReadOnlyList`1[Jeninnet.MemSentinel.AspNetCore.MemSentinelAlertReport] RecentAlerts
+Jeninnet.MemSentinel.AspNetCore.MemSentinelReportDocument.SchemaVersion: System.String SchemaVersion
+Jeninnet.MemSentinel.AspNetCore.MemSentinelReportDocument.Timestamp: System.DateTimeOffset Timestamp
+Jeninnet.MemSentinel.AspNetCore.MemSentinelServiceCollectionExtensions
+Jeninnet.MemSentinel.AspNetCore.MemSentinelServiceCollectionExtensions.AddMemSentinel: Microsoft.Extensions.DependencyInjection.IServiceCollection AddMemSentinel(Microsoft.Extensions.DependencyInjection.IServiceCollection, System.Action`1[Jeninnet.MemSentinel.Core.Options.MemSentinelOptions])
+Jeninnet.MemSentinel.AspNetCore.MemSentinelSuspectReport
+Jeninnet.MemSentinel.AspNetCore.MemSentinelSuspectReport..ctor: Void .ctor()
+Jeninnet.MemSentinel.AspNetCore.MemSentinelSuspectReport.AlertCount: Int32 AlertCount
+Jeninnet.MemSentinel.AspNetCore.MemSentinelSuspectReport.Category: System.String Category
+Jeninnet.MemSentinel.AspNetCore.MemSentinelSuspectReport.LastSeen: System.DateTimeOffset LastSeen
+Jeninnet.MemSentinel.AspNetCore.MemSentinelSuspectReport.RetainedBytes: System.Int64 RetainedBytes
+Jeninnet.MemSentinel.AspNetCore.MemSentinelSuspectReport.RetainedBytesApproximate: System.Boolean RetainedBytesApproximate
+Jeninnet.MemSentinel.AspNetCore.MemSentinelSuspectReport.Severity: System.String Severity
+Jeninnet.MemSentinel.AspNetCore.MemSentinelSuspectReport.TargetName: System.String TargetName
+Jeninnet.MemSentinel.AspNetCore.MemSentinelTelemetry
+Jeninnet.MemSentinel.AspNetCore.MemSentinelTelemetry.ActivitySource: System.Diagnostics.ActivitySource ActivitySource
+Jeninnet.MemSentinel.AspNetCore.MemSentinelTelemetry.ActivitySourceName: System.String ActivitySourceName
+Jeninnet.MemSentinel.AspNetCore.MemSentinelTelemetry.MeterName: System.String MeterName
+Jeninnet.MemSentinel.AspNetCore.MemSentinelTelemetry.RecordAlert: Void RecordAlert(Jeninnet.MemSentinel.Core.Models.MemoryAlert)
+Jeninnet.MemSentinel.AspNetCore.RequestBoundaryLeakTracker
+Jeninnet.MemSentinel.AspNetCore.RequestBoundaryLeakTracker..ctor: Void .ctor()
+Jeninnet.MemSentinel.AspNetCore.RequestBoundaryLeakTracker.OnRequestCompleted: System.Collections.Generic.IReadOnlyList`1[Jeninnet.MemSentinel.Core.Models.MemoryAlert] OnRequestCompleted()
+Jeninnet.MemSentinel.AspNetCore.RequestBoundaryLeakTracker.Track: Void Track(System.Object, System.String, System.String)

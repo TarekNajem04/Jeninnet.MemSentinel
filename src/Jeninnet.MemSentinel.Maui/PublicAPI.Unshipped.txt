@@ -1,0 +1,11 @@
+﻿#nullable enable
+Jeninnet.MemSentinel.Maui.MauiPageExtensions
+Jeninnet.MemSentinel.Maui.MauiPageExtensions.TrackPage(this Jeninnet.MemSentinel.Maui.PageLifecycleTracker tracker, Microsoft.Maui.Controls.Page page) -> Jeninnet.MemSentinel.Maui.PageLifecycleRegistration
+Jeninnet.MemSentinel.Maui.PageLifecycleRegistration
+Jeninnet.MemSentinel.Maui.PageLifecycleRegistration.BindingContextTypeName.get -> string?
+Jeninnet.MemSentinel.Maui.PageLifecycleRegistration.HasLeaked.get -> bool
+Jeninnet.MemSentinel.Maui.PageLifecycleRegistration.PageName.get -> string
+Jeninnet.MemSentinel.Maui.PageLifecycleRegistration.Verify() -> bool
+Jeninnet.MemSentinel.Maui.PageLifecycleTracker
+Jeninnet.MemSentinel.Maui.PageLifecycleTracker..ctor(Jeninnet.MemSentinel.Core.Abstractions.IMemSentinel sentinel, Jeninnet.MemSentinel.Core.Abstractions.IAlertSink sink)
+Jeninnet.MemSentinel.Maui.PageLifecycleTracker.Track(object page, object? bindingContext, string? pageName = null) -> Jeninnet.MemSentinel.Maui.PageLifecycleRegistration

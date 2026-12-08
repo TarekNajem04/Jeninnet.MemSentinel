@@ -1,0 +1,12 @@
+﻿<Window x:Class="Jeninnet.MemSentinel.Sample.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MemSentinel WPF Sample" Height="220" Width="560">
+    <StackPanel Margin="16">
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,8"
+                   Text="Jeninnet.MemSentinel WPF sample: leaking event subscription vs fixed Dispose/unsubscribe." />
+        <CheckBox x:Name="FixedModeCheckBox" Content="Fixed mode (unsubscribe on close)" Margin="0,0,0,8" />
+        <Button Content="Open child window" Width="160" HorizontalAlignment="Left" Click="OnOpenChildClick" />
+        <TextBlock x:Name="StatusText" Margin="0,12,0,0" Text="Status: ready" />
+    </StackPanel>
+</Window>

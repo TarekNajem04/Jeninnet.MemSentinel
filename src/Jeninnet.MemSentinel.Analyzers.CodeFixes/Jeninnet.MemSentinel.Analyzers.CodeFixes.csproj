@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <!-- Analyzers are netstandard2.0-only by design; this is not the standard runtime set. -->
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <RootNamespace>Jeninnet.MemSentinel.Analyzers</RootNamespace>
+        <AssemblyName>Jeninnet.MemSentinel.Analyzers.CodeFixes</AssemblyName>
+        <Description>Code fixes for Jeninnet.MemSentinel analyzers.</Description>
+        <IsPackable>false</IsPackable>
+        <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Jeninnet.MemSentinel.Analyzers\Jeninnet.MemSentinel.Analyzers.csproj" />
+    </ItemGroup>
+
+</Project>

@@ -1,0 +1,173 @@
+﻿#nullable enable
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.AsyncStateMachineLeakClassifier
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.AsyncStateMachineLeakClassifier..ctor: Void .ctor()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.AsyncStateMachineLeakClassifier.Classify: Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification Classify(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.AsyncStateMachineLeakClassifier.Name: System.String Name
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.ClosureCaptureLeakClassifier
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.ClosureCaptureLeakClassifier..ctor: Void .ctor()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.ClosureCaptureLeakClassifier.Classify: Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification Classify(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.ClosureCaptureLeakClassifier.Name: System.String Name
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.CompositeRetentionPathClassifier
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.CompositeRetentionPathClassifier..ctor: Void .ctor(System.Collections.Generic.IReadOnlyList`1[Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.IRetentionPathClassifier])
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.CompositeRetentionPathClassifier.Classifiers: System.Collections.Generic.IReadOnlyList`1[Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.IRetentionPathClassifier] Classifiers
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.CompositeRetentionPathClassifier.Classify: Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification Classify(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.CompositeRetentionPathClassifier.CreateDefault: Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.CompositeRetentionPathClassifier CreateDefault()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.CompositeRetentionPathClassifier.Enrich: Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert Enrich(Jeninnet.MemSentinel.Core.Models.MemoryAlert, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath, Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.IRetentionPathClassifier)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.CompositeRetentionPathClassifier.Name: System.String Name
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert..ctor: Void .ctor(Jeninnet.MemSentinel.Core.Models.MemoryAlert, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath, Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert.<Clone>$: Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert <Clone>$()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert.Alert: Jeninnet.MemSentinel.Core.Models.MemoryAlert Alert
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert.Classification: Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification Classification
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert.Deconstruct: Void Deconstruct(Jeninnet.MemSentinel.Core.Models.MemoryAlert ByRef, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath ByRef, Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification ByRef)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert.Equals: Boolean Equals(Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert.Equals: Boolean Equals(System.Object)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert.GetHashCode: Int32 GetHashCode()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert.Path: Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath Path
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert.RenderedPath: System.String RenderedPath
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert.ToString: System.String ToString()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert.op_Equality: Boolean op_Equality(Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert, Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert.op_Inequality: Boolean op_Inequality(Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert, Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EnrichedMemoryAlert)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EventHandlerLeakClassifier
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EventHandlerLeakClassifier..ctor: Void .ctor()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EventHandlerLeakClassifier.Classify: Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification Classify(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.EventHandlerLeakClassifier.Name: System.String Name
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.IRetentionPathClassifier
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.IRetentionPathClassifier.Classify: Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification Classify(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.IRetentionPathClassifier.Name: System.String Name
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification..ctor: Void .ctor(Jeninnet.MemSentinel.Core.Models.LeakCategory, Double, System.String, System.String)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification.<Clone>$: Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification <Clone>$()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification.Category: Jeninnet.MemSentinel.Core.Models.LeakCategory Category
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification.ClassifierName: System.String ClassifierName
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification.Confidence: Double Confidence
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification.Deconstruct: Void Deconstruct(Jeninnet.MemSentinel.Core.Models.LeakCategory ByRef, Double ByRef, System.String ByRef, System.String ByRef)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification.Equals: Boolean Equals(Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification.Equals: Boolean Equals(System.Object)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification.GetHashCode: Int32 GetHashCode()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification.Reason: System.String Reason
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification.ToString: System.String ToString()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification.op_Equality: Boolean op_Equality(Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification, Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification.op_Inequality: Boolean op_Inequality(Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification, Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.StaticCollectionLeakClassifier
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.StaticCollectionLeakClassifier..ctor: Void .ctor()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.StaticCollectionLeakClassifier.Classify: Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.LeakClassification Classify(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.StaticCollectionLeakClassifier.Name: System.String Name
+Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdRetentionResolver
+Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdRetentionResolver..ctor: Void .ctor(System.Func`1[System.Int32], System.Nullable`1[System.TimeSpan], Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseGraphBuildOptions, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathFinderOptions, Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.IRetentionPathClassifier, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DominatorOptions)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdRetentionResolver.ResolveRetainingPath: System.String ResolveRetainingPath(System.Object)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdRetentionResolver.ResolveRetainingPath: System.String ResolveRetainingPath(System.Object, System.Threading.CancellationToken)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdSnapshot
+Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdSnapshot.CreateForCurrentProcess: Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdSnapshot CreateForCurrentProcess()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdSnapshot.CreateForDumpFile: Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdSnapshot CreateForDumpFile(System.String)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdSnapshot.CreateForProcess: Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdSnapshot CreateForProcess(Int32)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdSnapshot.Dispose: Void Dispose()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdSnapshot.Runtime: Microsoft.Diagnostics.Runtime.ClrRuntime Runtime
+Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdSnapshot.RuntimeVersion: System.String RuntimeVersion
+Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdSnapshot.TryCreateForDumpFile: Boolean TryCreateForDumpFile(System.String, Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdSnapshot ByRef, System.String ByRef)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdSnapshot.TryCreateForProcess: Boolean TryCreateForProcess(Int32, Jeninnet.MemSentinel.Diagnostics.ClrMD.ClrMdSnapshot ByRef, System.String ByRef)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.DumpRetentionAnalyzer
+Jeninnet.MemSentinel.Diagnostics.ClrMD.DumpRetentionAnalyzer.Analyze: System.String Analyze(System.String, System.String, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DumpAnalysisOptions, Jeninnet.MemSentinel.Diagnostics.ClrMD.Classification.IRetentionPathClassifier, System.Threading.CancellationToken)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DominatorAnalysis
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DominatorAnalysis.Compute: Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DominatorResult Compute(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseReferenceGraph, System.Collections.Generic.IReadOnlyDictionary`2[System.UInt64,Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot], Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DominatorOptions, System.Threading.CancellationToken)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DominatorOptions
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DominatorOptions..ctor: Void .ctor()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DominatorOptions.MaxDuration: System.TimeSpan MaxDuration
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DominatorOptions.MaxNodesForExact: Int32 MaxNodesForExact
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DominatorOptions.Validate: Void Validate()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DominatorResult
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DominatorResult..ctor: Void .ctor(System.Collections.Generic.IReadOnlyDictionary`2[System.UInt64,System.UInt64], System.Collections.Generic.IReadOnlyDictionary`2[System.UInt64,System.Nullable`1[System.UInt64]], System.Boolean)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DominatorResult.ImmediateDominators: System.Collections.Generic.IReadOnlyDictionary`2[System.UInt64,System.Nullable`1[System.UInt64]] ImmediateDominators
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DominatorResult.IsApproximate: System.Boolean IsApproximate
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DominatorResult.RetainedBytes: System.Collections.Generic.IReadOnlyDictionary`2[System.UInt64,System.UInt64] RetainedBytes
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DumpAnalysisOptions
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DumpAnalysisOptions..ctor: Void .ctor()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DumpAnalysisOptions.Finder: Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathFinderOptions Finder
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DumpAnalysisOptions.Graph: Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseGraphBuildOptions Graph
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.DumpAnalysisOptions.Validate: Void Validate()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge..ctor: Void .ctor(UInt64, UInt64)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge.Deconstruct: Void Deconstruct(UInt64 ByRef, UInt64 ByRef)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge.Equals: Boolean Equals(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge.Equals: Boolean Equals(System.Object)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge.GetHashCode: Int32 GetHashCode()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge.ReferentAddress: UInt64 ReferentAddress
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge.ReferrerAddress: UInt64 ReferrerAddress
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge.ToString: System.String ToString()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge.op_Equality: Boolean op_Equality(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge.op_Inequality: Boolean op_Inequality(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphEdge)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode..ctor: Void .ctor(UInt64, System.String, UInt64)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode.Address: UInt64 Address
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode.Deconstruct: Void Deconstruct(UInt64 ByRef, System.String ByRef, UInt64 ByRef)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode.Equals: Boolean Equals(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode.Equals: Boolean Equals(System.Object)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode.GetHashCode: Int32 GetHashCode()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode.Size: UInt64 Size
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode.ToString: System.String ToString()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode.TypeName: System.String TypeName
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode.op_Equality: Boolean op_Equality(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode.op_Inequality: Boolean op_Inequality(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath..ctor: Void .ctor(System.Collections.Generic.IReadOnlyList`1[Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment])
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath.Length: Int32 Length
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath.Render: System.String Render()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath.Segments: System.Collections.Generic.IReadOnlyList`1[Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment] Segments
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath.ToString: System.String ToString()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathFinder
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathFinder.FindShortestPaths: System.Collections.Generic.IReadOnlyList`1[Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPath] FindShortestPaths(UInt64, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseReferenceGraph, System.Collections.Generic.IReadOnlyDictionary`2[System.UInt64,Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot], Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathFinderOptions, System.Threading.CancellationToken)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathFinderOptions
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathFinderOptions..ctor: Void .ctor()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathFinderOptions.MaxDuration: System.TimeSpan MaxDuration
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathFinderOptions.MaxPaths: Int32 MaxPaths
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathFinderOptions.MaxVisitedNodes: Int32 MaxVisitedNodes
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathFinderOptions.Validate: Void Validate()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment..ctor: Void .ctor(UInt64, System.String, Jeninnet.MemSentinel.Diagnostics.ClrMD.Symbols.SourceLocation)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment.Address: UInt64 Address
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment.Deconstruct: Void Deconstruct(UInt64 ByRef, System.String ByRef, Jeninnet.MemSentinel.Diagnostics.ClrMD.Symbols.SourceLocation ByRef)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment.Description: System.String Description
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment.Equals: Boolean Equals(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment.Equals: Boolean Equals(System.Object)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment.GetHashCode: Int32 GetHashCode()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment.Source: Jeninnet.MemSentinel.Diagnostics.ClrMD.Symbols.SourceLocation Source
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment.ToString: System.String ToString()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment.op_Equality: Boolean op_Equality(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment.op_Inequality: Boolean op_Inequality(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionPathSegment)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot..ctor: Void .ctor(UInt64, System.String, System.String)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot.Address: UInt64 Address
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot.Deconstruct: Void Deconstruct(UInt64 ByRef, System.String ByRef, System.String ByRef)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot.Equals: Boolean Equals(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot.Equals: Boolean Equals(System.Object)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot.GetHashCode: Int32 GetHashCode()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot.Kind: System.String Kind
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot.Name: System.String Name
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot.ToString: System.String ToString()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot.op_Equality: Boolean op_Equality(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot.op_Inequality: Boolean op_Inequality(Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.RetentionRoot)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseGraphBuildOptions
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseGraphBuildOptions..ctor: Void .ctor()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseGraphBuildOptions.MaxDuration: System.TimeSpan MaxDuration
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseGraphBuildOptions.MaxEdges: Int32 MaxEdges
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseGraphBuildOptions.MaxNodes: Int32 MaxNodes
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseGraphBuildOptions.MaxObjectsScanned: Int32 MaxObjectsScanned
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseGraphBuildOptions.Validate: Void Validate()
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseReferenceGraph
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseReferenceGraph..ctor: Void .ctor(System.Collections.Generic.IReadOnlyList`1[Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode], System.Collections.Generic.IReadOnlyDictionary`2[System.UInt64,Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode], System.Collections.Generic.IReadOnlyDictionary`2[System.UInt64,System.Collections.Generic.List`1[System.UInt64]], Int32, Boolean)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseReferenceGraph.Nodes: System.Collections.Generic.IReadOnlyDictionary`2[System.UInt64,Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode] Nodes
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseReferenceGraph.ReverseEdges: System.Collections.Generic.IReadOnlyDictionary`2[System.UInt64,System.Collections.Generic.List`1[System.UInt64]] ReverseEdges
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseReferenceGraph.ScannedObjectCount: Int32 ScannedObjectCount
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseReferenceGraph.Targets: System.Collections.Generic.IReadOnlyList`1[Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReferenceGraphNode] Targets
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseReferenceGraph.WasTruncated: Boolean WasTruncated
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseReferenceGraphBuilder
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseReferenceGraphBuilder.Build: Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseReferenceGraph Build(Microsoft.Diagnostics.Runtime.ClrHeap, System.String, Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph.ReverseGraphBuildOptions, System.Threading.CancellationToken)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Symbols.PdbSourceAttributor
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Symbols.PdbSourceAttributor.TryGetFirstMethodSourceLocation: Jeninnet.MemSentinel.Diagnostics.ClrMD.Symbols.SourceLocation TryGetFirstMethodSourceLocation(System.String, System.Collections.Generic.IEnumerable`1[System.Int32])
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Symbols.PdbSourceAttributor.TryGetMethodSourceLocation: Jeninnet.MemSentinel.Diagnostics.ClrMD.Symbols.SourceLocation TryGetMethodSourceLocation(System.String, System.Int32)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Symbols.PdbSourceAttributor.TryGetTypeSourceLocation: Jeninnet.MemSentinel.Diagnostics.ClrMD.Symbols.SourceLocation TryGetTypeSourceLocation(System.String, System.Int32)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Symbols.SourceLocation
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Symbols.SourceLocation..ctor: Void .ctor(System.String, System.Int32)
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Symbols.SourceLocation.FileName: System.String FileName
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Symbols.SourceLocation.FilePath: System.String FilePath
+Jeninnet.MemSentinel.Diagnostics.ClrMD.Symbols.SourceLocation.Line: Int32 Line
