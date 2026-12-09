@@ -21,6 +21,9 @@ mono_crash.*
 [Dd]ebugPublic/
 [Rr]elease/
 [Rr]eleases/
+
+# Release notes are source documents, not build output: keep docs/releases tracked.
+!docs/releases/
 x64/
 x86/
 [Ww][Ii][Nn]32/
