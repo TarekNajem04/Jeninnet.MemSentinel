@@ -2,6 +2,9 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/TarekNajem04/Jeninnet.MemSentinel/ci.yml?branch=main&label=CI)](https://github.com/TarekNajem04/Jeninnet.MemSentinel/actions/workflows/ci.yml)
 [![Documentation](https://img.shields.io/github/actions/workflow/status/TarekNajem04/Jeninnet.MemSentinel/docs-build.yml?branch=main&label=docs)](https://tareknajem04.github.io/Jeninnet.MemSentinel/)
+[![NuGet](https://img.shields.io/nuget/vpre/Jeninnet.MemSentinel.Core?label=NuGet)](https://www.nuget.org/packages/Jeninnet.MemSentinel.Core/)
+[![NuGet downloads](https://img.shields.io/nuget/dt/Jeninnet.MemSentinel.Core?label=downloads)](https://www.nuget.org/packages/Jeninnet.MemSentinel.Core/)
+[![GitHub release](https://img.shields.io/github/v/release/TarekNajem04/Jeninnet.MemSentinel?include_prereleases)](https://github.com/TarekNajem04/Jeninnet.MemSentinel/releases)
 [![License: MIT](https://img.shields.io/github/license/TarekNajem04/Jeninnet.MemSentinel)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/TarekNajem04/Jeninnet.MemSentinel)](https://github.com/TarekNajem04/Jeninnet.MemSentinel/stargazers)
 [![GitHub contributors](https://img.shields.io/github/contributors/TarekNajem04/Jeninnet.MemSentinel)](https://github.com/TarekNajem04/Jeninnet.MemSentinel/graphs/contributors)
@@ -10,7 +13,7 @@
 
 An in-process memory-leak and GC watchdog for .NET. It observes a running application from the inside, detects abnormal object survival and memory growth with deterministic heuristics, and (only when you ask) resolves retention paths to GC roots. It observes a running application from the inside, detects abnormal object survival and memory growth with deterministic heuristics, and (only when you ask) resolves retention paths to GC roots.
 
-> **Status:** active development, **no package published yet**, and **pre-1.0**. The public API, package identities, configuration, and behavior may change between previews with **no backward-compatibility guarantee**; the surface is frozen only when `1.0.0` is released. APIs and packages are implemented in this repository; NuGet publication happens only after an explicit release.
+> **Status:** `v1.0.0-preview.1` published on NuGet (prerelease) and **pre-1.0**. The public API, package identities, configuration, and behavior may change between previews with **no backward-compatibility guarantee**; the surface is frozen only when `1.0.0` is released.
 
 ## Why
 

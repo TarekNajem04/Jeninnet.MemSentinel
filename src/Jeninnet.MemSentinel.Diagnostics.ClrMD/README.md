@@ -2,7 +2,7 @@
 
 Optional ClrMD-powered diagnostics for `Jeninnet.MemSentinel`.
 
-> **Status:** active development, not published. **Pre-1.0:** the API may change without notice; compatibility is guaranteed only from `1.0.0` onward.
+> **Status:** `1.0.0-preview.1` published on NuGet (prerelease); active development. **Pre-1.0:** the API may change without notice; compatibility is guaranteed only from `1.0.0` onward.
 
 ## Install (when published)
 

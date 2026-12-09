@@ -12,4 +12,4 @@
 - [GA readiness](ga-readiness.md)
 - [API reference](api/index.md)
 
-> Status: active development, no package published yet. **Pre-1.0:** no backward-compatibility guarantee until `1.0.0`.
+> Status: `v1.0.0-preview.1` published on NuGet (prerelease); active development. **Pre-1.0:** no backward-compatibility guarantee until `1.0.0`.

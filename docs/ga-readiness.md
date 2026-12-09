@@ -1,6 +1,6 @@
 ﻿# v1.0.0-preview.1 Readiness Checklist
 
-> Status: **Not released**. No tag, no GitHub release, no NuGet publish performed.
+> Status: **v1.0.0-preview.1 released** (tag, GitHub release, and NuGet publish done on 2026-12-09).
 
 ## Quality gates
 

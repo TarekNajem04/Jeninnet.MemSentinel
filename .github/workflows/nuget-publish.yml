@@ -253,7 +253,8 @@ jobs:
             id="${id,,}"
             url="https://api.nuget.org/v3-flatcontainer/$id/$version/$id.$version.nupkg"
             code=""
-            for attempt in $(seq 1 18); do
+            # NuGet indexing of a new package can take several minutes; poll for up to ~10 minutes.
+          for attempt in $(seq 1 60); do
               code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
               if [ "$code" = "200" ]; then
                 break
