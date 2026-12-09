@@ -115,6 +115,54 @@ public sealed class RetentionPathFinderTests {
         paths.Count.Should().Be(0);
     }
 
+    /// <summary>
+    /// Addresses missing from the node set (dropped by budgets) render as hex instead of crashing.
+    /// </summary>
+    [TestMethod]
+    public void MissingNodeAddressesRenderAsHex() {
+        var nodes = new Dictionary<ulong, ReferenceGraphNode> {
+            [10] = new ReferenceGraphNode(10, "Target", 24),
+            [20] = new ReferenceGraphNode(20, "Mid", 24),
+            [1] = new ReferenceGraphNode(1, "RootNear", 0),
+        };
+        var edges = new Dictionary<ulong, List<ulong>> {
+            [10] = [30],
+            [30] = [1],
+        };
+        var graph = new ReverseReferenceGraph(
+            [nodes[10]],
+            nodes,
+            edges,
+            scannedObjectCount: 2,
+            wasTruncated: true);
+
+        var roots = new Dictionary<ulong, RetentionRoot> {
+            [1] = new RetentionRoot(1, "Handle", "Near"),
+        };
+
+        var paths = RetentionPathFinder.FindShortestPaths(10, graph, roots);
+
+        paths.Count.Should().Be(1);
+        paths[0].Render().Should().Be("Handle: Near -> 0x1e -> Target");
+    }
+
+    /// <summary>
+    /// A target that is itself a root resolves to a single segment without scanning.
+    /// </summary>
+    [TestMethod]
+    public void SelfRootedTargetReturnsSingleSegment() {
+        var graph = BuildGraph();
+        var roots = new Dictionary<ulong, RetentionRoot> {
+            [4] = new RetentionRoot(4, "Handle", "Target"),
+        };
+
+        var paths = RetentionPathFinder.FindShortestPaths(4, graph, roots);
+
+        paths.Count.Should().Be(1);
+        paths[0].Length.Should().Be(0);
+        paths[0].Render().Should().Be("Handle: Target");
+    }
+
     private static ReverseReferenceGraph BuildGraph() {
         var nodes = new Dictionary<ulong, ReferenceGraphNode> {
             [1] = new ReferenceGraphNode(1, "RootType", 0),

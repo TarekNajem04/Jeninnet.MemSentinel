@@ -276,6 +276,45 @@ public sealed class DominatorAnalysisTests {
         }
     }
 
+    /// <summary>
+    /// Reverse edges that reference addresses missing from the node set default to zero size.
+    /// </summary>
+    [TestMethod]
+    public void UnknownEdgeAddressesDefaultToZeroSize() {
+        var graph = BuildGraph(
+            [(1, "Root", 10), (2, "A", 20)],
+            new Dictionary<ulong, ulong[]> {
+                [2] = [1],
+                [3] = [2],
+            });
+        var roots = Roots((1, "Handle", "R"));
+
+        var result = DominatorAnalysis.Compute(graph, roots, null, CancellationToken.None);
+
+        result.IsApproximate.Should().BeFalse();
+        result.RetainedBytes[1].Should().Be(30UL);
+        result.RetainedBytes[2].Should().Be(20UL);
+    }
+
+    /// <summary>
+    /// Retained sizes saturate instead of overflowing on gigantic shallow sizes.
+    /// </summary>
+    [TestMethod]
+    public void RetainedSizesSaturateOnOverflow() {
+        var graph = BuildGraph(
+            [(1, "Root", ulong.MaxValue), (2, "A", ulong.MaxValue)],
+            new Dictionary<ulong, ulong[]> {
+                [2] = [1],
+            });
+        var roots = Roots((1, "Handle", "R"));
+
+        var result = DominatorAnalysis.Compute(graph, roots, null, CancellationToken.None);
+
+        result.IsApproximate.Should().BeFalse();
+        result.RetainedBytes[1].Should().Be(ulong.MaxValue);
+        result.RetainedBytes[2].Should().Be(ulong.MaxValue);
+    }
+
     private static ReverseReferenceGraph BuildGraph(
         IReadOnlyList<(ulong Address, string Type, ulong Size)> nodes,
         IReadOnlyDictionary<ulong, ulong[]> reverseEdges,

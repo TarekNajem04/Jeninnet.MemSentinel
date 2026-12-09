@@ -1,4 +1,4 @@
-#requires -Version 7
+﻿#requires -Version 7
 <#
 .SYNOPSIS
   Runs the test suite project-by-project, skipping Windows-only projects off Windows.

@@ -75,6 +75,39 @@ public sealed class BudgetCommandTests {
     }
 
     /// <summary>
+    /// A negative budget is rejected without comparing anything.
+    /// </summary>
+    [TestMethod]
+    public void CompareRejectsNegativeBudget() {
+        ArgumentOutOfRangeException? caught = null;
+        try {
+            _ = BudgetCommand.Compare(SampleSnapshot(), SampleSnapshot(), -1);
+        }
+        catch(ArgumentOutOfRangeException ex) {
+            caught = ex;
+        }
+
+        caught.Should().NotBeNull();
+        caught!.ParamName.Should().Be("maxNewBytes");
+    }
+
+    /// <summary>
+    /// Saturating sums clamp gigantic growth at long.MaxValue instead of wrapping.
+    /// </summary>
+    [TestMethod]
+    public void GrowthSaturatesAtLongMaxValue() {
+        var baseline = SampleSnapshot();
+        var current = SampleSnapshot();
+        current.Types.Add(new HeapTypeEntry { Type = "Sample.HugeA", InstanceCount = 1, ShallowBytes = long.MaxValue, RetainedBytes = long.MaxValue });
+        current.Types.Add(new HeapTypeEntry { Type = "Sample.HugeB", InstanceCount = 1, ShallowBytes = long.MaxValue, RetainedBytes = long.MaxValue });
+
+        var result = BudgetCommand.Compare(baseline, current, long.MaxValue);
+
+        result.NewBytes.Should().Be(long.MaxValue);
+        result.Exceeded.Should().BeFalse();
+    }
+
+    /// <summary>
     /// Shrinks never offset growth elsewhere: a growing cache cannot hide behind a shrinking buffer.
     /// </summary>
     [TestMethod]
@@ -236,6 +269,90 @@ public sealed class BudgetCommandTests {
             new StringWriter(System.Globalization.CultureInfo.InvariantCulture),
             new StringWriter(System.Globalization.CultureInfo.InvariantCulture)).ConfigureAwait(false);
         tight.Should().Be(ExitCodes.ViolationsFound);
+    }
+
+    /// <summary>
+    /// A negative budget is a usage error before any file is touched.
+    /// </summary>
+    [TestMethod]
+    public async Task NegativeMaxNewBytesIsUsageError() {
+        var output = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
+        var error = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
+        var code = await BudgetCommand.RunAsync("baseline.json", "current.json", -1, "text", output, error).ConfigureAwait(false);
+
+        code.Should().Be(ExitCodes.UsageError);
+        error.ToString().Should().Contain("--max-new-bytes");
+    }
+
+    /// <summary>
+    /// An unsupported format is a usage error.
+    /// </summary>
+    [TestMethod]
+    public async Task UnsupportedFormatIsUsageError() {
+        var baseline = NewFile();
+        var current = NewFile();
+        try {
+            SnapshotStore.TrySave(baseline, SampleSnapshot(), out _).Should().BeTrue();
+            SnapshotStore.TrySave(current, SampleSnapshot(), out _).Should().BeTrue();
+            var output = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
+            var error = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
+            var code = await BudgetCommand.RunAsync(baseline, current, 0, "yaml", output, error).ConfigureAwait(false);
+
+            code.Should().Be(ExitCodes.UsageError);
+            error.ToString().Should().Contain("Unsupported format");
+        }
+        finally {
+            TryDeleteFile(baseline);
+            TryDeleteFile(current);
+        }
+    }
+
+    /// <summary>
+    /// A missing current snapshot file is a usage error.
+    /// </summary>
+    [TestMethod]
+    public async Task MissingCurrentSnapshotIsUsageError() {
+        var baseline = NewFile();
+        try {
+            SnapshotStore.TrySave(baseline, SampleSnapshot(), out _).Should().BeTrue();
+            var output = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
+            var error = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
+            var code = await BudgetCommand.RunAsync(
+                baseline,
+                Path.Combine(Path.GetTempPath(), "MemSentinel.Missing." + Guid.NewGuid().ToString("N") + ".json"),
+                0,
+                "text",
+                output,
+                error).ConfigureAwait(false);
+            code.Should().Be(ExitCodes.UsageError);
+        }
+        finally {
+            TryDeleteFile(baseline);
+        }
+    }
+
+    /// <summary>
+    /// JSON format reports the machine-readable comparison.
+    /// </summary>
+    [TestMethod]
+    public async Task JsonFormatReportsResult() {
+        var baseline = NewFile();
+        var current = NewFile();
+        try {
+            SnapshotStore.TrySave(baseline, SampleSnapshot(), out _).Should().BeTrue();
+            SnapshotStore.TrySave(current, SampleSnapshot(), out _).Should().BeTrue();
+            var output = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
+            var error = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
+            var code = await BudgetCommand.RunAsync(baseline, current, 0, "json", output, error).ConfigureAwait(false);
+
+            code.Should().Be(ExitCodes.Success);
+            error.ToString().Should().BeEmpty();
+            output.ToString().Should().Contain("newBytes");
+        }
+        finally {
+            TryDeleteFile(baseline);
+            TryDeleteFile(current);
+        }
     }
 
     private static string FindRepoRoot() {

@@ -1,4 +1,4 @@
-# Original brand assets (pristine backup)
+﻿# Original brand assets (pristine backup)
 
 This folder holds byte-identical backups of the MemSentinel brand files taken
 before any redesign:
