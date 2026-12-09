@@ -22,8 +22,9 @@ mono_crash.*
 [Rr]elease/
 [Rr]eleases/
 
-# Release notes are source documents, not build output: keep docs/releases tracked.
+# Release notes and release tooling are source documents, not build output.
 !docs/releases/
+!scripts/release/
 x64/
 x86/
 [Ww][Ii][Nn]32/
