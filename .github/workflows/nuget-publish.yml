@@ -165,7 +165,17 @@ jobs:
         run: dotnet format Jeninnet.MemSentinel.slnx --verify-no-changes --no-restore
 
       - name: Run tests
-        run: dotnet test Jeninnet.MemSentinel.slnx --configuration Release --no-build --no-restore --blame-hang-timeout 5m --logger "trx" --results-directory TestResults
+        # run-tests skips netX-windows test projects (Desktop/WPF): their
+        # testhost cannot execute on this Linux runner.
+        shell: pwsh
+        run: >
+          pwsh scripts/test/run-tests.ps1
+          -Configuration Release
+          -NoBuild
+          -NoRestore
+          -Trx
+          -BlameHangTimeout 5m
+          -ResultsDirectory TestResults
 
       # ---------------------------------------------------------
       # 6) Pack Projects

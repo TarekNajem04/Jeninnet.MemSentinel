@@ -41,4 +41,5 @@ pwsh scripts/test/run-tests.ps1 -Configuration Release -NoBuild `
 ```
 
 `-ExcludeWindowsOnly` forces the skip even on Windows, reproducing the
-Linux/macOS CI legs from a Windows machine.
+Linux/macOS CI legs from a Windows machine. `-BlameHangTimeout 5m` adds the
+test-platform hang guard used by the publish workflow.

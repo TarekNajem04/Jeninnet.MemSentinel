@@ -26,6 +26,8 @@
   Optional data collector (CI uses 'XPlat Code Coverage').
 .PARAMETER Trx
   Emits one uniquely named .trx log per executed project into ResultsDirectory.
+.PARAMETER BlameHangTimeout
+  Optional hang guard passed as --blame-hang-timeout (for example '5m').
 .PARAMETER ResultsDirectory
   Directory for trx logs and coverage output. Defaults to TestResults.
 .PARAMETER ExcludeWindowsOnly
@@ -46,6 +48,7 @@ param(
     [string]$Settings = '',
     [string]$Collect = '',
     [switch]$Trx,
+    [string]$BlameHangTimeout = '',
     [string]$ResultsDirectory = 'TestResults',
     [switch]$ExcludeWindowsOnly,
     [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
@@ -104,6 +107,7 @@ foreach($project in $projects) {
     if($Settings -ne '') { $dotnetArgs += @('--settings', $Settings) }
     if($Collect -ne '') { $dotnetArgs += @('--collect', $Collect) }
     if($Trx) { $dotnetArgs += @('--logger', ('trx;LogFileName=' + [System.IO.Path]::GetFileNameWithoutExtension($project.Name) + '.trx')) }
+    if($BlameHangTimeout -ne '') { $dotnetArgs += @('--blame-hang-timeout', $BlameHangTimeout) }
     $dotnetArgs += @('--results-directory', $ResultsDirectory)
 
     Write-Host ('RUN  dotnet ' + ($dotnetArgs -join ' '))
