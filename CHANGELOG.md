@@ -10,7 +10,7 @@ Previews use `1.0.0-preview.N`, release candidates use `1.0.0-rc.N`, stable uses
 > breaking changes to public API, package contents, configuration, or behavior; backward
 > compatibility is guaranteed only from `1.0.0` onward.
 
-## [1.0.0-preview.1] - Unreleased
+## [1.0.0-preview.1] - 2026-12-09
 
 First preview: the full in-process memory-leak and GC watchdog across ten packages.
 
@@ -32,11 +32,8 @@ First preview: the full in-process memory-leak and GC watchdog across ten packag
 - **Benchmarks**: BenchmarkDotNet suite (Watch, middleware, listener, retention analysis) with committed baseline and scheduled CI benchmarks; middleware gate met (55.0 ns / 0 B vs <=500 ns / <=64 B).
 - **Docs**: root README, nine package READMEs, API/CLI/scenarios/troubleshooting/requirements/publishing/GA-readiness docs, DocFX site (build `--warningsAsErrors`, GitHub Pages on release).
 - **CI/Release**: CI (Windows/Ubuntu/macOS), CodeQL (Default Setup), SonarCloud, benchmark workflow, tag-driven NuGet publish workflow (Trusted Publishing/OIDC) with all-packages verification, PR dry-run package validation, assertion-policy gate (`Jeninnet.Assertions` only).
+- **Extensibility**: user-pluggable heuristic model (`ILeakHeuristicEvaluator`, `LeakEvaluationContext`) executed in isolation inside the engine.
 - **Governance**: `PublicAPI.Shipped/Unshipped` baselines for all packages (reflection-generated, architecture-test enforced), dependency/layer architecture tests, release notes, SECURITY.md, SUPPORT.md, CODEOWNERS.
-
-### Planned (same `1.0.0-preview.1` scope)
-
-- User-pluggable `ILeakHeuristic` execution point; alert incident correlation.
 
 ### Verified
 

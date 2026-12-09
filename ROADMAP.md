@@ -28,14 +28,14 @@ and `Not planned`.
 
 | Release line | Status | Scope |
 |---|---|---|
-| `1.0.0-preview.1` | **In progress (target — nothing shipped yet)** | Everything below: the full watchdog (core, ClrMD, analyzers, integrations, scenarios, samples, benchmarks, docs, pipeline) **plus** the growth board: webhook sink, allocation sampling, PDB source lines, dump import, dominators, MEM004–MEM009, CLI, testing package, MAUI, plugin heuristics, incident correlation, publish |
+| `1.0.0-preview.1` | **Shipped (2026-12-09)** | The full watchdog (core, ClrMD, analyzers, integrations, scenarios, samples, benchmarks, docs, pipeline) **plus** the growth board: webhook sink, allocation sampling, PDB source lines, dump import, dominators, MEM004–MEM009, CLI, testing package, MAUI, plugin heuristics, incident correlation, publish |
 | `1.0.0-preview.2` | **Planned (starts after preview.1 ships)** | Scope opens after `1.0.0-preview.1` is published; not defined yet |
 | `1.0.0-rc.1` … `rc.N` | **Conditional** | Release-candidate hardening; release-blocking fixes only |
 | `1.0.0` | **Planned** | First stable release |
 | Post-1.0 candidates | **Deferred / demand-driven** | Optional features that are not committed |
 | Explicit exclusions | **Not planned** | Unity support (no test matrix; ClrMD cannot attach — see `docs/adr/009-unity-out-of-scope.md`) |
 
-## 1.0.0-preview.1 — In progress (MUST: everything below)
+## 1.0.0-preview.1 — Shipped (2026-12-09)
 
 - [x] **Core watchdog** — weak-reference tracking, Gen2-gated engine, `MemoryAlert`, validated options, six heuristic families, isolated sinks.
 - [x] **ClrMD diagnostics** — on-demand snapshots, reverse graph, retention paths, five classifiers.
@@ -47,7 +47,7 @@ and `Not planned`.
 - [x] **Docs & site** — README, package READMEs, guides, DocFX with zero warnings.
 - [x] **CI/Release** — multi-OS CI, CodeQL (Default Setup), Sonar, benchmark/publish/validate workflows, assertion-policy gate.
 - [x] **Governance** — PublicAPI baselines + architecture tests, release notes, SECURITY/SUPPORT/CODEOWNERS.
-- [ ] **Growth (same preview)** — WebhookAlertSink (FR-06); allocation sampling with call stacks; PDB source-line attribution; `.dmp` import (+`.gcdump` ADR); retained size + dominators; MEM004–MEM009 (IDisposable, async void, timer, static, HttpClient, DbContext); `memsentinel` CLI (`check`/`budget`/`analyze`); `Jeninnet.MemSentinel.Testing` package; MAUI tracking (+ Unity ADR-BOUNDARY); pluggable `ILeakHeuristic` execution point; alert incident correlation. Publication is the last step of the preview.
+- [x] **Growth (same preview)** — WebhookAlertSink (FR-06); allocation sampling with call stacks; PDB source-line attribution; `.dmp` import (+`.gcdump` ADR); retained size + dominators; MEM004–MEM009 (IDisposable, async void, timer, static, HttpClient, DbContext); `memsentinel` CLI (`check`/`budget`/`analyze`); `Jeninnet.MemSentinel.Testing` package; MAUI tracking (+ Unity ADR-BOUNDARY); pluggable `ILeakHeuristic` execution point; alert incident correlation. Publication is the last step of the preview.
 
 ## Supported leak scenarios
 
