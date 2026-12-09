@@ -111,6 +111,13 @@
         <File Path="assets/original/icon.svg" />
     </Folder>
 
+    <Folder Name="/badges/">
+        <File Path="badges/architecture.svg" />
+        <File Path="badges/coverage.svg" />
+        <File Path="badges/frameworks.svg" />
+        <File Path="badges/packages.svg" />
+    </Folder>
+
     <Folder Name="/doc/">
         <File Path="docs/api.md" />
         <File Path="docs/architecture.md" />

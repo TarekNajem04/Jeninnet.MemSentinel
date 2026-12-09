@@ -1,8 +1,14 @@
 ﻿# Jeninnet.MemSentinel
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/TarekNajem04/Jeninnet.MemSentinel/ci.yml?branch=main&label=CI)](https://github.com/TarekNajem04/Jeninnet.MemSentinel/actions/workflows/ci.yml)
+[![Documentation](https://img.shields.io/github/actions/workflow/status/TarekNajem04/Jeninnet.MemSentinel/docs-build.yml?branch=main&label=docs)](https://tareknajem04.github.io/Jeninnet.MemSentinel/)
+[![License: MIT](https://img.shields.io/github/license/TarekNajem04/Jeninnet.MemSentinel)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/TarekNajem04/Jeninnet.MemSentinel)](https://github.com/TarekNajem04/Jeninnet.MemSentinel/stargazers)
+[![GitHub contributors](https://img.shields.io/github/contributors/TarekNajem04/Jeninnet.MemSentinel)](https://github.com/TarekNajem04/Jeninnet.MemSentinel/graphs/contributors)
 
-An in-process memory-leak and GC watchdog for .NET. It observes a running application from the inside, detects abnormal object survival and memory growth with deterministic heuristics, and (only when you ask) resolves retention paths to GC roots.
+![architecture: invariants ok](badges/architecture.svg) ![target framework: net8.0/net10.0/net11.0](badges/frameworks.svg) ![API-documented projects: 9](badges/packages.svg) ![line coverage: 90.3%](badges/coverage.svg)
+
+An in-process memory-leak and GC watchdog for .NET. It observes a running application from the inside, detects abnormal object survival and memory growth with deterministic heuristics, and (only when you ask) resolves retention paths to GC roots. It observes a running application from the inside, detects abnormal object survival and memory growth with deterministic heuristics, and (only when you ask) resolves retention paths to GC roots.
 
 > **Status:** active development, **no package published yet**, and **pre-1.0**. The public API, package identities, configuration, and behavior may change between previews with **no backward-compatibility guarantee**; the surface is frozen only when `1.0.0` is released. APIs and packages are implemented in this repository; NuGet publication happens only after an explicit release.
 

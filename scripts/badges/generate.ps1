@@ -98,14 +98,14 @@ function New-Badge {
 $root = Find-RepositoryRoot -StartPath $PSScriptRoot
 $propsFile = Join-Path $root "Directory.Build.props"
 $docfxConfig = Join-Path $root "docs\docfx.json"
-$TestProject = Join-Path $root "tests\Jeninnet.MemSentinel.Core.Tests\Jeninnet.MemSentinel.Core.Tests.csproj"
+$TestProject = Join-Path $root "tests\Jeninnet.MemSentinel.Architecture.Tests\Jeninnet.MemSentinel.Architecture.Tests.csproj"
 $badgeDirectory = Join-Path $root "badges"
 
 New-Item -ItemType Directory -Force -Path $badgeDirectory | Out-Null
 
 Write-Host ""
 Write-Host "=============================================" -ForegroundColor Cyan
-Write-Host "Jeninnet FileQuery Reliability Badges" -ForegroundColor Cyan
+Write-Host "Jeninnet.MemSentinel Reliability Badges" -ForegroundColor Cyan
 Write-Host "=============================================" -ForegroundColor Cyan
 
 if (-not $SkipTests) {
@@ -130,10 +130,11 @@ if (-not $SkipTests) {
 
 Write-Host "Step 3: render badges" -ForegroundColor Cyan
 
-$targetFramework = [regex]::Match((Get-Content -LiteralPath $propsFile -Raw), '<TargetFramework>([^<]*)</TargetFramework>').Groups[1].Value
+$targetFrameworks = [regex]::Match((Get-Content -LiteralPath $propsFile -Raw), '<RuntimeTargetFrameworks>([^<]*)</RuntimeTargetFrameworks>').Groups[1].Value
+$targetFramework = ($targetFrameworks -split ';' | Where-Object { $_ } ) -join '/'
 
 if ([string]::IsNullOrWhiteSpace($targetFramework)) {
-    throw "No TargetFramework was found in Directory.Build.props."
+    throw "No RuntimeTargetFrameworks was found in Directory.Build.props."
 }
 
 $documentedPackages = 0
