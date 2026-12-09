@@ -4,8 +4,6 @@
 // Solution Repository: https://github.com/TarekNajem04/Jeninnet.MemSentinel
 // Licensed under the MIT License.
 //
-using System.Windows;
-
 namespace Jeninnet.MemSentinel.Desktop.Tests;
 
 /// <summary>
@@ -14,8 +12,8 @@ namespace Jeninnet.MemSentinel.Desktop.Tests;
 [TestClass]
 [OSCondition(OperatingSystems.Windows)]
 public sealed class DesktopTrackingTests {
-    private static object? s_winFormsRootedViewModel;
-    private static object? s_wpfRootedViewModel;
+    private static object? _winFormsRootedViewModel;
+    private static object? _wpfRootedViewModel;
 
     /// <summary>
     /// The form tracker gives no verdict while the form still owns the view model.
@@ -50,8 +48,8 @@ public sealed class DesktopTrackingTests {
         registration.HasLeaked.Should().BeTrue();
         sink.Alerts.Count.Should().Be(1);
         sink.Alerts[0].Description.Should().Contain("view model was not released");
-        var rooted = s_winFormsRootedViewModel;
-        s_winFormsRootedViewModel = null;
+        var rooted = _winFormsRootedViewModel;
+        _winFormsRootedViewModel = null;
         GC.KeepAlive(rooted);
     }
 
@@ -100,8 +98,8 @@ public sealed class DesktopTrackingTests {
         registration.Verify().Should().BeFalse();
         sink.Alerts.Count.Should().Be(1);
         sink.Alerts[0].Description.Should().Contain("WPF window");
-        var rooted = s_wpfRootedViewModel;
-        s_wpfRootedViewModel = null;
+        var rooted = _wpfRootedViewModel;
+        _wpfRootedViewModel = null;
         GC.KeepAlive(rooted);
     });
 
@@ -129,7 +127,7 @@ public sealed class DesktopTrackingTests {
     private static LifecycleRegistration TrackDisposedFormWithRootedViewModel(WinFormsLifecycleTracker tracker) {
         var form = new Form();
         var viewModel = new ViewModel();
-        s_winFormsRootedViewModel = viewModel;
+        _winFormsRootedViewModel = viewModel;
         var registration = tracker.Track(form, viewModel);
         form.Dispose();
         return registration;
@@ -146,7 +144,7 @@ public sealed class DesktopTrackingTests {
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static LifecycleRegistration TrackWindowWithRootedDataContext(WpfWindowLifecycleTracker tracker) {
         var window = new Window { DataContext = new ViewModel() };
-        s_wpfRootedViewModel = window.DataContext;
+        _wpfRootedViewModel = window.DataContext;
         return tracker.Track(window);
     }
 

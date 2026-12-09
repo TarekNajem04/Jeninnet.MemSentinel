@@ -6,5 +6,6 @@
 //
 global using Jeninnet.Assertions;
 global using Jeninnet.Assertions.MSTest;
+global using Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph;
 global using Jeninnet.MemSentinel.Tool;
 global using Microsoft.VisualStudio.TestTools.UnitTesting;

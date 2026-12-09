@@ -31,28 +31,25 @@ public sealed class CoreContractsTests {
     /// The retention path is optional.
     /// </summary>
     [TestMethod]
-    public void MemoryAlertAllowsNullRetentionPath() => MSTestAssertions.That(() => {
+    public void MemoryAlertAllowsNullRetentionPath() => MSTestAssertions.That(() =>
         new MemoryAlert(DateTimeOffset.UtcNow, LeakSeverity.Warning, LeakCategory.LohFragmentation, "Buffer", "LOH growth detected.")
-            .RetentionPath.Should().BeNull();
-    });
+            .RetentionPath.Should().BeNull());
 
     /// <summary>
     /// A null target name is rejected at the boundary.
     /// </summary>
     [TestMethod]
-    public void MemoryAlertRejectsNullTargetName() => MSTestAssertions.That(() => {
+    public void MemoryAlertRejectsNullTargetName() => MSTestAssertions.That(() =>
         ((Action)(() => _ = new MemoryAlert(DateTimeOffset.UtcNow, LeakSeverity.Info, LeakCategory.ObjectSurvival, null!, "desc")))
-            .Should().Throw<ArgumentNullException>();
-    });
+            .Should().Throw<ArgumentNullException>());
 
     /// <summary>
     /// A null description is rejected at the boundary.
     /// </summary>
     [TestMethod]
-    public void MemoryAlertRejectsNullDescription() => MSTestAssertions.That(() => {
+    public void MemoryAlertRejectsNullDescription() => MSTestAssertions.That(() =>
         ((Action)(() => _ = new MemoryAlert(DateTimeOffset.UtcNow, LeakSeverity.Info, LeakCategory.ObjectSurvival, "Target", null!)))
-            .Should().Throw<ArgumentNullException>();
-    });
+            .Should().Throw<ArgumentNullException>());
 
     /// <summary>
     /// Every public abstraction is implementable by a consumer.

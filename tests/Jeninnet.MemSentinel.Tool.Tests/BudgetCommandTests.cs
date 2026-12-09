@@ -4,8 +4,6 @@
 // Solution Repository: https://github.com/TarekNajem04/Jeninnet.MemSentinel
 // Licensed under the MIT License.
 //
-using Jeninnet.MemSentinel.Diagnostics.ClrMD.Graph;
-
 namespace Jeninnet.MemSentinel.Tool.Tests;
 
 /// <summary>

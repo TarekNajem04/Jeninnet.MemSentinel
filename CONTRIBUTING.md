@@ -3,6 +3,18 @@
 Thank you for contributing to `Jeninnet.MemSentinel`. This guide describes the local workflow and the
 quality gates. `.editorconfig` is the binding code-style contract.
 
+## Current project status
+
+`Jeninnet.MemSentinel` is in an API stabilization phase. During this stage the internal architecture,
+CI/CD pipelines, quality gates, release process, and public APIs are still being refined and validated.
+
+To maintain consistency and avoid unnecessary breaking changes, source-code contributions are
+temporarily limited to project maintainers; external code contributions will be opened publicly once
+the project reaches a stable baseline. The most valuable contributions right now are bug reports,
+feature requests, design discussions, API feedback, documentation improvements, and performance,
+security, or real-world usage observations (via GitHub Issues or Discussions). Pull requests with
+source changes may not be accepted, and documentation pull requests are considered case by case.
+
 ## Prerequisites
 
 - .NET SDK as pinned in `global.json` (the .NET 11 SDK line, targeting `net8.0`, `net10.0`, and

@@ -17,9 +17,8 @@ internal sealed class RecordingSentinel : IMemSentinel {
     public List<(WeakReference<object> Target, string? Tag, int? MaxSurvived)> Watched { get; } = [];
 
     /// <inheritdoc />
-    public void Watch(object target, string? tag = null, int? maxSurvivedGen2Collections = null) {
+    public void Watch(object target, string? tag = null, int? maxSurvivedGen2Collections = null) =>
         Watched.Add((new WeakReference<object>(target), tag, maxSurvivedGen2Collections));
-    }
 }
 
 /// <summary>

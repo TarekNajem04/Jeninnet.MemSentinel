@@ -216,7 +216,7 @@ public sealed class CustomHeuristicTests {
         var clone = options.Clone();
 
         clone.Heuristics.Count.Should().Be(1);
-        (ReferenceEquals(clone.Heuristics[0], heuristic)).Should().BeTrue();
+        ReferenceEquals(clone.Heuristics[0], heuristic).Should().BeTrue();
     }
 
     /// <summary>
@@ -227,7 +227,7 @@ public sealed class CustomHeuristicTests {
         var options = new MemSentinelOptions();
         options.AddHeuristic(new NamedHeuristic("one"));
 
-        IReadOnlyList<ILeakHeuristicEvaluator> view = options.Heuristics;
+        var view = options.Heuristics;
 
         (view is List<ILeakHeuristicEvaluator>).Should().BeFalse();
         view.Count.Should().Be(1);

@@ -61,9 +61,8 @@ public sealed class ProgramTests {
     /// An option without a value is a usage error.
     /// </summary>
     [TestMethod]
-    public async Task OptionWithoutValueIsUsageError() {
+    public async Task OptionWithoutValueIsUsageError() =>
         (await Program.Main(["check", "path", "--format"])).Should().Be(ExitCodes.UsageError);
-    }
 
     /// <summary>
     /// Unsupported formats are usage errors on every verb.
@@ -79,9 +78,8 @@ public sealed class ProgramTests {
     /// The short help flag succeeds.
     /// </summary>
     [TestMethod]
-    public async Task ShortHelpFlagSucceeds() {
+    public async Task ShortHelpFlagSucceeds() =>
         (await Program.Main(["-h"])).Should().Be(ExitCodes.Success);
-    }
 
     /// <summary>
     /// A bare check verb without a target is a usage error.

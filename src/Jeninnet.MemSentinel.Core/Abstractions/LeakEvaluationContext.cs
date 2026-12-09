@@ -4,8 +4,6 @@
 // Solution Repository: https://github.com/TarekNajem04/Jeninnet.MemSentinel
 // Licensed under the MIT License.
 //
-using Jeninnet.MemSentinel.Core.Tracking;
-
 namespace Jeninnet.MemSentinel.Core.Abstractions;
 
 /// <summary>

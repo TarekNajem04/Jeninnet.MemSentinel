@@ -4,9 +4,6 @@
 // Solution Repository: https://github.com/TarekNajem04/Jeninnet.MemSentinel
 // Licensed under the MIT License.
 //
-using System.Runtime.CompilerServices;
-using Jeninnet.MemSentinel.Testing;
-
 namespace Jeninnet.MemSentinel.Sample.Testing;
 
 /// <summary>

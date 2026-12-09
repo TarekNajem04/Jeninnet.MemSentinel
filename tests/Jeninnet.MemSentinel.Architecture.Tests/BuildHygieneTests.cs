@@ -4,16 +4,18 @@
 // Solution Repository: https://github.com/TarekNajem04/Jeninnet.MemSentinel
 // Licensed under the MIT License.
 //
-using System.Text.RegularExpressions;
-
 namespace Jeninnet.MemSentinel.Architecture.Tests;
 
 /// <summary>
 /// Enforces build-output hygiene rules that protect test discovery and deterministic runs.
 /// </summary>
 [TestClass]
-public sealed class BuildHygieneTests {
+public sealed partial class BuildHygieneTests {
     private static string RepoRoot => FindRepoRoot();
+
+    // Compiled once at build time instead of constructing a Regex per call (SYSLIB1045).
+    [GeneratedRegex("<RuntimeTargetFrameworks>([^<]+)</RuntimeTargetFrameworks>")]
+    private static partial Regex RuntimeTargetFrameworksPattern();
 
     /// <summary>
     /// Multi-targeted test projects must not share one output folder across target frameworks.
@@ -53,7 +55,7 @@ public sealed class BuildHygieneTests {
     [TestMethod]
     public void StandardRuntimeTargetFrameworksIsNotHardcoded() {
         var buildProps = File.ReadAllText(Path.Combine(RepoRoot, "Directory.Build.props"));
-        var match = new Regex("<RuntimeTargetFrameworks>([^<]+)</RuntimeTargetFrameworks>").Match(buildProps);
+        var match = RuntimeTargetFrameworksPattern().Match(buildProps);
         match.Success.Should().BeTrue("Directory.Build.props must define RuntimeTargetFrameworks");
         var standard = match.Groups[1].Value.Trim();
         standard.Should().NotBeEmpty();

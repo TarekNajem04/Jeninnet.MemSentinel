@@ -15,7 +15,7 @@ namespace Jeninnet.MemSentinel.Core.Reporting;
 /// a finite, documented rate instead of a division by zero.
 /// </remarks>
 public sealed class AlertIncident {
-    internal const double MinimumRateWindowMinutes = 1.0;
+    internal const double MINIMUM_RATE_WINDOW_MINUTES = 1.0;
 
     internal AlertIncident(IncidentSnapshot snapshot) {
         if(snapshot is null) {
@@ -92,7 +92,7 @@ public sealed class AlertIncident {
     /// <summary>
     /// Gets the alert rate per minute over the incident span, with a one-minute floor.
     /// </summary>
-    public double RatePerMinute => AlertCount / Math.Max(Duration.TotalMinutes, MinimumRateWindowMinutes);
+    public double RatePerMinute => AlertCount / Math.Max(Duration.TotalMinutes, MINIMUM_RATE_WINDOW_MINUTES);
 }
 
 /// <summary>

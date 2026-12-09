@@ -92,7 +92,8 @@ See runnable samples: [`samples/`](samples/) and [docs/samples.md](docs/samples.
 
 ## Documentation
 
-- [Documentation site (DocFX source)](docs/index.md) — published to GitHub Pages on release by the docs workflow.
+- [Documentation site](https://tareknajem04.github.io/Jeninnet.MemSentinel/) — the published DocFX site (GitHub Pages, deployed on release).
+- [Documentation source](docs/index.md) — the DocFX sources in this repository.
 
 - [Architecture](docs/architecture.md)
 - [API summary](docs/api.md)

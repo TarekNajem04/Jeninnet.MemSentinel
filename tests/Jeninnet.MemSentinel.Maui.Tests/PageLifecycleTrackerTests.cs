@@ -28,7 +28,7 @@ public sealed class PageLifecycleTrackerTests {
 
         sentinel.Watched.Count.Should().Be(1);
         sentinel.Watched[0].Target.TryGetTarget(out var watched).Should().BeTrue();
-        (ReferenceEquals(watched, page)).Should().BeTrue();
+        ReferenceEquals(watched, page).Should().BeTrue();
         sentinel.Watched[0].Tag.Should().Be("ContentPage");
         registration.PageName.Should().Be("ContentPage");
     }
@@ -96,8 +96,8 @@ public sealed class PageLifecycleTrackerTests {
         sink.Alerts[0].TargetName.Should().Be("ViewModel");
         sink.Alerts[0].Category.Should().Be(LeakCategory.ObjectSurvival);
         sink.Alerts[0].Description.Should().Contain("ContentPage");
-        var retained = s_retainedViewModel;
-        s_retainedViewModel = null;
+        var retained = _retainedViewModel;
+        _retainedViewModel = null;
         GC.KeepAlive(retained);
     }
 
@@ -161,11 +161,11 @@ public sealed class PageLifecycleTrackerTests {
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static PageLifecycleRegistration TrackViewModelRootedElsewhere(PageLifecycleTracker tracker) {
         var page = new ContentPage { BindingContext = new ViewModel() };
-        s_retainedViewModel = page.BindingContext;
+        _retainedViewModel = page.BindingContext;
         return tracker.TrackPage(page);
     }
 
-    private static object? s_retainedViewModel;
+    private static object? _retainedViewModel;
 
     private static TException? Catch<TException>(Action action)
         where TException : Exception {

@@ -4,8 +4,6 @@
 // Solution Repository: https://github.com/TarekNajem04/Jeninnet.MemSentinel
 // Licensed under the MIT License.
 //
-using Jeninnet.MemSentinel.Core.Reporting;
-
 namespace Jeninnet.MemSentinel.Core.Tests;
 
 /// <summary>
@@ -13,7 +11,7 @@ namespace Jeninnet.MemSentinel.Core.Tests;
 /// </summary>
 [TestClass]
 public sealed class AlertIncidentTests {
-    private static readonly DateTimeOffset Start = new(2026, 12, 8, 10, 0, 0, TimeSpan.Zero);
+    private static readonly DateTimeOffset _start = new(2026, 12, 8, 10, 0, 0, TimeSpan.Zero);
 
     /// <summary>
     /// A null snapshot is rejected at the boundary.
@@ -39,7 +37,7 @@ public sealed class AlertIncidentTests {
     public void IncidentRejectsBlankIdentity() {
         ArgumentException? caught = null;
         try {
-            _ = new AlertIncident(new IncidentSnapshot("  ", Start, Start, 1, LeakSeverity.Warning, LeakCategory.ObjectSurvival, "d", null));
+            _ = new AlertIncident(new IncidentSnapshot("  ", _start, _start, 1, LeakSeverity.Warning, LeakCategory.ObjectSurvival, "d", null));
         }
         catch(ArgumentException ex) {
             caught = ex;
@@ -55,7 +53,7 @@ public sealed class AlertIncidentTests {
     public void IncidentRejectsNonPositiveCount() {
         ArgumentOutOfRangeException? caught = null;
         try {
-            _ = new AlertIncident(new IncidentSnapshot("A", Start, Start, 0, LeakSeverity.Warning, LeakCategory.ObjectSurvival, "d", null));
+            _ = new AlertIncident(new IncidentSnapshot("A", _start, _start, 0, LeakSeverity.Warning, LeakCategory.ObjectSurvival, "d", null));
         }
         catch(ArgumentOutOfRangeException ex) {
             caught = ex;
@@ -71,7 +69,7 @@ public sealed class AlertIncidentTests {
     public void IncidentRejectsInvertedSpan() {
         ArgumentOutOfRangeException? caught = null;
         try {
-            _ = new AlertIncident(new IncidentSnapshot("A", Start.AddMinutes(1), Start, 1, LeakSeverity.Warning, LeakCategory.ObjectSurvival, "d", null));
+            _ = new AlertIncident(new IncidentSnapshot("A", _start.AddMinutes(1), _start, 1, LeakSeverity.Warning, LeakCategory.ObjectSurvival, "d", null));
         }
         catch(ArgumentOutOfRangeException ex) {
             caught = ex;
@@ -86,11 +84,11 @@ public sealed class AlertIncidentTests {
     [TestMethod]
     public void IncidentExposesAllSnapshotFields() {
         var incident = new AlertIncident(
-            new IncidentSnapshot("A", Start, Start.AddMinutes(3), 4, LeakSeverity.Critical, LeakCategory.EventSubscription, "desc", "root -> A"));
+            new IncidentSnapshot("A", _start, _start.AddMinutes(3), 4, LeakSeverity.Critical, LeakCategory.EventSubscription, "desc", "root -> A"));
 
         incident.Identity.Should().Be("A");
-        incident.FirstSeen.Should().Be(Start);
-        incident.LastSeen.Should().Be(Start.AddMinutes(3));
+        incident.FirstSeen.Should().Be(_start);
+        incident.LastSeen.Should().Be(_start.AddMinutes(3));
         incident.AlertCount.Should().Be(4);
         incident.Severity.Should().Be(LeakSeverity.Critical);
         incident.Category.Should().Be(LeakCategory.EventSubscription);

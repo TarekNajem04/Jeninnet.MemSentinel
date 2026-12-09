@@ -4,9 +4,13 @@
 // Solution Repository: https://github.com/TarekNajem04/Jeninnet.MemSentinel
 // Licensed under the MIT License.
 //
+global using System.Collections.Immutable;
+global using System.Collections.ObjectModel;
 global using System.Diagnostics;
 global using System.Reflection.Metadata;
 global using System.Reflection.Metadata.Ecma335;
+global using System.Reflection.PortableExecutable;
+global using System.Runtime.CompilerServices;
 global using System.Text;
 global using Jeninnet.MemSentinel.Core.Abstractions;
 global using Jeninnet.MemSentinel.Core.Models;

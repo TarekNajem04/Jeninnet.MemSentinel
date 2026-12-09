@@ -17,6 +17,7 @@ global using Jeninnet.MemSentinel.Core.Engine;
 global using Jeninnet.MemSentinel.Core.Heuristics;
 global using Jeninnet.MemSentinel.Core.Models;
 global using Jeninnet.MemSentinel.Core.Options;
+global using Jeninnet.MemSentinel.Core.Reporting;
 global using Jeninnet.MemSentinel.Core.Sinks;
 global using Jeninnet.MemSentinel.Core.Tracking;
 global using Microsoft.Extensions.Logging;
