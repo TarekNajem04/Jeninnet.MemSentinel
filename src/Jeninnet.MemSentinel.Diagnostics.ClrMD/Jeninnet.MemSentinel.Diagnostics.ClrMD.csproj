@@ -17,6 +17,10 @@
         <ProjectReference Include="..\Jeninnet.MemSentinel.Core\Jeninnet.MemSentinel.Core.csproj" />
     </ItemGroup>
 
+    <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+        <PackageReference Include="System.Text.Json" />
+    </ItemGroup>
+
     <ItemGroup>
         <PackageReference Include="Microsoft.Diagnostics.Runtime" />
         <PackageReference Include="System.Collections.Immutable" />

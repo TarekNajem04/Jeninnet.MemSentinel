@@ -85,7 +85,11 @@ jobs:
         run: pwsh scripts/test/check-assert-usage.ps1
 
       - name: Verify formatting
-        run: dotnet format Jeninnet.MemSentinel.slnx --verify-no-changes --no-restore
+        run: dotnet format Jeninnet.MemSentinel.slnx --verify-no-changes --severity info --no-restore
+
+      - name: Analyzer messages gate
+        shell: pwsh
+        run: pwsh ./scripts/format/verify-analyzers.ps1
 
   build-and-test:
 
