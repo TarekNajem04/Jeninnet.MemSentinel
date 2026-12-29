@@ -50,19 +50,20 @@ internal static class DisposePatternHelper {
     /// Creates a public parameterless Dispose method with the given statement.
     /// </summary>
     /// <remarks>
-    /// The method is arrow-bodied: with no braces and complete explicit line-feed trivia there
-    /// is nothing for a formatter to split or rewrite, so the output is byte-identical on
-    /// every platform.
+    /// The method is arrow-bodied: with no braces and explicit end-of-line trivia copied from
+    /// the document there is nothing for a formatter to split or rewrite, and the inserted text
+    /// never mixes line endings with the surrounding code.
     /// </remarks>
     /// <param name="memberIndent">The member-level indentation (for example four spaces).</param>
     /// <param name="statement">The Dispose body statement; leading trivia is ignored.</param>
+    /// <param name="endOfLine">The end-of-line trivia used by the generated member.</param>
     /// <returns>The Dispose method declaration.</returns>
-    internal static MethodDeclarationSyntax CreateDisposeMethod(string memberIndent, ExpressionStatementSyntax statement) {
+    internal static MethodDeclarationSyntax CreateDisposeMethod(string memberIndent, ExpressionStatementSyntax statement, SyntaxTrivia endOfLine) {
         var invocation = statement.Expression.WithoutLeadingTrivia().WithoutTrailingTrivia();
         var arrow = SyntaxFactory.ArrowExpressionClause(
             SyntaxFactory.Token(SyntaxKind.EqualsGreaterThanToken).WithLeadingTrivia(SyntaxFactory.Space).WithTrailingTrivia(SyntaxFactory.Space),
             invocation);
-        var semicolon = SyntaxFactory.Token(SyntaxKind.SemicolonToken).WithTrailingTrivia(SyntaxFactory.LineFeed);
+        var semicolon = SyntaxFactory.Token(SyntaxKind.SemicolonToken).WithTrailingTrivia(endOfLine);
 
         return SyntaxFactory.MethodDeclaration(
                 SyntaxFactory.PredefinedType(SyntaxFactory.Token(SyntaxKind.VoidKeyword).WithTrailingTrivia(SyntaxFactory.Space)),
@@ -71,7 +72,7 @@ internal static class DisposePatternHelper {
             .WithParameterList(SyntaxFactory.ParameterList())
             .WithExpressionBody(arrow)
             .WithSemicolonToken(semicolon)
-            .WithLeadingTrivia(SyntaxFactory.LineFeed, SyntaxFactory.Whitespace(memberIndent));
+            .WithLeadingTrivia(endOfLine, SyntaxFactory.Whitespace(memberIndent));
     }
 
     /// <summary>

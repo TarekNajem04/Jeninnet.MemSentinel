@@ -145,7 +145,7 @@ public sealed class AsyncTaskCodeFixProvider : CodeFixProvider {
 
     private static CompilationUnitSyntax AddTaskUsing(CompilationUnitSyntax compilationUnit) {
         var taskUsing = SyntaxFactory.UsingDirective(SyntaxFactory.ParseName("System.Threading.Tasks"))
-            .WithTrailingTrivia(SyntaxFactory.LineFeed);
+            .WithTrailingTrivia(LineEndingHelper.EndOfLine(compilationUnit));
         return compilationUnit.Usings.Any()
             ? compilationUnit.WithUsings(compilationUnit.Usings.Add(taskUsing))
             : compilationUnit.WithUsings(SyntaxFactory.SingletonList(taskUsing));

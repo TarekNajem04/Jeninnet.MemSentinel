@@ -76,7 +76,10 @@ public sealed class DisposeEventSubscriptionCodeFixProvider : CodeFixProvider {
             newTypeDeclaration = typeDeclaration.ReplaceNode(disposeMethod, newDisposeMethod);
         } else {
             var anchor = assignment.Parent ?? typeDeclaration;
-            var dispose = DisposePatternHelper.CreateDisposeMethod(DisposePatternHelper.MemberIndent(anchor), unsubscribeStatement);
+            var dispose = DisposePatternHelper.CreateDisposeMethod(
+                DisposePatternHelper.MemberIndent(anchor),
+                unsubscribeStatement,
+                LineEndingHelper.EndOfLine(root));
 
             newTypeDeclaration = DisposePatternHelper.EnsureImplementsIDisposable(typeDeclaration);
             newTypeDeclaration = newTypeDeclaration.AddMembers(dispose);

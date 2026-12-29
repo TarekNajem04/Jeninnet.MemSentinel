@@ -73,6 +73,8 @@ public sealed class DisposeFieldCodeFixProvider : CodeFixProvider {
             return document;
         }
 
+        var endOfLine = LineEndingHelper.EndOfLine(root);
+
         var fieldDeclaration = typeDeclaration.Members
             .OfType<FieldDeclarationSyntax>()
             .FirstOrDefault(field => field.Declaration.Variables.Any(variable => string.Equals(variable.Identifier.ValueText, fieldName, StringComparison.Ordinal)));
@@ -88,7 +90,7 @@ public sealed class DisposeFieldCodeFixProvider : CodeFixProvider {
                         SyntaxFactory.IdentifierName(fieldName),
                         SyntaxFactory.IdentifierName("Dispose"))))
             .WithLeadingTrivia(SyntaxFactory.Whitespace(memberIndent + "    "))
-            .WithTrailingTrivia(SyntaxFactory.LineFeed);
+            .WithTrailingTrivia(endOfLine);
 
         var disposeMethod = DisposePatternHelper.FindParameterlessDispose(typeDeclaration)
             ?? DisposePatternHelper.FindArrowParameterlessDispose(typeDeclaration);
@@ -105,7 +107,7 @@ public sealed class DisposeFieldCodeFixProvider : CodeFixProvider {
             var newDisposeMethod = disposeMethod.AddBodyStatements(disposeStatement);
             newTypeDeclaration = typeDeclaration.ReplaceNode(disposeMethod, newDisposeMethod);
         } else {
-            var dispose = DisposePatternHelper.CreateDisposeMethod(memberIndent, disposeStatement);
+            var dispose = DisposePatternHelper.CreateDisposeMethod(memberIndent, disposeStatement, endOfLine);
             newTypeDeclaration = DisposePatternHelper.EnsureImplementsIDisposable(typeDeclaration);
             newTypeDeclaration = newTypeDeclaration.AddMembers(dispose);
         }
