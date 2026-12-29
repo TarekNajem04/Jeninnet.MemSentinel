@@ -4,7 +4,9 @@
 # This file adopts the canonical Jeninnet family .editorconfig baseline kept in
 # github-template-settings/editorconfig/Jeninnet.editorconfig. The base rules are:
 #   - UTF-8 without BOM for text, UTF-8 BOM for C# and Razor;
-#   - LF line endings and a final newline;
+#   - line endings follow the family .gitattributes (repository LF; working
+#     tree CRLF for the declared types; yml, props, shell scripts, and
+#     snapshot baselines stay LF) and a final newline;
 #   - four-space indentation, except YAML (2) and solution files (2);
 #   - C# formatting, naming, and analyzer policy shared by the family.
 #
@@ -24,7 +26,6 @@ indent_style = space
 trim_trailing_whitespace = true
 insert_final_newline = true
 charset = utf-8
-end_of_line = lf
 
 csharp_prefer_system_threading_lock = true:suggestion
 
@@ -249,7 +250,7 @@ csharp_using_directive_placement = outside_namespace:suggestion
 #### C# Formatting Rules ####
 
 # New line preferences
-end_of_line = lf
+end_of_line = crlf
 insert_final_newline = true
 dotnet_style_allow_multiple_blank_lines_experimental = false:suggestion
 dotnet_style_allow_statement_immediately_after_block_experimental = false:suggestion

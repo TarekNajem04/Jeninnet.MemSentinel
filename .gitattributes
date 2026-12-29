@@ -1,12 +1,43 @@
 ###############################################################################
 # Set default behavior to automatically normalize line endings.
 ###############################################################################
-# Normalize text files to LF in every checkout. The formatter enforces LF, so the
-# Windows working tree and the Linux CI checkout must agree.
+# The repository stores LF for every text file. The working tree uses CRLF for
+# the types declared below — the family convention shared with the other
+# Jeninnet repositories — and the end_of_line rules in .editorconfig match this
+# table so the formatter and the working tree always agree. Every type not
+# listed here stays LF.
 * text=auto eol=lf
 
-# Batch files must keep CRLF for cmd.exe.
-*.bat text eol=crlf
+# Working tree CRLF (repository still stores LF).
+*.sln          text eol=crlf
+*.cmd          text eol=crlf
+*.bat          text eol=crlf
+*.ps1          text eol=crlf
+*.json         text eol=crlf
+*.md           text eol=crlf
+*.xml          text eol=crlf
+*.slnx         text eol=crlf
+*.cs           text eol=crlf
+*.csx          text eol=crlf
+*.razor        text eol=crlf
+*.csproj       text eol=crlf
+*.targets      text eol=crlf
+
+# Working tree LF. Shell scripts must stay LF: bash rejects CRLF.
+*.sh           text eol=lf
+*.yml          text eol=lf
+*.yaml         text eol=lf
+*.props        text eol=lf
+
+# Byte-for-byte comparison snapshots must stay platform-neutral (LF), like the
+# verified/received baselines below — tests compare them with File.ReadAllText.
+**/Snapshots/** text eol=lf
+
+# Snapshot baselines are LF-only UTF-8; received review files are disposable bytes.
+*.verified.txt  text eol=lf working-tree-encoding=UTF-8
+*.verified.json text eol=lf working-tree-encoding=UTF-8
+*.verified.xml  text eol=lf working-tree-encoding=UTF-8
+*.received.*    -text
 
 ###############################################################################
 # Set default behavior for command prompt diff.
